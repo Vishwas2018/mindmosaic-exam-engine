@@ -40,8 +40,11 @@ export function deployEnv(env: EnvMap = process.env): string | undefined {
   return isHostedRuntime(env) ? "production" : undefined;
 }
 
-/** True for a deployed preview/production build; false for local runs and CI. */
+/**
+ * True for a deployed build; false only for local runs and CI (nothing declared) and Vercel "development".
+ * An unrecognised context (e.g. "Preview", "staging") counts as deployed, so gates keyed on it fail closed.
+ */
 export function isDeployedBuild(env: EnvMap = process.env): boolean {
   const resolved = deployEnv(env);
-  return resolved === "preview" || resolved === "production";
+  return resolved !== undefined && resolved !== "development";
 }

@@ -8,7 +8,7 @@ Code under test: `feat/gcp-cloud-run-dev` @ `f783b6a0` (deployed image `bab4b7fc
 |---|---|---|
 | `npm run typecheck` | local | ✅ exit 0 |
 | `npm run lint` | local | ✅ 0 errors, 17 warnings (pre-existing unused-vars) |
-| `npm test` (Vitest) | local, after fixes | ✅ **482 files, 7,701 passed, 0 failed, 0 skipped** |
+| `npm test` (Vitest) | local, final commit | ✅ **482 files, 7,702 passed, 0 failed, 0 skipped** |
 | Production build | Docker `next build` in `deploy/cloudrun/Dockerfile` | ✅ |
 | `validate:questions` | local | ✅ exit 0 |
 | `check:answers -- --include-published` | local | ✅ "All independent correctness checks passed." |
@@ -26,6 +26,7 @@ Defects found and fixed in this round:
 | CR-01 | High (security) | Edge gate accepted its secret in a URL (`?mm_gate=`): it would appear in Cloud Run request logs, browser history and Referer | Removed; body-only POST login, HMAC expiring cookie | `edge-gate.test.ts` (11 tests) |
 | CR-02 | High (security) | On Cloud Run the rate limiter trusted the client-controlled first `x-forwarded-for` hop and `x-real-ip` | Trust the last (Google-appended) hop off Vercel | `deploy-env.test.ts`; hosted S13 |
 | CR-03 | Medium (security) | `deployEnv()` case-folded `VERCEL_ENV`, so `"Preview"` was trusted as `preview` (fail-open) | Raw value passed through; production check stays case-insensitive | `singapore-maths-sample-flag.test.ts` |
+| CR-05 | Medium (security) | `isDeployedBuild()` treated an unrecognised context as local, so the publication gate fell to report mode (pre-existing on `dev`) | Unknown context counts as deployed (enforce) | `deploy-env.test.ts` |
 | CR-04 | Low (test) | 15 guest-session unit tests modelled a hosted runtime without `VERCEL_ENV`/secret (the stricter gate refused, correctly) | Test env now models a real deployment | `guest-exam-session.test.ts` |
 
 ## Hosted (Cloud Run DEV)

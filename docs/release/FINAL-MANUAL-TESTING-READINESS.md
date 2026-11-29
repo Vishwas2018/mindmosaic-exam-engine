@@ -9,11 +9,11 @@ The deployment, its security gate and its configuration are complete and verifie
 | Area | State | Evidence |
 |---|---|---|
 | Stable URL | https://mindmosaic-dev-486260230021.europe-west9.run.app, deployed `Ready`, **paused by the spend cap** | `CLOUD-RUN-DEPLOYMENT-REPORT.md`, `docs/cloudrun/CLOUD-RUN-COST-REPORT.md` |
-| Environment security gates | ✅ enforced and verified (S1–S15); 3 security defects fixed (CR-01…03) | `docs/cloudrun/CLOUD-RUN-SECURITY-VALIDATION.md` |
+| Environment security gates | ✅ enforced and verified (S1–S15); 4 security defects fixed (CR-01…03, CR-05) | `docs/cloudrun/CLOUD-RUN-SECURITY-VALIDATION.md` |
 | Correct DEV database | ✅ DEV-only bindings; guards refuse PROD | deployment report |
 | Core user journeys on hosted DEV | ⛔ not run (service paused) | `DEV-REGRESSION-RESULTS.md` |
 | Automated smoke/functional (hosted) | ⛔ 0 run | same |
-| Local + CI regression | ✅ unit 7,701/7,701, typecheck, lint, content gates, CI core/e2e/e2e-auth/rls green | same |
+| Local + CI regression | ✅ unit 7,702/7,702, typecheck, lint, content gates, CI core/e2e/e2e-auth/rls green | same |
 | Test accounts | ✅ Parent, Students, Teacher (new), Admin, Dual-role (owner Release Tester), Restricted (new) | `DEV-TEST-ACCOUNT-GUIDE.md` |
 | Admin entitlements | ✅ exactly **3** active, **0** orphan fixtures | account guide |
 | Manual testing checklist | ✅ written | `DEV-MANUAL-TESTING-GUIDE.md` |
@@ -50,7 +50,7 @@ After O1 (plus O3 for student journeys), engineering will run, in order:
 | KD-01 | Low | `/admin/operations` hydration warning #418 (pre-existing) |
 | HK-01 | Low | About 280 historical `mm-accept-*` auth users on DEV (owner decision to delete) |
 
-No open code defect of critical or high severity is known: CR-01…CR-04 were fixed in this round.
+No open code defect of critical or high severity is known: CR-01…CR-05 were fixed in this round.
 
 ## Separate recommendations
 

@@ -58,6 +58,14 @@ describe("platform-neutral deploy environment", () => {
     expect(clientAddress(request, env({}))).toBeNull();
   });
 
+  it("treats an unrecognised deployment context as deployed (gates fail closed)", () => {
+    expect(isDeployedBuild({ VERCEL: "1", VERCEL_ENV: "Preview" })).toBe(true);
+    expect(isDeployedBuild({ VERCEL: "1", VERCEL_ENV: "staging" })).toBe(true);
+    expect(deployedGateFallback({ VERCEL: "1", VERCEL_ENV: "Preview" } as unknown as NodeJS.ProcessEnv)).toBe("enforce");
+    expect(isDeployedBuild({ VERCEL_ENV: "development" })).toBe(false);
+    expect(isDeployedBuild({})).toBe(false);
+  });
+
   it("on Cloud Run trusts only the hop Google appended, never a client-supplied one", () => {
     const spoofed = new Request("https://x.test/", {
       headers: { "x-forwarded-for": "198.51.100.1, 203.0.113.9", "x-real-ip": "198.51.100.2" },
