@@ -33,8 +33,9 @@ export function deployEnv(env: EnvMap = process.env): string | undefined {
   const target = norm(env.VERCEL_TARGET_ENV);
   if (neutral === "production" || vercel === "production" || target === "production") return "production";
   if (neutral !== undefined && !KNOWN.has(neutral)) return "production";
-  // An unrecognised VERCEL_ENV is passed through unchanged: callers already refuse unknown contexts.
-  const declared = neutral ?? vercel;
+  // An unrecognised VERCEL_ENV is passed through UNCHANGED (not case-folded): callers refuse unknown contexts, so
+  // "Preview" must stay unknown rather than become "preview". Only the production check above is case-insensitive.
+  const declared = neutral ?? (env.VERCEL_ENV?.trim() || undefined);
   if (declared !== undefined) return declared;
   return isHostedRuntime(env) ? "production" : undefined;
 }
