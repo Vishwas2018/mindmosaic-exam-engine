@@ -13,6 +13,6 @@ export const FALLBACK_SITE_ORIGIN = "https://mindmosaic-exam-engine.vercel.app";
 export function siteOrigin(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): string {
-  const host = env.VERCEL_PROJECT_PRODUCTION_URL?.trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  const host = (env.MM_SITE_HOST ?? env.VERCEL_PROJECT_PRODUCTION_URL)?.trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
   return host ? `https://${host}` : FALLBACK_SITE_ORIGIN;
 }

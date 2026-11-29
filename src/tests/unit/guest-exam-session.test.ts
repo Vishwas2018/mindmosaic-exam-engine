@@ -33,7 +33,11 @@ function request(method: string, data: unknown, origin = "http://localhost", cli
 }
 
 beforeEach(() => {
+  // A real hosted deployment: Vercel always declares VERCEL_ENV, and a deployed build must have a signing secret
+  // (an undeclared hosted runtime is treated as production and refuses to mint guest tokens without one).
   vi.stubEnv("VERCEL", "1");
+  vi.stubEnv("VERCEL_ENV", "preview");
+  vi.stubEnv("PRACTICE_SESSION_SECRET", "unit-test-practice-session-secret-0123456789");
   setGuardStoreForTests(sharedMemoryStore());
   state.browser = undefined;
   state.spent = undefined;

@@ -46,6 +46,8 @@
  * stable, and prefer adding one over widening an existing branch.
  */
 
+import { deployEnv } from "@/lib/security/deploy-env";
+
 /** Supabase hosts that are, by construction, a throwaway local instance. */
 const ISOLATED_SUPABASE_HOSTNAMES = new Set(["127.0.0.1", "localhost", "::1"]);
 
@@ -98,7 +100,7 @@ function hostedProjectRef(hostname: string): string | null {
 export function singaporeMathsSampleAvailability(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): SampleAvailability {
-  const deployment = trimmed(env.VERCEL_ENV);
+  const deployment = trimmed(deployEnv(env));
   const optIn = trimmed(env.SINGAPORE_MATHS_SAMPLE_ENABLED)?.toLowerCase();
 
   // 1. A real Vercel production deployment, ahead of everything else.

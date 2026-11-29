@@ -18,6 +18,7 @@ import {
 } from "@/features/exam-engine/selection";
 import type { AuthoringQuestion } from "@/features/exam-engine/types";
 import { getPublicationEligibility } from "./publication-evidence";
+import { isDeployedBuild } from "@/lib/security/deploy-env";
 
 /**
  * The one sanctioned gateway to the authoring question banks (answer keys
@@ -46,7 +47,7 @@ let curatedBankCache: readonly AuthoringQuestion[] | undefined;
 export function deployedGateFallback(env: NodeJS.ProcessEnv = process.env): PublicationGateMode {
   const explicit = env.MM_PUBLICATION_GATE;
   if (explicit === "enforce" || explicit === "report") return explicit;
-  return env.VERCEL_ENV === "preview" || env.VERCEL_ENV === "production" ? "enforce" : "report";
+  return isDeployedBuild(env) ? "enforce" : "report";
 }
 
 /** True when every programme without an explicit switch serves approved items only. */

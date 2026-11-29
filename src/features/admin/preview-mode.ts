@@ -3,6 +3,7 @@ import "server-only";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { deployEnv, isHostedRuntime } from "@/lib/security/deploy-env";
 
 /**
  * Checks whether the Admin Workspace visual preview mode is active.
@@ -22,7 +23,7 @@ export async function isAdminPreviewEnabled(): Promise<boolean> {
     return false;
   }
 
-  if (process.env.VERCEL || process.env.VERCEL_ENV) {
+  if (isHostedRuntime() || deployEnv()) {
     return false;
   }
 

@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { deployEnv, isHostedRuntime } from "@/lib/security/deploy-env";
 
 /**
  * Parent Workspace design-review fixtures are sample data for visual review only.
@@ -22,7 +23,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 export async function isParentPreviewEnabled(): Promise<boolean> {
   if (process.env.PARENT_WORKSPACE_PREVIEW !== "1") return false;
   if (isSupabaseConfigured) return false;
-  if (process.env.VERCEL || process.env.VERCEL_ENV) return false;
+  if (isHostedRuntime() || deployEnv()) return false;
 
   const host = ((await headers()).get("host") ?? "").toLowerCase();
   const hostname = host.startsWith("[") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];

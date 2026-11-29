@@ -14,6 +14,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 import { getExamBank, getPatternReadiness } from "./exam-bank";
+import { deployEnv } from "@/lib/security/deploy-env";
 
 /**
  * Preview-only delivery of the 12-question Year 6 Scholarship sample (owner-authorised, development only).
@@ -69,7 +70,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export function isScholarshipSampleModeActive(env: Env = process.env): boolean {
   if (env.SCHOLARSHIP_SAMPLE_PREVIEW !== "enabled") return false;
   if (env.VERCEL_TARGET_ENV === "production") return false;
-  const context = env.VERCEL_ENV?.trim().toLowerCase();
+  const context = deployEnv(env)?.trim().toLowerCase();
   if (context) return ALLOWED_DEPLOYMENT_CONTEXTS.has(context);
   /* No Vercel context: only a loopback Supabase may be paired with it (unknown hosting never qualifies). */
   return configuredSupabaseRef(env) === "local";

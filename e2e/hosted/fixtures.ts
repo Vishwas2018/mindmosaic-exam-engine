@@ -46,6 +46,17 @@ export function devAdmin(): SupabaseClient {
  * Preview host and the secret is sent only to that host. Call again after anything that clears cookies.
  */
 export async function seedBypassCookie(context: BrowserContext): Promise<void> {
+  if (process.env.HOSTED_PLATFORM === "cloudrun") {
+    // Cloud Run DEV edge gate (src/lib/security/edge-gate.ts): the secret goes in a POST body to the gate's login
+    // path, never a URL. The response sets the httpOnly session cookie on this context, for this host only.
+    const res = await context.request.post(`${HOSTED_ORIGIN}/__edge-gate`, {
+      form: { key: requireEnv("VERCEL_AUTOMATION_BYPASS_SECRET"), next: "/" },
+      maxRedirects: 0,
+      failOnStatusCode: false,
+    });
+    if (res.status() !== 303) throw new Error(`edge gate login answered ${res.status()}`);
+    return;
+  }
   await context.request.get(`${HOSTED_ORIGIN}/`, {
     headers: {
       "x-vercel-protection-bypass": requireEnv("VERCEL_AUTOMATION_BYPASS_SECRET"),

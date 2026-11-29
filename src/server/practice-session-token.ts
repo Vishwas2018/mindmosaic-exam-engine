@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createHmac, hkdfSync, randomBytes, timingSafeEqual } from "node:crypto";
+import { isDeployedBuild } from "@/lib/security/deploy-env";
 
 /**
  * Signed practice-session tokens (defect A-01).
@@ -31,7 +32,7 @@ export interface PracticeTokenClaims {
 let ephemeralKey: Buffer | undefined;
 
 function isDeployed(env: NodeJS.ProcessEnv): boolean {
-  return env.VERCEL_ENV === "preview" || env.VERCEL_ENV === "production";
+  return isDeployedBuild(env);
 }
 
 /** Returns the signing key, or null when a deployed build has no secret to derive one from (fail closed). */

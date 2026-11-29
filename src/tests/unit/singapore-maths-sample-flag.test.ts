@@ -264,7 +264,8 @@ describe("singaporeMathsSampleAvailability — fails closed", () => {
         VERCEL_ENV: deployment,
       });
       expect(result.allowed).toBe(false);
-      expect(result.reason).toBe("unknown_deployment_context");
+      // Any casing of "production" is caught by the stricter production check first (src/lib/security/deploy-env.ts).
+      expect(result.reason).toBe(deployment === "PRODUCTION" ? "vercel_production" : "unknown_deployment_context");
     });
   }
 });

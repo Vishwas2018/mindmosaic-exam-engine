@@ -13,8 +13,13 @@ import { defineConfig, devices } from "@playwright/test";
  * Launch with scripts/hosted-acceptance/run.mjs, which reads the secret into memory.
  */
 const HOSTED_URL = process.env.HOSTED_URL ?? "";
-if (!/^https:\/\/mindmosaic-exam-engine-[a-z0-9-]+-vishwas2018s-projects\.vercel\.app$/.test(HOSTED_URL)) {
-  throw new Error("HOSTED_URL must be a DEV Preview of mindmosaic-exam-engine");
+// HOSTED_PLATFORM=cloudrun targets the Google Cloud Run DEV service (docs/cloudrun/). The URL must be a run.app
+// address whose service name starts with "mindmosaic-dev": a custom or production domain is refused here.
+const IS_CLOUDRUN = process.env.HOSTED_PLATFORM === "cloudrun";
+const VERCEL_PREVIEW = /^https:\/\/mindmosaic-exam-engine-[a-z0-9-]+-vishwas2018s-projects\.vercel\.app$/;
+const CLOUDRUN_DEV = /^https:\/\/mindmosaic-dev-[a-z0-9-]+\.(?:[a-z0-9-]+\.)?run\.app$/;
+if (!(IS_CLOUDRUN ? CLOUDRUN_DEV : VERCEL_PREVIEW).test(HOSTED_URL)) {
+  throw new Error(IS_CLOUDRUN ? "HOSTED_URL must be the Cloud Run DEV service of mindmosaic" : "HOSTED_URL must be a DEV Preview of mindmosaic-exam-engine");
 }
 
 export default defineConfig({
