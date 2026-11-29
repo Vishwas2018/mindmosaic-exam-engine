@@ -13,8 +13,13 @@ import { defineConfig, devices } from "@playwright/test";
  * Launch with scripts/hosted-acceptance/run.mjs, which reads the secret into memory.
  */
 const HOSTED_URL = process.env.HOSTED_URL ?? "";
-if (!/^https:\/\/mindmosaic-exam-engine-[a-z0-9-]+-vishwas2018s-projects\.vercel\.app$/.test(HOSTED_URL)) {
-  throw new Error("HOSTED_URL must be a DEV Preview of mindmosaic-exam-engine");
+// HOSTED_PLATFORM=railway targets a Railway DEV service (see docs/railway/). The URL must be a Railway-generated
+// domain whose name contains "mindmosaic" and "dev": a custom or production domain is refused here.
+const IS_RAILWAY = process.env.HOSTED_PLATFORM === "railway";
+const VERCEL_PREVIEW = /^https:\/\/mindmosaic-exam-engine-[a-z0-9-]+-vishwas2018s-projects\.vercel\.app$/;
+const RAILWAY_DEV = /^https:\/\/(?=[a-z0-9-]*mindmosaic)(?=[a-z0-9-]*dev)[a-z0-9-]+\.up\.railway\.app$/;
+if (!(IS_RAILWAY ? RAILWAY_DEV : VERCEL_PREVIEW).test(HOSTED_URL)) {
+  throw new Error(IS_RAILWAY ? "HOSTED_URL must be the Railway DEV service of mindmosaic" : "HOSTED_URL must be a DEV Preview of mindmosaic-exam-engine");
 }
 
 export default defineConfig({

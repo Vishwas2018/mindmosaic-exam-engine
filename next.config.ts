@@ -25,6 +25,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Container hosts (Railway, see deploy/railway/) build a self-contained server. Unset on Vercel and in CI, so
+  // those builds are unchanged.
+  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   // getExamBank reaches these private files through shared server modules used by
   // page and API routes. Keep the route-wide trace until every transitive route
   // has been verified in a standalone build; omitting one would silently drop
