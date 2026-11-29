@@ -16,6 +16,7 @@ import {
   resolveUatAdminStanding,
   revalidateTesterSubject,
 } from "./uat-entitlement";
+import { deployEnv, isHostedRuntime } from "@/lib/security/deploy-env";
 
 export const UAT_TESTER_COOKIE_NAME = "mm_uat_tester";
 export const UAT_TESTER_HINT_COOKIE_NAME = "mm_uat_hint";
@@ -179,7 +180,7 @@ export function resolveConfiguredGitHubRepo(env: EnvMap = process.env): string {
 }
 
 async function isLoopbackRequest(request?: Request): Promise<boolean> {
-  if (process.env.VERCEL || process.env.VERCEL_ENV) return false;
+  if (isHostedRuntime() || deployEnv()) return false;
   try {
     const hostHeader = request ? request.headers.get("host") : (await headers()).get("host");
     const hostname = (hostHeader ?? "").split(":")[0]?.toLowerCase();
@@ -366,7 +367,7 @@ export async function verifyUatTesterAccess(
 }
 
 function cookieSecurity(env: EnvMap): { secure: boolean } {
-  return { secure: Boolean(env.VERCEL_ENV) };
+  return { secure: Boolean(deployEnv(env)) };
 }
 
 export function attachTesterBadgeCookie(

@@ -12,6 +12,8 @@
  * MM_GUEST_GUARD=memory is an explicit, owner-set degraded mode for a hosted environment without Redis.
  * Nothing stored here contains question content; keys carry hashed client and ticket identifiers.
  */
+
+import { isHostedRuntime } from "@/lib/security/deploy-env";
 export interface GuardStore {
   readonly kind: "redis" | "memory";
   /** Fixed-window counter: increments, starts the window on first hit, returns count and ms until reset. */
@@ -133,7 +135,7 @@ export function guardStore(env: NodeJS.ProcessEnv = process.env): GuardStore {
 
 /** True when a hosted deployment must have a healthy shared store before it may serve guest answers. */
 export function guardRequired(env: NodeJS.ProcessEnv = process.env): boolean {
-  return env.VERCEL === "1" && env.MM_GUEST_GUARD !== "memory";
+  return isHostedRuntime(env) && env.MM_GUEST_GUARD !== "memory";
 }
 
 export function setGuardStoreForTests(store: GuardStore | undefined) {

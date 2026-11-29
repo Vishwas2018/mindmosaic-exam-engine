@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { guardRequired, guardStore } from "./guard-store";
+import { isHostedRuntime } from "@/lib/security/deploy-env";
 
 /**
  * Fixed-window rate limiting for unauthenticated endpoints, backed by the shared guard store (Redis when
@@ -24,7 +25,7 @@ export type RateLimitDecision =
 const UNAVAILABLE_RETRY_SECONDS = 15;
 
 export function clientAddress(request: Request, env: NodeJS.ProcessEnv = process.env): string | null {
-  if (env.VERCEL !== "1") return null;
+  if (!isHostedRuntime(env)) return null;
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   const candidate = forwarded || request.headers.get("x-real-ip")?.trim() || "";
   if (!candidate || candidate.length > 64) return null;

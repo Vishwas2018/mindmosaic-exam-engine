@@ -15,6 +15,9 @@
  *   6. Any unrecognised `VERCEL_ENV` value fails closed.
  */
 
+// Relative on purpose: next.config.ts loads this file outside the "@/" path alias.
+import { deployEnv } from "../../lib/security/deploy-env";
+
 export type UatAvailabilityReason =
   | "vercel_production"
   | "production_supabase_target"
@@ -49,7 +52,7 @@ function extractSupabaseProjectRef(rawUrl: string | undefined): string | null {
 }
 
 export function uatAssistantAvailability(env: EnvMap = process.env): UatAvailability {
-  const vercelEnv = trimmedLower(env.VERCEL_ENV);
+  const vercelEnv = trimmedLower(deployEnv(env));
   const vercelTargetEnv = trimmedLower(env.VERCEL_TARGET_ENV);
 
   // 1. Hard production refusal — cannot be overridden by any flag.

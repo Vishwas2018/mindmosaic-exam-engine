@@ -1,9 +1,10 @@
+import { deployEnv } from "@/lib/security/deploy-env";
 const ISOLATED = new Set(["127.0.0.1", "localhost", "::1"]);
 
 export type VihaanAvailabilityEnv = Readonly<Record<string, string | undefined>>;
 
 export function vihaanScholarshipPrepAvailability(env: VihaanAvailabilityEnv = process.env) {
-  const ve = env.VERCEL_ENV?.trim();
+  const ve = deployEnv(env)?.trim();
   const en = env.VISHAAN_SCHOLARSHIP_PREP_ENABLED?.trim();
   const url = env.NEXT_PUBLIC_SUPABASE_URL;
   const pr = env.PRODUCTION_SUPABASE_PROJECT_REF?.trim();

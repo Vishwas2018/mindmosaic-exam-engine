@@ -6,6 +6,7 @@ import { UatAssistantBootstrap } from "@/features/uat-assistant/components/UatAs
 import { siteOrigin } from "@/lib/site-url";
 
 import "./globals.css";
+import { deployEnv } from "@/lib/security/deploy-env";
 /*
  * Product-wide typography: DM Sans is the body/UI typeface, DM Serif
  * Display is the display heading accent. Both are self-hosted via
@@ -87,8 +88,7 @@ export default function RootLayout({
         </a>
         <AuthProvider>
           {children}
-          {process.env.VERCEL_ENV !== "production" &&
-            process.env.VERCEL_TARGET_ENV !== "production" && <UatAssistantBootstrap />}
+          {deployEnv() !== "production" && <UatAssistantBootstrap />}
         </AuthProvider>
       </body>
     </html>

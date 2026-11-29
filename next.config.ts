@@ -25,7 +25,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Container hosts (Railway, see deploy/railway/) build a self-contained server. Unset on Vercel and in CI, so
+  // Container hosts (Google Cloud Run, see deploy/cloudrun/) build a self-contained server. Unset on Vercel and in CI, so
   // those builds are unchanged.
   ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   // getExamBank reaches these private files through shared server modules used by

@@ -1,14 +1,16 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 import { buildContentSecurityPolicy } from "@/lib/security/csp";
+import { EDGE_GATE_COOKIE, EDGE_GATE_HEADER, EDGE_GATE_HEADER_COMPAT, EDGE_GATE_QUERY, edgeGateCookieValue, evaluateEdgeGate } from "@/lib/security/edge-gate";
 import { updateSession } from "@/lib/supabase/middleware";
+import { deployEnv } from "@/lib/security/deploy-env";
 
 // These auth pages already render per request, so Next can nonce their scripts.
 const dynamicAuthRoutes = new Set(["/sign-in", "/auth/confirm", "/auth/forgot", "/auth/reset", "/staff/sign-in", "/staff/mfa"]);
 
 function isNonProductionTarget(request: NextRequest): boolean {
   const { hostname } = request.nextUrl;
-  const target = process.env.VERCEL_ENV;
+  const target = deployEnv();
   const loopback = !target && (hostname === "localhost" || hostname === "127.0.0.1");
   return target === "preview" || loopback;
 }
@@ -32,7 +34,7 @@ function shouldEnforceAdminCsp(request: NextRequest): boolean {
 // the app itself is on loopback with no Vercel target. Hosted policy keeps just *.supabase.co.
 function localSupabaseConnectSrc(request: NextRequest): string[] {
   const { hostname } = request.nextUrl;
-  if (process.env.VERCEL_ENV || (hostname !== "localhost" && hostname !== "127.0.0.1")) return [];
+  if (deployEnv() || (hostname !== "localhost" && hostname !== "127.0.0.1")) return [];
   try {
     const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
     if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1") return [];
@@ -43,6 +45,36 @@ function localSupabaseConnectSrc(request: NextRequest): string[] {
 }
 
 export async function proxy(request: NextRequest) {
+  const gate = evaluateEdgeGate({
+    env: process.env,
+    pathname: request.nextUrl.pathname,
+    header: request.headers.get(EDGE_GATE_HEADER) ?? request.headers.get(EDGE_GATE_HEADER_COMPAT),
+    cookie: request.cookies.get(EDGE_GATE_COOKIE)?.value,
+    query: request.nextUrl.searchParams.get(EDGE_GATE_QUERY),
+  });
+  if (gate.action === "unavailable") return new NextResponse("Service unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
+  if (gate.action === "deny") return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  if (gate.action === "grant") {
+    const clean = new URLSearchParams(request.nextUrl.searchParams);
+    clean.delete(EDGE_GATE_QUERY);
+    const query = clean.toString();
+    // Next requires an absolute Location. Behind a TLS-terminating proxy nextUrl's origin is not the public one, so
+    // rebuild it from the forwarded protocol and the Host header. Only reached after the caller proved the secret.
+    const proto = request.headers.get("x-forwarded-proto") === "http" ? "http" : "https";
+    const host = request.headers.get("host") ?? request.nextUrl.host;
+    const location = new URL(`${request.nextUrl.pathname}${query ? `?${query}` : ""}`, `${proto}://${host}`);
+    const redirect = NextResponse.redirect(location, 307);
+    redirect.cookies.set(EDGE_GATE_COOKIE, edgeGateCookieValue(process.env.MM_EDGE_GATE_SECRET!.trim()), {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 12,
+    });
+    redirect.headers.set("Cache-Control", "no-store");
+    redirect.headers.set("Referrer-Policy", "no-referrer");
+    return redirect;
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildContentSecurityPolicy(nonce, localSupabaseConnectSrc(request));
   const requestHeaders = new Headers(request.headers);

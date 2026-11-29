@@ -1,0 +1,61 @@
+# Cloud Run service spec for MindMosaic DEV. Contains NO secret values: secrets are Secret Manager references.
+# Placeholders in ${...} are filled by the deploy workflow / runbook (docs/cloudrun/RUNBOOK.md); this file is not applied as-is.
+# Billing: request-based (CPU only during requests), 0 minimum instances, 1 maximum.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: mindmosaic-dev
+  labels:
+    app: mindmosaic
+    env: dev
+  annotations:
+    run.googleapis.com/ingress: all
+    # Public ingress is deliberate: Stripe webhooks and Supabase auth redirects cannot present Google credentials.
+    # Human/automation access is restricted by the app-level edge gate (MM_EDGE_GATE_*), see docs/cloudrun/SECURITY.md.
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"        # request-based billing
+        run.googleapis.com/startup-cpu-boost: "true"     # faster cold starts; boosted CPU only during startup
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      serviceAccountName: mm-dev-runtime@${PROJECT_ID}.iam.gserviceaccount.com
+      containerConcurrency: 40
+      timeoutSeconds: 60
+      containers:
+        - image: ${REGION}-docker.pkg.dev/${PROJECT_ID}/mindmosaic/web:${GIT_SHA}
+          ports: [{ containerPort: 8080 }]
+          resources:
+            limits: { cpu: "1", memory: 1Gi }
+          startupProbe:
+            httpGet: { path: /api/health, port: 8080 }
+            periodSeconds: 3
+            failureThreshold: 20
+          livenessProbe:
+            httpGet: { path: /api/health, port: 8080 }
+            periodSeconds: 30
+          env:
+            - { name: MM_DEPLOY_ENV, value: preview }
+            - { name: MM_HOSTED, value: "1" }
+            - { name: MM_PUBLICATION_GATE, value: enforce }
+            - { name: MM_EDGE_GATE_REQUIRED, value: "1" }
+            - { name: MM_GUEST_GUARD, value: memory }   # single instance only; replace with Upstash before maxScale > 1
+            - { name: MM_SITE_HOST, value: "${PUBLIC_HOST}" }
+            - { name: NEXT_PUBLIC_SUPABASE_URL, value: https://mfglzabnayacssgertat.supabase.co }
+            - { name: PRODUCTION_SUPABASE_PROJECT_REF, value: uermhsptduikehuyceiz }
+            # ...remaining non-secret DEV settings (STRIPE_PRICE_*, QF_AI_*, flags): copy names from docs/cloudrun/ENVIRONMENT.md
+            - name: SUPABASE_SERVICE_ROLE_KEY
+              valueFrom: { secretKeyRef: { name: mm-dev-supabase-service-role, key: latest } }
+            - name: STRIPE_SECRET_KEY
+              valueFrom: { secretKeyRef: { name: mm-dev-stripe-secret-key, key: latest } }
+            - name: STRIPE_WEBHOOK_SECRET
+              valueFrom: { secretKeyRef: { name: mm-dev-stripe-webhook-secret, key: latest } }
+            - name: PRACTICE_SESSION_SECRET
+              valueFrom: { secretKeyRef: { name: mm-dev-practice-session-secret, key: latest } }
+            - name: NVIDIA_API_KEY
+              valueFrom: { secretKeyRef: { name: mm-dev-nvidia-api-key, key: latest } }
+            - name: MM_EDGE_GATE_SECRET
+              valueFrom: { secretKeyRef: { name: mm-dev-edge-gate-secret, key: latest } }

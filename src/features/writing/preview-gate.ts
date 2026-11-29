@@ -8,9 +8,11 @@
  * Playwright configs, whose web server is a PRODUCTION build. Never set it on a
  * real deployment; VERCEL_ENV === "production" overrides it anyway.
  */
+
+import { deployEnv } from "@/lib/security/deploy-env";
 export function isWritingPreviewAllowed(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): boolean {
-  if (env.VERCEL_ENV === "production") return false;
+  if (deployEnv(env) === "production") return false;
   return env.NODE_ENV !== "production" || env.WRITING_PREVIEW_ENABLED === "1";
 }

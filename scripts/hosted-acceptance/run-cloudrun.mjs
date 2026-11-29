@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Launches the hosted DEV acceptance suite against a Railway DEV service. Railway counterpart of run.mjs.
+ * Launches the hosted DEV acceptance suite against the Google Cloud Run DEV service. Cloud Run counterpart of run.mjs.
  *
- *   node scripts/hosted-acceptance/run-railway.mjs <https://....up.railway.app> [--env <path to .env.local>] [-- <playwright args>]
+ *   MM_EDGE_GATE_SECRET=<gate secret> node scripts/hosted-acceptance/run-cloudrun.mjs <https://mindmosaic-dev-....run.app> \
+ *       [--env <path to .env.local>] [-- <playwright args>]
  *
- * - Refuses anything but a Railway-generated domain and the DEV Supabase project.
- * - Railway has no Deployment Protection, so there is no bypass secret to fetch. The specs still call
- *   requireEnv("VERCEL_AUTOMATION_BYPASS_SECRET"); it is set to an inert marker, and the resulting
- *   x-vercel-protection-bypass header is ignored by the app. If an edge gate is adopted (docs/railway/
- *   FEASIBILITY-AND-PLAN.md, decision D4), HOSTED_EDGE_SECRET replaces the marker.
- * - Reads Supabase settings from the env file without printing them.
- * - Records the deployed commit from /api/health next to the report so evidence is tied to a build.
+ * - Refuses anything but a run.app service named mindmosaic-dev* and any Supabase other than the DEV project.
+ * - There is no Vercel Deployment Protection here. The app's edge gate (src/lib/security/edge-gate.ts) takes its place:
+ *   the gate secret is passed to the specs through VERCEL_AUTOMATION_BYPASS_SECRET, which they already send as the
+ *   x-vercel-protection-bypass header; the gate accepts that header as an alias, so the specs run unmodified.
+ *   The secret is read from the environment only, never from argv, and never written to the evidence folder.
+ * - Records the deployed commit from /api/health and the run's wall-clock next to the report.
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -25,8 +25,13 @@ const url = own[0];
 const envIdx = own.indexOf("--env");
 const envFile = envIdx === -1 ? path.resolve(".env.local") : own[envIdx + 1];
 
-if (!/^https:\/\/(?=[a-z0-9-]*mindmosaic)(?=[a-z0-9-]*dev)[a-z0-9-]+\.up\.railway\.app$/.test(url || "")) {
-  console.error("ABORT: first argument must be the Railway DEV service URL (*.up.railway.app)");
+if (!/^https:\/\/mindmosaic-dev-[a-z0-9-]+\.(?:[a-z0-9-]+\.)?run\.app$/.test(url || "")) {
+  console.error("ABORT: first argument must be the Cloud Run DEV service URL (mindmosaic-dev-*.run.app)");
+  process.exit(2);
+}
+const gateSecret = process.env.MM_EDGE_GATE_SECRET;
+if (!gateSecret || gateSecret.length < 24) {
+  console.error("ABORT: set MM_EDGE_GATE_SECRET (at least 24 characters) in the environment");
   process.exit(2);
 }
 
@@ -40,21 +45,25 @@ if (env.NEXT_PUBLIC_SUPABASE_URL !== `https://${DEV_REF}.supabase.co` || !env.SU
   process.exit(2);
 }
 
-const edgeSecret = process.env.HOSTED_EDGE_SECRET || "no-edge-protection";
-const health = await fetch(`${url}/api/health`, { redirect: "manual", headers: { "x-vercel-protection-bypass": edgeSecret } });
+const health = await fetch(`${url}/api/health`, { redirect: "manual" });
 if (health.status !== 200) {
   console.error(`ABORT: ${url}/api/health answered ${health.status}`);
   process.exit(3);
 }
 const { commit } = await health.json();
-const runId = `rw${Date.now().toString(36)}`;
+const unauth = await fetch(`${url}/`, { redirect: "manual" });
+if (unauth.status === 200) {
+  console.error("ABORT: edge gate is not closing the service (unauthenticated / answered 200). Refusing to test an open DEV.");
+  process.exit(4);
+}
+const runId = `cr${Date.now().toString(36)}`;
 const outDir = path.resolve("test-results", "hosted", runId);
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(
   path.join(outDir, "deployment.json"),
-  JSON.stringify({ runId, platform: "railway", url, commit, supabase: DEV_REF, startedAt: new Date().toISOString() }, null, 2),
+  JSON.stringify({ runId, platform: "cloudrun", url, commit, supabase: DEV_REF, startedAt: new Date().toISOString() }, null, 2),
 );
-console.log(`railway hosted acceptance ${runId}: ${commit}`);
+console.log(`cloud run hosted acceptance ${runId}: ${commit}`);
 const res = spawnSync(
   process.platform === "win32" ? "npx.cmd" : "npx",
   ["playwright", "test", "-c", process.env.HOSTED_CONFIG ?? "playwright.hosted.config.ts", ...pwArgs],
@@ -63,7 +72,7 @@ const res = spawnSync(
     shell: process.platform === "win32",
     env: {
       ...process.env,
-      HOSTED_PLATFORM: "railway",
+      HOSTED_PLATFORM: "cloudrun",
       HOSTED_URL: url,
       HOSTED_RUN_ID: runId,
       HOSTED_OUTPUT: outDir,
@@ -71,7 +80,7 @@ const res = spawnSync(
       NEXT_PUBLIC_SUPABASE_URL: env.NEXT_PUBLIC_SUPABASE_URL,
       NEXT_PUBLIC_SUPABASE_ANON_KEY: env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
       SUPABASE_SERVICE_ROLE_KEY: env.SUPABASE_SERVICE_ROLE_KEY,
-      VERCEL_AUTOMATION_BYPASS_SECRET: edgeSecret,
+      VERCEL_AUTOMATION_BYPASS_SECRET: gateSecret,
       HOSTED_MAIL_BASE: process.env.HOSTED_MAIL_BASE || "",
       HOSTED_CONFIRM: process.env.HOSTED_CONFIRM || "",
     },

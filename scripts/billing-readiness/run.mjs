@@ -27,9 +27,11 @@ function read(file, name) {
   throw new Error(`${name} missing from ${file}`);
 }
 
+// Cloud Run DEV targets use their own launcher (edge-gate secret from MM_EDGE_GATE_SECRET instead of the Vercel bypass).
+const launcher = /\.run\.app$/.test(new URL(url).hostname) ? "run-cloudrun.mjs" : "run.mjs";
 const res = spawnSync(
   process.execPath,
-  ["scripts/hosted-acceptance/run.mjs", url, "--env", envFile, "--", ...rest],
+  [`scripts/hosted-acceptance/${launcher}`, url, "--env", envFile, "--", ...rest],
   {
     stdio: "inherit",
     env: {

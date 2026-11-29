@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 
 import { denyArchivedSessions } from "./archived-session";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./config";
+import { isHostedRuntime } from "@/lib/security/deploy-env";
 
 /**
  * Server Supabase client for Server Components, Route Handlers and Server
@@ -16,7 +17,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./config";
  */
 export async function createClient() {
   const cookieStore = await cookies();
-  const forceSecure = process.env.VERCEL === "1";
+  const forceSecure = isHostedRuntime();
 
   const client = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
