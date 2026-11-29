@@ -58,6 +58,17 @@ describe("platform-neutral deploy environment", () => {
     expect(clientAddress(request, env({}))).toBeNull();
   });
 
+  it("on Cloud Run trusts only the hop Google appended, never a client-supplied one", () => {
+    const spoofed = new Request("https://x.test/", {
+      headers: { "x-forwarded-for": "198.51.100.1, 203.0.113.9", "x-real-ip": "198.51.100.2" },
+    });
+    expect(clientAddress(spoofed, CLOUD_RUN)).toBe("203.0.113.9");
+    const realIpOnly = new Request("https://x.test/", { headers: { "x-real-ip": "198.51.100.2" } });
+    expect(clientAddress(realIpOnly, CLOUD_RUN)).toBeNull();
+    // Vercel overwrites the header, so its first hop stays the client.
+    expect(clientAddress(spoofed, env({ VERCEL: "1" }))).toBe("198.51.100.1");
+  });
+
   it("lets a declared Cloud Run DEV preview run the DEV tooling", () => {
     const dev = env({ ...CLOUD_RUN, MM_DEPLOY_ENV: "preview", PRACTICE_SESSION_SECRET: "x".repeat(40) });
     expect(uatAssistantAvailability(dev).allowed).toBe(true);

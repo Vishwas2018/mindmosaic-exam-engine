@@ -1,7 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { buildContentSecurityPolicy } from "@/lib/security/csp";
-import { EDGE_GATE_COOKIE, EDGE_GATE_HEADER, EDGE_GATE_HEADER_COMPAT, EDGE_GATE_QUERY, edgeGateCookieValue, evaluateEdgeGate } from "@/lib/security/edge-gate";
+import {
+  EDGE_GATE_COOKIE,
+  EDGE_GATE_COOKIE_TTL_SECONDS,
+  EDGE_GATE_HEADER,
+  EDGE_GATE_HEADER_COMPAT,
+  edgeGateCookieValue,
+  edgeGatePage,
+  edgeGateSecret,
+  edgeGateSecretMatches,
+  evaluateEdgeGate,
+  safeNextPath,
+} from "@/lib/security/edge-gate";
 import { updateSession } from "@/lib/supabase/middleware";
 import { deployEnv } from "@/lib/security/deploy-env";
 
@@ -44,37 +55,60 @@ function localSupabaseConnectSrc(request: NextRequest): string[] {
   }
 }
 
-export async function proxy(request: NextRequest) {
+const GATE_HEADERS = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" };
+
+function gatePageResponse(nextPath: string, status: number, failed = false): NextResponse {
+  return new NextResponse(edgeGatePage(nextPath, failed), {
+    status,
+    headers: {
+      ...GATE_HEADERS,
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    },
+  });
+}
+
+/** DEV access wall (src/lib/security/edge-gate.ts). Returns a response when the request stops here, else null. */
+async function applyEdgeGate(request: NextRequest): Promise<NextResponse | null> {
+  const { pathname, search } = request.nextUrl;
   const gate = evaluateEdgeGate({
     env: process.env,
-    pathname: request.nextUrl.pathname,
+    pathname,
     header: request.headers.get(EDGE_GATE_HEADER) ?? request.headers.get(EDGE_GATE_HEADER_COMPAT),
     cookie: request.cookies.get(EDGE_GATE_COOKIE)?.value,
-    query: request.nextUrl.searchParams.get(EDGE_GATE_QUERY),
   });
-  if (gate.action === "unavailable") return new NextResponse("Service unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
-  if (gate.action === "deny") return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
-  if (gate.action === "grant") {
-    const clean = new URLSearchParams(request.nextUrl.searchParams);
-    clean.delete(EDGE_GATE_QUERY);
-    const query = clean.toString();
+  if (gate.action === "allow") return null;
+  if (gate.action === "unavailable") return new NextResponse("Service unavailable", { status: 503, headers: GATE_HEADERS });
+  if (gate.action === "login") {
+    if (request.method !== "POST") return gatePageResponse("/", 200);
+    const form = await request.formData().catch(() => null);
+    const nextPath = safeNextPath(typeof form?.get("next") === "string" ? (form.get("next") as string) : "/");
+    const key = form?.get("key");
+    if (typeof key !== "string" || !edgeGateSecretMatches(key)) return gatePageResponse(nextPath, 401, true);
     // Next requires an absolute Location. Behind a TLS-terminating proxy nextUrl's origin is not the public one, so
     // rebuild it from the forwarded protocol and the Host header. Only reached after the caller proved the secret.
     const proto = request.headers.get("x-forwarded-proto") === "http" ? "http" : "https";
     const host = request.headers.get("host") ?? request.nextUrl.host;
-    const location = new URL(`${request.nextUrl.pathname}${query ? `?${query}` : ""}`, `${proto}://${host}`);
-    const redirect = NextResponse.redirect(location, 307);
-    redirect.cookies.set(EDGE_GATE_COOKIE, edgeGateCookieValue(process.env.MM_EDGE_GATE_SECRET!.trim()), {
+    const redirect = NextResponse.redirect(new URL(nextPath, `${proto}://${host}`), 303);
+    redirect.cookies.set(EDGE_GATE_COOKIE, edgeGateCookieValue(edgeGateSecret()), {
       httpOnly: true,
-      secure: true,
+      secure: proto === "https",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 12,
+      maxAge: EDGE_GATE_COOKIE_TTL_SECONDS,
     });
-    redirect.headers.set("Cache-Control", "no-store");
-    redirect.headers.set("Referrer-Policy", "no-referrer");
+    for (const [name, value] of Object.entries(GATE_HEADERS)) redirect.headers.set(name, value);
     return redirect;
   }
+  // Denied. A browser navigation gets the gate page; every other request (APIs, fetches, crawlers) a bare 404.
+  const wantsHtml = request.method === "GET" && (request.headers.get("accept") ?? "").includes("text/html");
+  if (wantsHtml) return gatePageResponse(safeNextPath(`${pathname}${search}`), 401);
+  return new NextResponse("Not found", { status: 404, headers: GATE_HEADERS });
+}
+
+export async function proxy(request: NextRequest) {
+  const gated = await applyEdgeGate(request);
+  if (gated) return gated;
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildContentSecurityPolicy(nonce, localSupabaseConnectSrc(request));
   const requestHeaders = new Headers(request.headers);

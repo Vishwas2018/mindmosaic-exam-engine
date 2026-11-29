@@ -11,6 +11,7 @@
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const args = process.argv.slice(2);
@@ -25,6 +26,17 @@ if (!secretName || !/^mm-dev-[a-z0-9-]+$/.test(secretName) || (!generate && !a))
 let value;
 if (generate) {
   value = randomBytes(32).toString("hex");
+  // The owner needs a generated value (e.g. the edge-gate access key), so keep one copy in a private local file
+  // OUTSIDE the repository: MM_CREDENTIALS_DIR, default ~/.mindmosaic-dev. Never printed.
+  const dir = process.env.MM_CREDENTIALS_DIR || path.join(os.homedir(), ".mindmosaic-dev");
+  if (path.resolve(dir).startsWith(path.resolve("."))) {
+    console.error("ABORT: MM_CREDENTIALS_DIR must be outside the repository");
+    process.exit(2);
+  }
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const out = path.join(dir, `${secretName}.env`);
+  fs.writeFileSync(out, `${secretName.replace(/^mm-dev-/, "").replace(/-/g, "_").toUpperCase()}=${value}\n`, { mode: 0o600 });
+  console.log(`generated value saved to ${out} (not shown)`);
 } else {
   const file = path.resolve(c ?? ".env.local");
   const line = fs.readFileSync(file, "utf8").split(/\r?\n/).find((l) => l.startsWith(`${a}=`));

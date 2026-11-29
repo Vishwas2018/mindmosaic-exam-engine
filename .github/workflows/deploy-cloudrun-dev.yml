@@ -1,10 +1,18 @@
 name: Deploy DEV to Cloud Run
 
-# Manual only. Nothing deploys on push or merge. DEV project only: the workflow refuses a project id that
-# looks like production and a ref other than dev or the feature branch. Authentication is GitHub OIDC (Workload
-# Identity Federation): there is no stored Google key. Secrets stay in Secret Manager and are referenced by name in
-# deploy/cloudrun/service.yaml; this workflow never sees their values.
+# DEV only. Deploys on every push to `dev` (code changes only) and on manual dispatch from `dev`.
+# - Authentication is GitHub OIDC (Workload Identity Federation): no stored Google key. The Google side only trusts
+#   tokens from this repository's `gcp-dev` environment on refs/heads/dev (attribute condition, docs/cloudrun/RUNBOOK.md).
+# - The workflow only swaps the container IMAGE of the existing service. Environment variables and Secret Manager
+#   references were applied from deploy/cloudrun/service.yaml by the owner and are preserved by `gcloud run deploy`.
+#   This workflow never sees a secret value, never changes IAM, and cannot target production.
 on:
+  push:
+    branches: [dev]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "content/**/drafts/**"
   workflow_dispatch:
     inputs:
       action:
@@ -41,8 +49,8 @@ jobs:
           PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
           REF: ${{ github.ref }}
         run: |
-          case "$PROJECT_ID" in ""|*prod*|*production*) echo "::error::GCP_PROJECT_ID missing or looks like production"; exit 1;; esac
-          case "$REF" in refs/heads/dev|refs/heads/feat/gcp-cloud-run-dev) ;; *) echo "::error::ref $REF may not deploy DEV"; exit 1;; esac
+          case "$PROJECT_ID" in mindmosaic-dev) ;; *) echo "::error::GCP_PROJECT_ID must be mindmosaic-dev"; exit 1;; esac
+          [ "$REF" = refs/heads/dev ] || { echo "::error::ref $REF may not deploy DEV"; exit 1; }
 
       - uses: actions/checkout@v4
 
@@ -54,39 +62,36 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v2
 
       - name: Rollback
-        if: inputs.action == 'rollback'
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'rollback'
         env:
           REVISION: ${{ inputs.rollback_revision }}
         run: |
-          [ -n "$REVISION" ] || { echo "::error::rollback_revision is required"; exit 1; }
+          [[ "$REVISION" =~ ^mindmosaic-dev-[0-9]{5}-[a-z0-9]{3}$ ]] || { echo "::error::rollback_revision must look like mindmosaic-dev-00007-abc"; exit 1; }
           gcloud run services update-traffic "$SERVICE" --region "$REGION" --to-revisions "$REVISION=100" --project "${{ vars.GCP_PROJECT_ID }}"
 
       - name: Build and push image
-        if: inputs.action == 'deploy'
+        if: github.event_name == 'push' || inputs.action == 'deploy'
         env:
           PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: |
           gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
           IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$AR_REPO/web:${GITHUB_SHA}"
           docker build -f deploy/cloudrun/Dockerfile \
-            --build-arg NEXT_PUBLIC_SUPABASE_URL="${{ vars.NEXT_PUBLIC_SUPABASE_URL }}" \
-            --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY="${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" \
-            --build-arg NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="${{ vars.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY }}" \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL=https://mfglzabnayacssgertat.supabase.co \
+            --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
             --build-arg GIT_SHA="${GITHUB_SHA}" \
             -t "$IMAGE" .
           docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
 
-      - name: Deploy
-        if: inputs.action == 'deploy'
+      - name: Deploy image (config preserved)
+        if: github.event_name == 'push' || inputs.action == 'deploy'
         env:
           PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-          PUBLIC_HOST: ${{ vars.CLOUDRUN_PUBLIC_HOST }}
         run: |
-          export GIT_SHA="${GITHUB_SHA}" REGION PROJECT_ID PUBLIC_HOST
-          envsubst '${PROJECT_ID} ${REGION} ${GIT_SHA} ${PUBLIC_HOST}' < deploy/cloudrun/service.yaml > "$RUNNER_TEMP/service.yaml"
-          gcloud run services replace "$RUNNER_TEMP/service.yaml" --region "$REGION" --project "$PROJECT_ID"
-          # Public invocation (allUsers -> run.invoker) is granted once by the owner (guide step 11); the deployer
-          # account deliberately cannot change IAM policy.
+          gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --project "$PROJECT_ID" \
+            --update-labels "commit=${GITHUB_SHA::12}" --quiet
 
       - name: Smoke
         env:
@@ -94,15 +99,18 @@ jobs:
         run: |
           URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --project "${{ vars.GCP_PROJECT_ID }}" --format 'value(status.url)')"
           for i in 1 2 3 4 5 6; do
-            code="$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/health" || true)"
-            [ "$code" = 200 ] && break; sleep 10
+            body="$(curl -sf "$URL/api/health" || true)"
+            [ -n "$body" ] && break; sleep 10
           done
-          if [ "$code" = 403 ]; then echo "::warning::403: public invoker not granted yet (guide step 11). Deploy succeeded; smoke skipped."; exit 0; fi
-          [ "$code" = 200 ] || { echo "::error::/api/health answered $code"; exit 1; }
-          closed="$(curl -s -o /dev/null -w '%{http_code}' "$URL/")"
-          [ "$closed" != 200 ] || { echo "::error::edge gate is not closing the service (/ answered 200)"; exit 1; }
-          echo "health=200 closed-without-gate=$closed"
+          echo "health: $body"
+          if [ "${{ github.event_name == 'push' || inputs.action == 'deploy' }}" = true ]; then
+            echo "$body" | grep -q "\"commit\":\"${GITHUB_SHA::12}\"" || { echo "::error::health does not report ${GITHUB_SHA::12}"; exit 1; }
+          fi
+          echo "$body" | grep -q '"environment":"preview"' || { echo "::error::service is not classified as preview"; exit 1; }
+          closed="$(curl -s -o /dev/null -w '%{http_code}' "$URL/api/exam/session")"
+          [ "$closed" = 404 ] || { echo "::error::edge gate is not closing the service (/api/exam/session answered $closed)"; exit 1; }
           if [ -n "$EDGE_GATE" ]; then
             open="$(curl -s -o /dev/null -w '%{http_code}' -H "x-mm-edge-gate: $EDGE_GATE" "$URL/")"
             [ "$open" = 200 ] || { echo "::error::gated request answered $open"; exit 1; }
           fi
+          echo "smoke ok: health=200 closed-without-gate=$closed"
