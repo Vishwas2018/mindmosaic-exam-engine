@@ -40,6 +40,9 @@ env:
 
 jobs:
   deploy:
+    # Push-triggered deploys run only while the repository variable CLOUDRUN_AUTODEPLOY is 'true' (the owner turns it
+    # off while the Cloud Run spend cap holds the service paused). Manual dispatch always runs.
+    if: github.event_name == 'workflow_dispatch' || vars.CLOUDRUN_AUTODEPLOY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: gcp-dev

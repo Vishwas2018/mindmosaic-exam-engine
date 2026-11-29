@@ -6,7 +6,7 @@ Stripe cannot send Google credentials, and a Supabase email link is opened by a 
 
 | Control | Where | Behaviour |
 |---|---|---|
-| Edge gate | `src/lib/security/edge-gate.ts`, wired first in `src/proxy.ts` | Every request needs the gate secret: header `x-mm-edge-gate` (or the `x-vercel-protection-bypass` alias the hosted suites already send), the `mm_edge_gate` cookie (holds a hash, HttpOnly, Secure, SameSite=Lax, 12 h), or `?mm_gate=<secret>` once (sets the cookie, redirects to the clean path, `no-store`, `Referrer-Policy: no-referrer`). Failure answers **404** with no body. |
+| Edge gate | `src/lib/security/edge-gate.ts`, wired first in `src/proxy.ts` | Every request needs the gate secret: header `x-mm-edge-gate` (or the `x-vercel-protection-bypass` alias the hosted suites already send), or the `mm_edge_gate` cookie (`<expiry>.<HMAC>`, HttpOnly, Secure, SameSite=Lax, 12 h, verified server-side) obtained by POSTing the key to `/__edge-gate` from the gate page. The secret is **never** accepted from a URL. Failure: a browser navigation gets the 401 gate page, and anything else gets **404**. Validation evidence: [CLOUD-RUN-SECURITY-VALIDATION.md](./CLOUD-RUN-SECURITY-VALIDATION.md). |
 | Allow-list (no gate) | same | `/api/health`, `/api/stripe/webhook`, `/auth/callback`, `/auth/confirm`. Webhook: HMAC signature over the raw body, idempotent by event id. Auth routes: do nothing without a single-use Supabase token. Exact matches only. |
 | Fail closed | `MM_EDGE_GATE_REQUIRED=1` | Missing or under-24-character secret makes everything except `/api/health` answer 503. |
 | Constant-time compare | `timingSafeEqual` over SHA-256 digests | no length or prefix leak |
