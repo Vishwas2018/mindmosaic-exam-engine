@@ -11,7 +11,7 @@ Cloud Run needs a **billing account with a card**, even to use only the free tie
 | | Free Trial ($300 credit, 90 days, if you are eligible) | Pay-as-you-go from day one |
 |---|---|---|
 | Can it charge your card? | **No.** Google does not bill until you click "Activate full account". Spend beyond credit just stops the resources. | Yes, anything beyond the free tiers. |
-| Hard cap by construction | Yes | No (budgets only alert) |
+| Hard cap | Yes (credit) | Native Cloud Run spend cap only (not egress, Artifact Registry, Secret Manager) |
 | Fits "no paid resource without approval" | **Best fit.** Start here. | Needs your explicit approval |
 
 Recommendation: **start on the Free Trial** and do not upgrade until the benchmark (docs/cloudrun/RUNBOOK.md section 8) says GO. Caveat: a trial ends after 90 days, at which point DEV stops unless you upgrade.
@@ -29,13 +29,13 @@ Recommendation: **start on the Free Trial** and do not upgrade until the benchma
 **5. Review, then run the bootstrap** from the repo root:
 
 ```bash
-PROJECT_ID=<project id> BILLING_ACCOUNT=<billing id> BUDGET_AMOUNT=5 bash deploy/cloudrun/bootstrap.sh          # dry run, prints commands
-APPLY=1 PROJECT_ID=<project id> BILLING_ACCOUNT=<billing id> BUDGET_AMOUNT=5 bash deploy/cloudrun/bootstrap.sh   # execute
+PROJECT_ID=<project id> bash deploy/cloudrun/bootstrap.sh          # dry run, prints commands
+APPLY=1 PROJECT_ID=<project id> bash deploy/cloudrun/bootstrap.sh   # execute
 ```
 
-It enables six APIs; creates the Artifact Registry repo (keeps the 2 newest images), two service accounts, six **empty** secrets with per-secret access for the runtime account, a GitHub OIDC trust limited to this repository, and a budget with alerts at 50 percent, 90 percent, 100 percent and forecast 100 percent. `BUDGET_AMOUNT` is in your billing currency. Cost: $0 inside the free tiers.
+It enables seven APIs (run, artifactregistry, secretmanager, iam, iamcredentials, sts, cloudresourcemanager); creates the Artifact Registry repo (keeps the 2 newest images), two service accounts, six **empty** secrets with per-secret access for the runtime account, a GitHub OIDC trust limited to this repository . It does not create a budget: cost control is the native Cloud Run spend cap you configure in the Console (COST-CONTROL.md section 4). Set `BILLING_ACCOUNT` and `BUDGET_AMOUNT` to add an optional alerts-only budget. Cost: $0 inside the free tiers.
 
-**6. Budget email recipients.** Console, Billing, Budgets & alerts, `mindmosaic-dev`: confirm your email gets the alerts (billing admins do by default). Add a second address if you want one.
+**6. Spend cap.** Console, Billing, Budgets & alerts: confirm a "Spend cap enforcement" budget on Cloud Run for `mindmosaic-dev` (done, $0). Alerts at 50, 80, 100 percent go to billing admins and project owners.
 
 **7. Put the six secret values in** (values never print; the script reads your local `.env.local`, which stays untracked):
 

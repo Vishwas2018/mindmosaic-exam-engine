@@ -26,7 +26,7 @@ Actions, same workflow, action `rollback`, `rollback_revision=<name>`. Names: `g
 
 - Health: `curl https://<url>/api/health` returns `{"status":"ok","commit":"<12 chars>"}`.
 - Logs: Console, Cloud Run, Logs, or `gcloud run services logs read mindmosaic-dev --region europe-west9 --limit 50`. Logs hold no secrets by design; Cloud Logging has a free 50 GiB monthly allowance.
-- Spend: Console, Billing, Reports, filter the project. Budget emails fire at 50, 90, 100 percent and forecast 100.
+- Spend: Console, Billing, Reports, filter the project. Spend-cap emails fire at 50, 80, 100 percent; at 100 percent new Cloud Run usage is paused (Budgets and alerts, "Lift spend cap" to resume).
 - Instances: Cloud Run metrics, "Billable instance time" and "Container memory utilization". The sizing review in COST-CONTROL.md applies when memory p95 exceeds 80 percent or CPU p95 exceeds 70 percent.
 
 ## 5. Common faults

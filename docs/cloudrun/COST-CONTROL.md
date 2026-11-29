@@ -47,24 +47,19 @@ Not in the table, and relevant above about 100 concurrent sittings: **max instan
 
 Hosted comparisons (from the Railway and Vercel assessments, same model): Railway about $7 to $45, Vercel Pro about $20 flat. At 1,000 students Cloud Run is cheapest in A and B and about equal to Railway in C.
 
-## 4. Budget alerts [docs]
+## 4. Spend cap (native) and budget alerts [docs]
 
-`bootstrap.sh` creates one budget on the project with alerts at **50, 90 and 100 percent of actual spend and 100 percent of forecast**. Pick `BUDGET_AMOUNT` in your billing currency: **$5 is sensible for DEV** (above any scenario for 100 students). Alerts go to billing admins by email. Budgets alert; **they do not stop spend** [docs].
+Google Cloud now offers a **native spend cap** for Cloud Run (Console, Billing, Budgets and alerts, Create budget, "Spend cap enforcement"; docs: `billing/docs/how-to/budgets-spend-caps`, retrieved 2026-11-29). The owner configured a **$0 monthly cap** on `run.googleapis.com` for project `mindmosaic-dev`. Do not raise it without a decision.
 
-## 5. Spending caps: what exists and what does not [docs]
+What the documentation says [docs]:
+- Enforced when **gross estimated** usage cost exceeds 100 percent of the target. Only **new** Cloud Run usage in that project is paused for the rest of the month; nothing is deleted; in-flight requests finish and are billed.
+- Enforcement is **not instant**; overage is billed as normal. Notifications at 50, 80, 100 percent go to billing admins and project owners.
+- Covers Cloud Run, Cloud Run functions, Gemini API and Vertex only. **Artifact Registry, Secret Manager, network egress and Logging are not capped.**
+- Lift: Budgets and alerts, open the budget, "Lift spend cap". Resets on the 1st of the month. A cap cannot be edited while enforced, and an alerts-only budget cannot be converted.
 
-Google Cloud has **no native hard spending cap**. What is available, strongest first:
+**Open risk (verify on first deploy):** the cap uses gross cost "without savings or credits". If the free allowance is counted as gross cost before the free-tier credit, a $0 cap could pause the service at the first request and the free tier would never apply. The page does not say. Test with the first smoke run; if the service is paused with no real charge, raise the target to about $1 to $2 (an owner decision) rather than disable the cap.
 
-| Control | Stops spend? | Notes |
-|---|---|---|
-| **Free Trial credit** | **Yes, by construction** | A trial account is never charged until you upgrade. Spend past the credit stops resources. Recommended start (ACCOUNT-SETUP.md). |
-| Max instances = 1 (set) | Caps compute concurrency | Bounds the compute rate to 1 vCPU, about $0.12 an hour at full tilt in Tier 2 (about $96 a month if it ran flat out all month, which a 60 s timeout and request-based billing make implausible). |
-| Request timeout 60 s | Bounds each request | |
-| Budget Pub/Sub kill switch (`deploy/cloudrun/budget-guard`, **optional, not deployed**) | Yes, with a delay | Removes `allUsers` from the service when the budget is reached, so the service answers 403 and stops accruing request time. Reversible with one command. Billing data lags hours, so it can overshoot. |
-| Disable billing on the project via the Billing API | Yes, blunt | Stops all paid and free resources; Google documents this pattern [docs]. Overshoot possible; resources may be deleted. Not implemented: too destructive for DEV by default. |
-| Delete the service or project | Yes | Manual. |
-
-To deploy the optional guard later: create a Pub/Sub topic, connect the budget to it (Billing, Budgets, "Connect a Pub/Sub topic"), deploy `budget-guard` as a Cloud Run function (Node 22, entry `budgetGuard`, env `PROJECT_ID`), and grant its service account `run.services.getIamPolicy` and `run.services.setIamPolicy` on the one service only. It needs the owner's approval (a function and a topic are additional resources, each inside free tiers).
+Egress is the one cost the cap cannot stop; at DEV volumes it is under $1 a month (section 3).
 
 ## 6. Where the free tier is thin
 
