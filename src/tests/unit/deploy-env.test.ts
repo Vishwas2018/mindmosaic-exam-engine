@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { deployEnv, isDeployedBuild, isHostedRuntime } from "@/lib/security/deploy-env";
-import { clientAddress } from "@/lib/security/rate-limit";
+import { clientAddress, trustedProxyHops } from "@/lib/security/rate-limit";
 import { guardRequired } from "@/lib/security/guard-store";
 import { deployedGateFallback } from "@/server/exam-bank";
 import { practiceTokenKey } from "@/server/practice-session-token";
@@ -75,6 +75,26 @@ describe("platform-neutral deploy environment", () => {
     expect(clientAddress(realIpOnly, CLOUD_RUN)).toBeNull();
     // Vercel overwrites the header, so its first hop stays the client.
     expect(clientAddress(spoofed, env({ VERCEL: "1" }))).toBe("198.51.100.1");
+  });
+
+  it("behind N appending proxies (e.g. Cloudflare -> Traefik) trusts the hop the outermost one wrote", () => {
+    const hosted = { MM_HOSTED: "1" };
+    const chain = new Request("https://x.test/", {
+      headers: { "x-forwarded-for": "198.51.100.1, 203.0.113.9, 172.70.1.1" },
+    });
+    expect(clientAddress(chain, env(hosted))).toBe("172.70.1.1");
+    expect(clientAddress(chain, env({ ...hosted, MM_TRUSTED_PROXY_HOPS: "2" }))).toBe("203.0.113.9");
+    // Fewer hops than proxies: the earliest hop is used rather than nothing.
+    const short = new Request("https://x.test/", { headers: { "x-forwarded-for": "203.0.113.9" } });
+    expect(clientAddress(short, env({ ...hosted, MM_TRUSTED_PROXY_HOPS: "2" }))).toBe("203.0.113.9");
+  });
+
+  it("falls back to one trusted hop for any invalid MM_TRUSTED_PROXY_HOPS", () => {
+    for (const value of ["0", "6", "-1", "2.5", "two", " ", "99"]) {
+      expect(trustedProxyHops(env({ MM_TRUSTED_PROXY_HOPS: value }))).toBe(1);
+    }
+    expect(trustedProxyHops(env({}))).toBe(1);
+    expect(trustedProxyHops(env({ MM_TRUSTED_PROXY_HOPS: "3" }))).toBe(3);
   });
 
   it("lets a declared Cloud Run DEV preview run the DEV tooling", () => {

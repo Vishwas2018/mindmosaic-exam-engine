@@ -15,6 +15,7 @@ import {
 } from "@/features/practice-studio/availability";
 
 import { countLabel } from "@/lib/format-count";
+import { useHydrated } from "@/lib/use-hydrated";
 const STYLES = [
   { style: "naplan_style", label: "NAPLAN-style", desc: "Curriculum assessment format" },
   { style: "icas_style", label: "ICAS-style", desc: "Competition & extension format" },
@@ -37,6 +38,7 @@ export function PracticeStudioSelector({
   const [selectedStrandKey, setSelectedStrandKey] = useState<string | null>(null);
   const [selectedSetSize, setSelectedSetSize] = useState<number | null>(null);
   const [isUntimed, setIsUntimed] = useState<boolean>(true);
+  const hydrated = useHydrated();
 
   // Global integrity check
   const isUnchecked = availability.integrity === "unknown";
@@ -136,8 +138,9 @@ export function PracticeStudioSelector({
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_360px]">
-      {/* 5-Step Selector Form */}
-      <div className="space-y-8">
+      {/* 5-Step Selector Form. Disabled until hydrated: a click on the server-rendered buttons before React
+          attaches its handlers would otherwise be silently dropped (the choice looks taken but is not). */}
+      <fieldset disabled={!hydrated} className="m-0 min-w-0 space-y-8 border-0 p-0">
         {/* Step 1: Year Level */}
         <section aria-labelledby="step-year-heading" className="rounded-2xl border border-mm-line bg-white p-6 shadow-xs">
           <div className="flex items-center justify-between">
@@ -418,7 +421,7 @@ export function PracticeStudioSelector({
             </div>
           </section>
         )}
-      </div>
+      </fieldset>
 
       {/* Summary Rail */}
       <aside aria-label="Practice set summary" className="h-fit space-y-4 lg:sticky lg:top-8">

@@ -12,8 +12,8 @@ import { isHostedRuntime } from "@/lib/security/deploy-env";
  *  - the browser identifier (a tight per-browser limit), so one noisy device cannot consume the shared ceiling
  *    and a script that discards its cookie is still stopped by the address ceiling.
  *
- * The address is the platform-written hop of x-forwarded-for (first on Vercel, which overwrites it; last on Cloud
- * Run, whose front end appends it), trusted only on a hosted runtime;
+ * The address is the platform-written hop of x-forwarded-for (first on Vercel, which overwrites it; on Cloud Run
+ * and behind appending reverse proxies, the MM_TRUSTED_PROXY_HOPS-th from the end), trusted only on a hosted runtime;
  * elsewhere (local runs, CI) address-based limiting is off so the e2e suites, which share one loopback client,
  * are unaffected. Hosted, the store is mandatory and an error or missing Redis FAILS CLOSED (reason "unavailable");
  * off-host, a store error fails open.
@@ -25,13 +25,30 @@ export type RateLimitDecision =
 
 const UNAVAILABLE_RETRY_SECONDS = 15;
 
+const MAX_TRUSTED_PROXY_HOPS = 5;
+
+/**
+ * How many reverse proxies in front of the app each APPEND one address to x-forwarded-for. 1 (the default) fits
+ * Cloud Run and a single proxy such as Coolify's Traefik; Cloudflare in front of Traefik is 2. Anything that is not
+ * an integer in 1..5 falls back to 1, the setting that never trusts a client-supplied hop.
+ */
+export function trustedProxyHops(env: NodeJS.ProcessEnv = process.env): number {
+  const raw = env.MM_TRUSTED_PROXY_HOPS?.trim();
+  if (!raw || !/^\d+$/.test(raw)) return 1;
+  const value = Number(raw);
+  return value >= 1 && value <= MAX_TRUSTED_PROXY_HOPS ? value : 1;
+}
+
 export function clientAddress(request: Request, env: NodeJS.ProcessEnv = process.env): string | null {
   if (!isHostedRuntime(env)) return null;
   const hops = (request.headers.get("x-forwarded-for") ?? "").split(",").map((hop) => hop.trim()).filter(Boolean);
-  // Trust only the hop the platform itself wrote. Vercel's edge overwrites x-forwarded-for (and sets x-real-ip), so
-  // its first hop is the client. Google's front end (Cloud Run, any non-Vercel host) APPENDS the address it saw to
-  // whatever the client sent, so there only the LAST hop is trustworthy; x-real-ip is client-controlled and ignored.
-  const candidate = (env.VERCEL === "1" ? hops[0] || request.headers.get("x-real-ip")?.trim() : hops.at(-1)) ?? "";
+  // Trust only a hop a proxy we control wrote. Vercel's edge overwrites x-forwarded-for (and sets x-real-ip), so
+  // its first hop is the client. Google's front end (Cloud Run) and reverse proxies such as Traefik APPEND the
+  // address they saw to whatever the client sent, so there the client is the hop written by the OUTERMOST trusted
+  // proxy: the N-th from the end, N = MM_TRUSTED_PROXY_HOPS (default 1). x-real-ip is client-controlled off Vercel.
+  const fromEnd = trustedProxyHops(env);
+  const appended = hops.length >= fromEnd ? hops.at(-fromEnd) : hops[0];
+  const candidate = (env.VERCEL === "1" ? hops[0] || request.headers.get("x-real-ip")?.trim() : appended) ?? "";
   if (!candidate || candidate.length > 64) return null;
   if (/^[0-9a-f.:]+$/i.test(candidate) === false) return null;
   // IPv6: key by /64 so one subscriber cannot mint unlimited addresses.
