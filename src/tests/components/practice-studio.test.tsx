@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import type {
@@ -103,6 +104,19 @@ describe("PracticeStudioHero", () => {
 });
 
 describe("PracticeStudioSelector", () => {
+  it("disables every choice until hydrated, so a pre-hydration click is never silently dropped", () => {
+    const server = document.createElement("div");
+    server.innerHTML = renderToString(<PracticeStudioSelector availability={mockAvailability} yearLevel={5} />);
+    expect(within(server).getByRole("button", { name: /NAPLAN-style/ })).toBeDisabled();
+    expect(within(server).getByRole("button", { name: /^Year 5/ })).toBeDisabled();
+
+    render(<PracticeStudioSelector availability={mockAvailability} yearLevel={5} />);
+    const naplan = screen.getByRole("button", { name: /NAPLAN-style/ });
+    expect(naplan).toBeEnabled();
+    fireEvent.click(naplan);
+    expect(naplan).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("renders Step 1 with active enrolled year and sibling year disabled", () => {
     render(
       <PracticeStudioSelector

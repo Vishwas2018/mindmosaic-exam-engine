@@ -20,13 +20,17 @@ Production Supabase (`uermhsptduikehuyceiz`) and DEV Supabase (`mfglzabnayacssge
 ## Start it
 
 ```bash
-bash scripts/local-dev/setup.sh          # restart stack from current config, reset DB, bootstrap roles, seed fixtures
-npm run build
-npm run start -- --hostname 127.0.0.1 --port 3000
-# optional, for billing: forward sandbox webhooks to the local app
-stripe listen --api-key "$(grep ^STRIPE_SECRET_KEY= .env.local | cut -d= -f2-)" \
-  --forward-to http://127.0.0.1:3000/api/stripe/webhook
+bash scripts/local-dev/setup.sh            # first time / full reset: restart stack, reset DB, bootstrap roles, seed
+bash scripts/local-dev/manual.sh start --stripe   # day to day: stack + app on :3000 (+ sandbox webhook forwarding)
+bash scripts/local-dev/manual.sh stop             # stop everything it started; local data is kept
 ```
+
+`manual.sh start` builds only when no build exists (`--build` forces one). It runs no test runner or watcher. The
+Stripe forwarder listens for the six events the webhook handles (`checkout.session.completed`,
+`customer.subscription.created/updated/deleted`, `invoice.paid`, `invoice.payment_failed`).
+
+Before running the E2E suites on this stack: `manual.sh stop --keep-db`, `setup.sh --e2e`, and move `.env.local`
+aside (Next.js loads it into the E2E server too).
 
 `setup.sh` refuses to overwrite a `.env.local` it did not write, so a hosted credential file is never clobbered.
 For billing, append to `.env.local`: the four `STRIPE_PRICE_*` sandbox price ids and
@@ -51,11 +55,17 @@ These are local-only values published in `.env.e2e.local.example`; they do not e
 | Student, no attempts | `/student-sign-in` | code `E2STUD01`, PIN `194728` |
 | Student, completed attempt | `/student-sign-in` | code `E2STUD02`, PIN `194728` |
 | Student, second child | `/student-sign-in` | code `E2STUD03`, PIN `194728` |
+| Student, **paid** household (manual extra) | `/student-sign-in` | code `E2SUBS01`, PIN `194728` |
 | Teacher, no students | `/sign-in` | `teacher-no-students@e2e.mindmosaic.local` |
 | Teacher, with students | `/sign-in` | `teacher-with-students@e2e.mindmosaic.local` |
 | Admin | `/staff/sign-in` | `admin@e2e.mindmosaic.local` |
 
 New sign-ups work too: the confirmation email arrives in Mailpit.
+
+Billing enforcement is **on** in the manual `.env.local`. Trial households get 7 days from the last `setup.sh`
+(as a real sign-up does), `household-active-premium` is a paid Family plan, and `household-expired` is sent to
+`/billing`. Students inherit their parents' access. The step-by-step checklist is
+`LOCAL-MANUAL-TESTING-CHECKLIST.md`.
 
 Global mandatory MFA is **off** (`security_settings.require_admin_mfa = false`, the migration default). The MFA step-up flow
 is exercised by the E2E suite, which switches it on for one test and back off.

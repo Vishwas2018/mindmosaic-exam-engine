@@ -3,6 +3,7 @@
 #
 #   bash scripts/local-dev/setup.sh            # (re)start the local stack, apply every migration, seed fixtures
 #   bash scripts/local-dev/setup.sh --env-only # only (re)write .env.local / .env.e2e.local
+#   bash scripts/local-dev/setup.sh --e2e      # as the first form, without the manual-testing extras
 #
 # Everything runs against the Supabase CLI's local Docker stack (supabase/config.toml, ports 56320-56329). The
 # Supabase URL/anon/service-role values written below are the CLI's PUBLISHED local demo values, identical on every
@@ -70,4 +71,7 @@ npm run -s scoring:bootstrap | grep -v '_URL='
 npm run -s content:answer-writer:bootstrap | grep -v '_URL='
 npm run -s exam-writer:bootstrap | grep -v '_URL='
 npm run -s e2e:seed > /dev/null
+# Manual-testing extra: subscribed student E2SUBS01 under the paid household. Pass --e2e to skip it when the reset is
+# only for the E2E suites.
+[ "${1:-}" = "--e2e" ] || npx tsx --env-file=.env.e2e.local scripts/local-dev/manual-seed.ts
 echo "Local stack ready: app http://127.0.0.1:3000 (after npm run build && npm run start -- -p 3000), mail http://127.0.0.1:56324"
