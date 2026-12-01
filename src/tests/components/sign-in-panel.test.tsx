@@ -318,4 +318,18 @@ describe("SignInPanel — role chooser and student helper", () => {
     expect(screen.queryByLabelText(/^email$/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/login code/i)).not.toBeInTheDocument();
   });
+
+  it("offers a discreet Staff & Admin sign-in link on the chooser and parent view, hidden on student view", async () => {
+    const user = userEvent.setup();
+    renderPanel({ defaultEntry: "choose" });
+
+    const chooserLink = screen.getByRole("link", { name: /staff & admin sign-in/i });
+    expect(chooserLink).toHaveAttribute("href", "/staff/sign-in");
+
+    await user.click(screen.getByRole("button", { name: /i'm a parent/i }));
+    expect(screen.getByRole("link", { name: /staff & admin sign-in/i })).toHaveAttribute("href", "/staff/sign-in");
+
+    await user.click(screen.getByRole("tab", { name: /student/i }));
+    expect(screen.queryByRole("link", { name: /staff & admin sign-in/i })).not.toBeInTheDocument();
+  });
 });
