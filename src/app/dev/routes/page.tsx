@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { isUatAssistantEnvironmentAllowed } from "@/features/uat-assistant/flags";
+import { verifyUatTesterAccess } from "@/features/uat-assistant/server/uat-access";
+
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Dev — Route index",
   robots: { index: false, follow: false },
@@ -21,11 +26,14 @@ const GROUPS: Group[] = [
     access: "No sign-in required",
     routes: [
       { path: "/", label: "Landing" },
+      { path: "/programs", label: "Programmes overview" },
+      { path: "/how-it-works", label: "How it works" },
+      { path: "/pricing", label: "Pricing & plans" },
       { path: "/practice", label: "Practice catalogue" },
       { path: "/practice/[program]", label: "Program configurator", flags: ["dynamic"], note: "pick a program from /practice", linkable: false },
+      { path: "/resources", label: "Parent & student resources" },
       { path: "/showcase", label: "Component / visual renderer", flags: ["dev-tool"] },
       { path: "/about", label: "About" },
-      { path: "/contact", label: "Contact" },
       { path: "/help", label: "Help centre" },
       { path: "/privacy", label: "Privacy policy" },
       { path: "/terms", label: "Terms of use" },
@@ -37,11 +45,15 @@ const GROUPS: Group[] = [
   },
   {
     title: "Auth",
-    access: "Entry points — sign-in / sign-up",
+    access: "Entry points — sign-in / sign-up / staff",
     routes: [
-      { path: "/sign-in", label: "Parent/teacher sign in" },
+      { path: "/sign-in", label: "Family & student sign-in chooser" },
       { path: "/sign-up", label: "Parent sign up" },
       { path: "/student-sign-in", label: "Student sign in (code + PIN)" },
+      { path: "/student-sign-in/help", label: "Student sign-in help" },
+      { path: "/staff/sign-in", label: "Staff & Admin sign-in" },
+      { path: "/staff/mfa", label: "Staff MFA enrolment & verification" },
+      { path: "/switch-account", label: "Switch account" },
       { path: "/auth/confirm", label: "Email confirm", note: "normally opened from email", linkable: false },
       { path: "/auth/reset", label: "Password reset", note: "normally opened from email", linkable: false },
     ],
@@ -50,8 +62,11 @@ const GROUPS: Group[] = [
     title: "Student",
     access: "Student role · /student* also needs an active subscription",
     routes: [
-      { path: "/student", label: "Dashboard" },
-      { path: "/student/learn", label: "Learn" },
+      { path: "/student", label: "My Space (dashboard)" },
+      { path: "/student/learn", label: "Learning Hub" },
+      { path: "/student/practice", label: "Practice Studio" },
+      { path: "/student/exam-preparation", label: "Exam Centre" },
+      { path: "/student/writing", label: "Writing Studio" },
       { path: "/student/assignments", label: "Assignments" },
       { path: "/student/engagement", label: "Progress" },
       { path: "/practice/session", label: "Skill practice session" },
@@ -63,9 +78,14 @@ const GROUPS: Group[] = [
     title: "Parent",
     access: "Parent role + active subscription",
     routes: [
-      { path: "/parent", label: "Dashboard" },
+      { path: "/parent", label: "Family Overview" },
       { path: "/parent/children", label: "Manage children" },
+      { path: "/parent/curriculum-explorer", label: "Curriculum explorer" },
+      { path: "/parent/writing", label: "Writing overview" },
+      { path: "/parent/account", label: "Account overview" },
+      { path: "/parent/account/billing", label: "Account billing" },
       { path: "/parent/settings", label: "Account settings" },
+      { path: "/parent/help", label: "Parent help" },
       { path: "/billing", label: "Billing & subscription" },
     ],
   },
@@ -87,7 +107,14 @@ const GROUPS: Group[] = [
     title: "Admin",
     access: "Admin role",
     routes: [
-      { path: "/admin", label: "Admin hub" },
+      { path: "/admin", label: "Overview" },
+      { path: "/admin/papers", label: "Papers" },
+      { path: "/admin/questions", label: "Questions" },
+      { path: "/admin/review", label: "Draft review" },
+      { path: "/admin/publication", label: "Publication" },
+      { path: "/admin/writing", label: "Writing" },
+      { path: "/admin/support", label: "Support" },
+      { path: "/admin/activity", label: "Activity" },
       { path: "/admin/analytics", label: "Analytics" },
       { path: "/admin/intelligence", label: "Content intelligence" },
       { path: "/admin/operations", label: "Operations", flags: ["mock-data"], note: "mock background jobs" },
@@ -95,7 +122,7 @@ const GROUPS: Group[] = [
   },
   {
     title: "Dev & Design Previews",
-    access: "Dev environment only",
+    access: "Dev environment or verified UAT tester session",
     routes: [
       { path: "/dev/uat", label: "AI UAT Assistant & defect dashboard", flags: ["dev-tool"] },
       { path: "/dev/student-preview", label: "Student Canvas Design Inspector (PR #109 catalog, 56 artboards)", flags: ["dev-tool"] },
@@ -110,8 +137,12 @@ const FLAG_LABEL: Record<Flag, string> = {
   programmatic: "programmatic", dynamic: "dynamic",
 };
 
-export default function DevRoutesPage() {
-  if (process.env.NODE_ENV === "production") notFound();
+export default async function DevRoutesPage() {
+  if (process.env.NODE_ENV === "production") {
+    if (!isUatAssistantEnvironmentAllowed() || !(await verifyUatTesterAccess()).enabled) {
+      notFound();
+    }
+  }
 
   const total = GROUPS.reduce((n, g) => n + g.routes.length, 0);
 

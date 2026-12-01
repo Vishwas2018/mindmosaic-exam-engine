@@ -353,6 +353,24 @@ export function SignInPanel({
     [],
   );
 
+  const showStaffSignInLink =
+    pathname !== "/student-sign-in" &&
+    (screen === "choose" || (screen === "signin" && kind === "parent"));
+  const staffSignInFooter = showStaffSignInLink ? (
+    <p className="mt-2 flex justify-center text-center text-xs text-mm-muted">
+      <Link
+        href="/staff/sign-in"
+        data-testid="staff-sign-in-link"
+        className={twMerge(
+          "inline-flex min-h-11 items-center rounded px-3 font-medium text-mm-muted underline-offset-4 transition-colors hover:text-mm-brand hover:underline",
+          mmFocus,
+        )}
+      >
+        Staff &amp; Admin sign-in
+      </Link>
+    </p>
+  ) : null;
+
   /* ---------- Forgot password ---------- */
 
   if (screen === "choose") {
@@ -421,6 +439,8 @@ export function SignInPanel({
             </Link>
           </p>
         )}
+
+        {staffSignInFooter}
       </div>
     );
   }
@@ -492,6 +512,7 @@ export function SignInPanel({
   /* ---------- Sign in ---------- */
 
   return (
+    <>
     <AuthCard className="grid gap-[22px]">
       {/* Fixed-height heading block: both roles' lead fits two lines, so switching role never moves the form. */}
       <div className="min-h-[104px]">
@@ -761,5 +782,7 @@ export function SignInPanel({
         )}
       </p>
     </AuthCard>
+    {staffSignInFooter}
+    </>
   );
 }
