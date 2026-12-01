@@ -74,4 +74,12 @@ npm run -s e2e:seed > /dev/null
 # Manual-testing extra: subscribed student E2SUBS01 under the paid household. Pass --e2e to skip it when the reset is
 # only for the E2E suites.
 [ "${1:-}" = "--e2e" ] || npx tsx --env-file=.env.e2e.local scripts/local-dev/manual-seed.ts
+# The owner's dedicated Parent + Admin account (vish@mindmosaic.local) lives only in this local database, so a reset
+# would delete it. Re-provision it from the owner's credential file when that file exists; the script is idempotent and
+# keeps the stored password, children's login codes and PINs. It never prints a credential.
+OWNER_ENV="${MM_LOCAL_OWNER_ENV_FILE:-$HOME/.mindmosaic-dev/local-owner-admin.env}"
+if [ "${1:-}" != "--e2e" ] && [ -f "$OWNER_ENV" ]; then
+  npx tsx --env-file=.env.e2e.local scripts/local-dev/provision-owner-account.ts > /dev/null
+  echo "Owner Parent + Admin account restored from $OWNER_ENV."
+fi
 echo "Local stack ready: app http://127.0.0.1:3000 (after npm run build && npm run start -- -p 3000), mail http://127.0.0.1:56324"
