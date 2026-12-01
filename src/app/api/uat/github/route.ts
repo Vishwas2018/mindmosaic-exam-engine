@@ -63,6 +63,21 @@ export async function POST(request: Request) {
     );
   }
 
+  const carriesAttachedEvidence =
+    parsed.data.body.includes("### Selected Element") ||
+    parsed.data.body.includes("### Console & Network Evidence");
+  if (carriesAttachedEvidence && parsed.data.evidenceReviewed !== true) {
+    return NextResponse.json(
+      {
+        ok: false,
+        code: "evidence_review_required",
+        message:
+          "Explicit review of attached element and console/network evidence is required before public GitHub submission.",
+      },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
   const outcome = await createGitHubIssueForDefect(parsed.data);
   if (!outcome.ok) {
     const status = outcome.code === "github_not_configured" ? 503 : 502;

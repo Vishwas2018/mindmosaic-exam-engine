@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -38,8 +38,15 @@ import {
   type UatIssueSeverity,
   type UatScreenshotCapture,
 } from "../types";
+import {
+  clearUatDiagnostics,
+  getUatDiagnosticsServerSnapshot,
+  getUatDiagnosticsSnapshot,
+  subscribeToUatDiagnostics,
+} from "../utils/diagnostics";
 import { buildLocalStructuredDraft } from "../utils/exporters";
 import { redactSensitiveText, sanitizeUrlForReport } from "../utils/redaction";
+import { DiagnosticsList } from "./DiagnosticsList";
 import { ScreenshotAnnotator } from "./ScreenshotAnnotator";
 import { useSpeechToText } from "./useSpeechToText";
 
@@ -49,6 +56,8 @@ export interface ReportIssueModalProps {
   onStartElementPick: () => void;
   pickedElement: UatElementCapture | null;
   onClearElement: () => void;
+  /** Restores the element saved in a persisted draft (browser restart / reload). */
+  onRestoreElement?: (element: UatElementCapture) => void;
   environment: UatEnvironmentContext;
   aiConfigured: boolean;
   onSaved: (issue: UatIssue) => void;
@@ -60,6 +69,7 @@ export function ReportIssueModal({
   onStartElementPick,
   pickedElement,
   onClearElement,
+  onRestoreElement,
   environment,
   aiConfigured,
   onSaved,
@@ -91,6 +101,14 @@ export function ReportIssueModal({
   } | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
+  // Live view of the sanitised console/network buffer.
+  const diagnostics = useSyncExternalStore(
+    subscribeToUatDiagnostics,
+    getUatDiagnosticsSnapshot,
+    getUatDiagnosticsServerSnapshot,
+  );
+  const [attachDiagnostics, setAttachDiagnostics] = useState(true);
+  const attachDiagnosticsId = useId();
 
   const speech = useSpeechToText({
     onFinalTranscript: (chunk) => {
@@ -123,12 +141,15 @@ export function ReportIssueModal({
         setInputMethod(draft.inputMethod);
         setAiDraft(draft.aiDraft);
         setScreenshot(draft.screenshot);
+        if (draft.element) onRestoreElement?.(draft.element);
         setDraftLoaded(true);
       })
       .catch(() => setDraftLoaded(true));
     return () => {
       active = false;
     };
+    // Restore once on mount only; onRestoreElement is a stable state setter from the shell.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Debounced auto-save of draft to IndexedDB.
@@ -316,6 +337,9 @@ export function ReportIssueModal({
         .filter(Boolean);
 
       const nowIso = new Date().toISOString();
+      const diagnosticsSnapshot = getUatDiagnosticsSnapshot();
+      const attachedDiagnostics =
+        attachDiagnostics && diagnosticsSnapshot.entries.length > 0 ? diagnosticsSnapshot : null;
       const issueId = `DEF-${nowIso.slice(0, 10).replace(/-/g, "")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
       const issue: UatIssue = {
@@ -340,12 +364,15 @@ export function ReportIssueModal({
         },
         aiDraft,
         screenshot,
+        diagnostics: attachedDiagnostics,
         githubIssue: null,
         createdAt: nowIso,
         updatedAt: nowIso,
       };
 
       await saveUatIssue(issue);
+      // Start the next defect's evidence from a clean buffer so entries are not attributed twice.
+      if (attachedDiagnostics) clearUatDiagnostics();
       await clearUatDraft();
       await handleResetForm();
       onSaved(issue);
@@ -408,12 +435,24 @@ export function ReportIssueModal({
             <strong className="font-semibold text-mm-ink-soft">Route:</strong>{" "}
             <code className="font-mono text-mm-ink">{environment.route}</code>
           </span>
+          <span data-testid="uat-context-role">
+            <strong className="font-semibold text-mm-ink-soft">Role:</strong>{" "}
+            {environment.activeRole ?? "unknown"}
+            {environment.activeWorkspace && environment.workspaceEntitled === false ? " (workspace not entitled)" : ""}
+          </span>
           <span>
             <strong className="font-semibold text-mm-ink-soft">Viewport:</strong>{" "}
             {environment.viewport.width}×{environment.viewport.height}
           </span>
           <span>
             <strong className="font-semibold text-mm-ink-soft">Browser:</strong> {environment.browser}
+          </span>
+          <span data-testid="uat-context-env">
+            <strong className="font-semibold text-mm-ink-soft">Env:</strong> {environment.deploymentEnv ?? "local"}
+          </span>
+          <span data-testid="uat-context-commit">
+            <strong className="font-semibold text-mm-ink-soft">Commit:</strong>{" "}
+            <code className="font-mono text-mm-ink">{environment.commitSha ?? "unknown"}</code>
           </span>
           <span>
             <strong className="font-semibold text-mm-ink-soft">Session:</strong> {environment.testSessionId}
@@ -727,6 +766,43 @@ export function ReportIssueModal({
             onChange={setScreenshot}
             selectedElementBox={pickedElement?.boundingBox}
           />
+        </div>
+
+        {/* Step 5: Automatic console & network evidence */}
+        <div data-testid="uat-diagnostics-section" className="mt-5 rounded-2xl border border-mm-line bg-mm-surface p-4">
+          <p className="text-sm font-semibold text-mm-ink">Console &amp; network evidence</p>
+          <p className="mt-0.5 text-xs leading-5 text-mm-muted">
+            Collected automatically on this tab since{" "}
+            {new Date(diagnostics.collectingSince).toLocaleTimeString("en-AU")}: console errors, uncaught errors and
+            failed requests. Query values, tokens and personal email addresses are removed; request and response
+            bodies, headers and cookies are never read.
+            {!diagnostics.httpStatusSupported &&
+              " This browser does not expose HTTP status codes, so a failed request appears only if it also logged an error."}
+          </p>
+          {diagnostics.entries.length === 0 ? (
+            <p data-testid="uat-diagnostics-empty" className="mt-2 text-xs font-semibold text-mm-ink-soft">
+              Nothing captured yet.
+            </p>
+          ) : (
+            <>
+              <div className="mt-2">
+                <DiagnosticsList diagnostics={diagnostics} testId="uat-diagnostics-preview" limit={8} />
+              </div>
+              <div className="mt-2.5 flex min-h-11 items-center gap-2.5">
+                <input
+                  id={attachDiagnosticsId}
+                  type="checkbox"
+                  data-testid="uat-attach-diagnostics"
+                  checked={attachDiagnostics}
+                  onChange={(e) => setAttachDiagnostics(e.target.checked)}
+                  className="h-5 w-5 shrink-0 accent-mm-brand"
+                />
+                <label htmlFor={attachDiagnosticsId} className="text-xs font-semibold text-mm-ink-soft">
+                  Attach this evidence to the defect (the list then starts afresh for your next report)
+                </label>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Submit row */}

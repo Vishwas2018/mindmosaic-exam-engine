@@ -4,6 +4,7 @@ import {
   STATUS_LABELS,
   uatExportBundleSchema,
   type UatAiDraft,
+  type UatDiagnostics,
   type UatElementCapture,
   type UatEnvironmentContext,
   type UatExportBundle,
@@ -11,6 +12,11 @@ import {
   type UatIssueCategory,
   type UatIssueSeverity,
 } from "../types";
+import {
+  DIAGNOSTIC_KIND_LABELS,
+  sanitizeDiagnosticMessage,
+  sanitizeDiagnosticUrl,
+} from "./diagnostics";
 import { sanitizeIssueRecord } from "./screenshot-sanitize";
 import { redactSensitiveText, sanitizeUrlForReport } from "./redaction";
 
@@ -85,6 +91,28 @@ export function buildLocalStructuredDraft(
   };
 }
 
+function escapeTableCell(value: string): string {
+  return value.replace(/\|/g, "\\|").replace(/`/g, "'").replace(/\r?\n/g, " ");
+}
+
+/** Sanitised console & network evidence as a Markdown table (values were already sanitised at capture). */
+export function formatDiagnosticsMarkdown(diagnostics: UatDiagnostics): string[] {
+  const lines = [
+    "",
+    "### Console & Network Evidence (sanitised)",
+    `Captured automatically since ${diagnostics.collectingSince}${diagnostics.truncated ? " (older entries dropped)" : ""}.${diagnostics.httpStatusSupported ? "" : " This browser does not expose HTTP status codes, so failed requests appear only when they also logged an error."}`,
+    "",
+    "| Type | Status | Message | URL | Route | Count |",
+    "|---|---|---|---|---|---|",
+  ];
+  for (const entry of diagnostics.entries) {
+    lines.push(
+      `| ${DIAGNOSTIC_KIND_LABELS[entry.kind]} | ${entry.status ?? "–"} | ${escapeTableCell(redactSensitiveText(entry.message))} | ${entry.url ? `\`${escapeTableCell(entry.url)}\`` : "–"} | \`${escapeTableCell(entry.route)}\` | ${entry.count} |`,
+    );
+  }
+  return lines;
+}
+
 /**
  * Formats a single UAT defect as professional GitHub-Flavoured Markdown.
  */
@@ -96,12 +124,14 @@ export function formatIssueMarkdown(issue: UatIssue): string {
     `- **Status:** ${STATUS_LABELS[issue.status]}`,
     `- **Severity:** ${SEVERITY_LABELS[issue.severity]}`,
     `- **Category:** ${CATEGORY_LABELS[issue.category]}`,
+    `- **Build & Environment:** \`${issue.environment.deploymentEnv ?? "local"}\` · commit \`${issue.environment.commitSha ?? "unknown"}\``,
     `- **Portal / Route:** \`${issue.environment.portal}\` · \`${issue.environment.route}\``,
+    `- **Active Role:** \`${issue.environment.activeRole ?? "unknown"}\``,
     `- **Role context:** account \`${issue.environment.primaryRole ?? issue.environment.activeRole ?? "unknown"}\` · entitled [${(issue.environment.entitledRoles ?? []).join(", ") || "not recorded"}] · workspace \`${issue.environment.activeWorkspace ?? "none"}\`${issue.environment.workspaceEntitled === false ? " (NOT entitled)" : ""}`,
     `- **Page URL:** \`${sanitizeUrlForReport(issue.environment.pageUrl)}\``,
-    `- **Environment:** ${issue.environment.browser} · ${issue.environment.viewport.width}×${issue.environment.viewport.height} (@${issue.environment.viewport.devicePixelRatio}x)`,
+    `- **Browser & Viewport:** ${issue.environment.browser} · ${issue.environment.viewport.width}×${issue.environment.viewport.height} (@${issue.environment.viewport.devicePixelRatio}x)`,
     `- **Test Session:** ${issue.environment.testSessionLabel} (\`${issue.environment.testSessionId}\`)`,
-    `- **Captured At:** ${issue.createdAt}`,
+    `- **Timestamp:** ${issue.environment.timestamp} (saved ${issue.createdAt})`,
   ];
 
   if (issue.githubIssue) {
@@ -138,6 +168,10 @@ export function formatIssueMarkdown(issue: UatIssue): string {
     "### Tester's Original Notes (Verbatim)",
     `> ${redactSensitiveText(issue.originalNotes).replace(/\n/g, "\n> ")}`,
   );
+
+  if (issue.diagnostics && issue.diagnostics.entries.length > 0) {
+    lines.push(...formatDiagnosticsMarkdown(issue.diagnostics));
+  }
 
   if (issue.screenshot) {
     lines.push(
@@ -235,6 +269,17 @@ export function serializeExportBundle(
           visibleSnippet: redactSensitiveText(issue.element.visibleSnippet),
         }
       : null,
+    diagnostics: issue.diagnostics
+      ? {
+          ...issue.diagnostics,
+          entries: issue.diagnostics.entries.map((entry) => ({
+            ...entry,
+            message: sanitizeDiagnosticMessage(entry.message),
+            url: entry.url ? sanitizeDiagnosticUrl(entry.url) : null,
+            route: redactSensitiveText(entry.route).slice(0, 500),
+          })),
+        }
+      : issue.diagnostics,
     screenshot: includeScreenshots ? issue.screenshot : null,
     };
   });

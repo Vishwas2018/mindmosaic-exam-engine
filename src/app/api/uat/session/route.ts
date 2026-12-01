@@ -31,6 +31,8 @@ export async function GET(request: Request) {
       aiConfigured: decision.aiConfigured,
       githubConfigured: decision.githubConfigured,
       githubRepo: decision.githubRepo,
+      commitSha: decision.commitSha,
+      deploymentEnv: decision.deploymentEnv,
     },
     { status: 200, headers: NO_STORE },
   );

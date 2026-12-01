@@ -38,6 +38,7 @@ import {
   startNewUatTestSession,
   subscribeToUatStoreChanges,
 } from "../storage/uat-idb";
+import { DiagnosticsList } from "./DiagnosticsList";
 import {
   CATEGORY_LABELS,
   SEVERITY_LABELS,
@@ -783,10 +784,17 @@ export function DefectDashboard({
                   </div>
 
                   <div className="rounded-xl border border-mm-line bg-mm-page px-3 py-2 text-xs text-mm-muted tabular-nums">
+                    Env <code className="font-mono text-mm-ink">{selectedIssue.environment.deploymentEnv ?? "local"}</code> · Commit{" "}
+                    <code className="font-mono text-mm-ink">{selectedIssue.environment.commitSha ?? "unknown"}</code> · Role{" "}
+                    <code className="font-mono text-mm-ink">{selectedIssue.environment.activeRole ?? "unknown"}</code> ·{" "}
                     {selectedIssue.environment.browser} · {selectedIssue.environment.viewport.width}×
                     {selectedIssue.environment.viewport.height} · Session {selectedIssue.environment.testSessionId} ·{" "}
                     {new Date(selectedIssue.createdAt).toLocaleString("en-AU")}
                   </div>
+
+                  {selectedIssue.diagnostics && selectedIssue.diagnostics.entries.length > 0 && (
+                    <DiagnosticsList diagnostics={selectedIssue.diagnostics} testId="uat-detail-diagnostics" />
+                  )}
 
                   {selectedIssue.screenshot && (
                     <div>

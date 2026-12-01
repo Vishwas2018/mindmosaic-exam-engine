@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/Button";
 
 import type { UatGitHubLink, UatIssue } from "../types";
 import { formatGitHubIssueBody } from "../utils/exporters";
+import { redactSensitiveText } from "../utils/redaction";
+import { DiagnosticsList } from "./DiagnosticsList";
 
 export interface GitHubConfirmModalProps {
   open: boolean;
@@ -31,12 +33,17 @@ export function GitHubConfirmModal({
   const descId = useId();
 
   const [acknowledgedForKey, setAcknowledgedForKey] = useState<string | null>(null);
+  const [evidenceReviewedForKey, setEvidenceReviewedForKey] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorState, setErrorState] = useState<{ key: string; message: string } | null>(null);
   const [copiedForKey, setCopiedForKey] = useState<string | null>(null);
 
   const modalKey = `${issue?.id ?? "none"}:${open ? "open" : "closed"}`;
   const acknowledged = acknowledgedForKey === modalKey;
+  const hasAttachedEvidence = Boolean(
+    issue && (issue.element || (issue.diagnostics && issue.diagnostics.entries.length > 0)),
+  );
+  const evidenceReviewed = !hasAttachedEvidence || evidenceReviewedForKey === modalKey;
   const errorMessage = errorState?.key === modalKey ? errorState.message : null;
   const copied = copiedForKey === modalKey;
 
@@ -65,6 +72,14 @@ export function GitHubConfirmModal({
   const previewBody = formatGitHubIssueBody(issue);
 
   const handleConfirmCreate = async () => {
+    if (!evidenceReviewed) {
+      setErrorState({
+        key: modalKey,
+        message:
+          "Review the attached element and console/network evidence above and tick the evidence review checkbox before publishing publicly.",
+      });
+      return;
+    }
     if (!acknowledged) {
       setErrorState({
         key: modalKey,
@@ -81,6 +96,7 @@ export function GitHubConfirmModal({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           confirmed: true,
+          evidenceReviewed: true,
           issueId: issue.id,
           title: issue.title,
           body: previewBody,
@@ -146,7 +162,8 @@ export function GitHubConfirmModal({
               Confirm GitHub issue creation
             </h1>
             <p id={descId} className="mt-1 text-sm text-mm-muted">
-              Review the exact repository, title, and redacted Markdown payload before publishing externally to{" "}
+              Review the exact repository, title, attached evidence, and redacted Markdown payload before publishing
+              externally to{" "}
               <code className="rounded bg-mm-tint px-1.5 py-0.5 font-mono text-xs text-mm-brand">{githubRepo}</code>.
             </p>
           </div>
@@ -163,19 +180,65 @@ export function GitHubConfirmModal({
         <div className="mt-4 rounded-xl border border-mm-line bg-mm-tint-soft p-3.5 text-xs text-mm-ink-soft">
           <div className="flex items-center gap-2 font-semibold text-mm-ink">
             <ShieldCheck aria-hidden="true" className="h-4 w-4 text-mm-brand" />
-            <span>Privacy & security check</span>
+            <span>Privacy &amp; security check</span>
           </div>
           <p className="mt-1 leading-5">
-            Tokens, query codes, and credentials are automatically stripped. Local screenshot pixels stay in your
-            browser IndexedDB and are not uploaded to external image hosts.
+            Tokens, query codes, credentials, login codes, PINs, phone numbers, and personal email addresses are
+            automatically stripped. Local screenshot pixels stay in your browser IndexedDB and are never uploaded to
+            external image hosts.
           </p>
+          <p data-testid="uat-github-public-warning" className="mt-1.5 font-semibold leading-5 text-mm-ink">
+            Anyone may be able to read this issue: the default MindMosaic repository is public. Before confirming,
+            inspect the attached evidence and Markdown preview below for children&apos;s names, family details, and
+            unpublished question or answer text, and edit the defect first if any appear.
+          </p>
+        </div>
+
+        <div
+          data-testid="uat-github-evidence-summary"
+          className="mt-4 space-y-2 rounded-xl border border-mm-line bg-mm-page p-3.5 text-xs text-mm-ink-soft"
+        >
+          <p className="font-semibold text-mm-ink">Attached evidence included in public payload</p>
+          <ul className="space-y-1 leading-5">
+            <li>
+              <strong className="font-semibold text-mm-ink">Build &amp; role:</strong>{" "}
+              <code className="font-mono">{issue.environment.deploymentEnv ?? "local"}</code> · commit{" "}
+              <code className="font-mono">{issue.environment.commitSha ?? "unknown"}</code> · route{" "}
+              <code className="font-mono">{issue.environment.route}</code> · role{" "}
+              <code className="font-mono">{issue.environment.activeRole ?? "unknown"}</code>
+            </li>
+            <li>
+              <strong className="font-semibold text-mm-ink">Selected element:</strong>{" "}
+              {issue.element ? (
+                <span>
+                  <code className="font-mono">{issue.element.locator}</code> —{" "}
+                  {redactSensitiveText(issue.element.visibleSnippet)}
+                </span>
+              ) : (
+                "None"
+              )}
+            </li>
+            <li>
+              <strong className="font-semibold text-mm-ink">Screenshot pixels:</strong>{" "}
+              {issue.screenshot
+                ? "Withheld (dimensions & annotation count only; pixels remain in local IndexedDB/JSON)"
+                : "None"}
+            </li>
+          </ul>
+          {issue.diagnostics && issue.diagnostics.entries.length > 0 ? (
+            <DiagnosticsList diagnostics={issue.diagnostics} testId="uat-github-evidence-diagnostics" />
+          ) : (
+            <p className="text-mm-muted">
+              <strong className="font-semibold text-mm-ink">Console &amp; network evidence:</strong> None attached
+            </p>
+          )}
         </div>
 
         <div className="mt-4 space-y-3">
           <div>
             <p className="text-xs font-semibold text-mm-muted">Issue title</p>
             <p className="mt-1 rounded-xl border border-mm-line bg-mm-page px-3.5 py-2.5 text-sm font-medium text-mm-ink">
-              {issue.title}
+              {redactSensitiveText(issue.title)}
             </p>
           </div>
           <div>
@@ -193,7 +256,26 @@ export function GitHubConfirmModal({
           </p>
         )}
 
-        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-mm-line bg-mm-surface px-3.5 py-2.5 text-sm text-mm-ink">
+        {hasAttachedEvidence && (
+          <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-mm-line bg-mm-surface px-3.5 py-2.5 text-sm text-mm-ink">
+            <input
+              type="checkbox"
+              data-testid="uat-github-evidence-review-checkbox"
+              checked={evidenceReviewedForKey === modalKey}
+              onChange={(event) => {
+                setEvidenceReviewedForKey(event.target.checked ? modalKey : null);
+                if (event.target.checked) setErrorState(null);
+              }}
+              className="h-4 w-4 shrink-0 accent-mm-brand"
+            />
+            <span>
+              I have reviewed the attached element snippet and console/network evidence above and verified no personal
+              information, credentials, or unpublished assessment content appear.
+            </span>
+          </label>
+        )}
+
+        <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-mm-line bg-mm-surface px-3.5 py-2.5 text-sm text-mm-ink">
           <input
             type="checkbox"
             data-testid="uat-github-confirm-checkbox"
@@ -202,7 +284,7 @@ export function GitHubConfirmModal({
               setAcknowledgedForKey(event.target.checked ? modalKey : null);
               if (event.target.checked) setErrorState(null);
             }}
-            className="h-4 w-4 accent-mm-brand"
+            className="h-4 w-4 shrink-0 accent-mm-brand"
           />
           <span>
             I have reviewed the defect details above and confirm creating an issue in{" "}
@@ -242,7 +324,7 @@ export function GitHubConfirmModal({
             onClick={() => void handleConfirmCreate()}
           >
             <ExternalLink aria-hidden="true" className="h-4 w-4" />
-            <span>Confirm & create GitHub issue</span>
+            <span>Confirm &amp; create GitHub issue</span>
           </Button>
         </div>
       </div>

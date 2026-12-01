@@ -588,3 +588,93 @@ test.describe("MindMosaic AI UAT Assistant — redaction is irreversible and ses
     }
   });
 });
+
+test.describe("MindMosaic AI UAT Assistant — sanitised console & network evidence", () => {
+  test("captures real HTTP errors, console errors and rejections, sanitises them, attaches them to the defect and its export", async ({
+    browser,
+  }, testInfo) => {
+    testInfo.setTimeout(180_000);
+    const srv = await startCustomServer(56, { MM_UAT_ASSISTANT_ENABLED: "1", VERCEL_ENV: undefined });
+    const context = await browser.newContext({ acceptDownloads: true });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${srv.origin}/dev/uat`);
+      await expect(page.getByTestId("uat-floating-launcher")).toBeVisible();
+
+      // A real 404 document (query values must not survive), then in-page failures.
+      const missing = await page.goto(`${srv.origin}/uat-missing-page?child=jane.citizen%40gmail.com&token=abc123`);
+      expect(missing?.status()).toBe(404);
+      await expect(page.getByTestId("uat-floating-launcher")).toBeVisible();
+      await page.evaluate(async () => {
+        console.error("Diag probe failed for parent jane.citizen@gmail.com", { childName: "Alice Example" });
+        void Promise.reject(new Error("probe rejection access_token=SECRETVALUE"));
+        await fetch("/api/uat-missing-endpoint?code=SECRETCODE").catch(() => undefined);
+        await new Promise<void>((resolve) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/api/uat-xhr-missing?pin=194728");
+          xhr.onloadend = () => resolve();
+          xhr.send();
+        });
+        await new Promise<void>((resolve) => {
+          try {
+            const ws = new WebSocket("ws://127.0.0.1:1/uat-ws-probe?apikey=WSSECRETKEY");
+            ws.onerror = () => setTimeout(resolve, 50);
+          } catch {
+            resolve();
+          }
+        });
+      });
+
+      await page.getByTestId("uat-launcher-report-btn").click();
+      await expect(page.getByTestId("uat-context-env")).toContainText("Env: local");
+      await expect(page.getByTestId("uat-context-commit")).toContainText("Commit:");
+      const section = page.getByTestId("uat-diagnostics-section");
+      await expect(section).toContainText("HTTP error 404");
+      await expect(section).toContainText("/uat-missing-page?child=…&token=…");
+      await expect(section).toContainText("/api/uat-missing-endpoint?code=…");
+      await expect(section).toContainText("/api/uat-xhr-missing?pin=…");
+      await expect(section).toContainText("ws://127.0.0.1:1/uat-ws-probe?apikey=…");
+      await expect(section).toContainText("Diag probe failed for parent [REDACTED_EMAIL] [object]");
+      await expect(section).toContainText("Unhandled promise rejection");
+      const sectionText = (await section.textContent()) ?? "";
+      for (const leaked of ["jane.citizen", "abc123", "SECRETVALUE", "SECRETCODE", "194728", "WSSECRETKEY", "Alice"]) {
+        expect(sectionText).not.toContain(leaked);
+      }
+      await expect(page.getByTestId("uat-attach-diagnostics")).toBeChecked();
+
+      await page.getByLabel(/Your observation notes/i).fill("Missing page shows a raw 404 with no way back.");
+      await page.getByTestId("uat-save-issue-btn").click();
+      await expect(page.getByTestId("uat-dashboard-dialog")).toBeVisible();
+
+      // Verify explicit evidence review checkbox appears in public GitHub confirmation modal
+      await page.getByTestId("uat-open-github-confirm").click();
+      await expect(page.getByTestId("uat-github-evidence-summary")).toBeVisible();
+      await expect(page.getByTestId("uat-github-evidence-review-checkbox")).toBeVisible();
+      await page.getByRole("button", { name: "Cancel" }).click();
+
+      const mdDownloadPromise = page.waitForEvent("download");
+      await page.getByTestId("uat-export-markdown").click();
+      const mdPath = path.join(os.tmpdir(), `uat-diag-${Date.now()}.md`);
+      await (await mdDownloadPromise).saveAs(mdPath);
+      const md = await fs.readFile(mdPath, "utf8");
+      await fs.unlink(mdPath).catch(() => {});
+      expect(md).toContain("- **Build & Environment:** `local` · commit `");
+      expect(md).toContain("- **Active Role:** `guest`");
+      expect(md).toContain("### Console & Network Evidence (sanitised)");
+      expect(md).toContain("`/api/uat-missing-endpoint?code=…`");
+      expect(md).toContain("`/api/uat-xhr-missing?pin=…`");
+      expect(md).toContain("`ws://127.0.0.1:1/uat-ws-probe?apikey=…`");
+      for (const leaked of ["jane.citizen", "abc123", "SECRETVALUE", "SECRETCODE", "194728", "WSSECRETKEY", "Alice"]) {
+        expect(md).not.toContain(leaked);
+      }
+
+      // The attached evidence is not carried into the next report.
+      await page.keyboard.press("Escape");
+      await page.getByTestId("uat-launcher-report-btn").click();
+      await expect(page.getByTestId("uat-diagnostics-empty")).toBeVisible();
+    } finally {
+      await context.close();
+      srv.stop();
+    }
+  });
+});

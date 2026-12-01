@@ -13,6 +13,8 @@ const STORE_DRAFTS = "drafts";
 const STORE_META = "meta";
 const ACTIVE_SESSION_KEY = "active-test-session";
 const CHANGE_EVENT = "mm-uat-issues-changed";
+/** Hard bound on retained local issues so IndexedDB storage remains bounded across long beta campaigns. */
+export const UAT_MAX_STORED_ISSUES = 250;
 
 // In-memory fallback used only in environments where IndexedDB is unavailable (e.g. certain headless unit harnesses).
 const memoryIssues = new Map<string, UatIssue>();
@@ -162,11 +164,34 @@ export async function getUatIssue(id: string): Promise<UatIssue | null> {
   }
 }
 
+function selectIssuesForPruning(items: readonly UatIssue[]): string[] {
+  if (items.length <= UAT_MAX_STORED_ISSUES) return [];
+  const excess = items.length - UAT_MAX_STORED_ISSUES;
+  // Prefer evicting oldest closed defects first, then oldest overall.
+  const ordered = [...items].sort((a, b) => {
+    const aClosed = a.status === "closed" ? 0 : 1;
+    const bClosed = b.status === "closed" ? 0 : 1;
+    if (aClosed !== bClosed) return aClosed - bClosed;
+    return Date.parse(a.updatedAt) - Date.parse(b.updatedAt);
+  });
+  return ordered.slice(0, excess).map((item) => item.id);
+}
+
 export async function saveUatIssue(issue: UatIssue): Promise<void> {
   memoryIssues.set(issue.id, issue);
+  if (memoryIssues.size > UAT_MAX_STORED_ISSUES) {
+    for (const evictId of selectIssuesForPruning(Array.from(memoryIssues.values()))) {
+      if (evictId !== issue.id) memoryIssues.delete(evictId);
+    }
+  }
   if (isIndexedDbSupported()) {
     try {
       await runTx(STORE_ISSUES, "readwrite", (store) => store.put(issue));
+      const all = await runTx<UatIssue[]>(STORE_ISSUES, "readonly", (store) => store.getAll());
+      const evictIds = selectIssuesForPruning(all).filter((id) => id !== issue.id);
+      for (const evictId of evictIds) {
+        await runTx(STORE_ISSUES, "readwrite", (store) => store.delete(evictId));
+      }
     } catch {
       // Memory fallback already holds the item so current session work is safe.
     }

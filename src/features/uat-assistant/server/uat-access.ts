@@ -16,6 +16,7 @@ import {
   resolveUatAdminStanding,
   revalidateTesterSubject,
 } from "./uat-entitlement";
+import { resolveBuildCommitSha, resolveDeploymentEnvironment } from "@/lib/security/build-info";
 import { deployEnv, isHostedRuntime } from "@/lib/security/deploy-env";
 
 export const UAT_TESTER_COOKIE_NAME = "mm_uat_tester";
@@ -38,6 +39,8 @@ export interface VerifiedUatTester {
   readonly githubConfigured: boolean;
   readonly githubRepo: string;
   readonly aiConfigured: boolean;
+  readonly commitSha: string;
+  readonly deploymentEnv: string;
 }
 
 export type UatAccessDecision =
@@ -216,6 +219,8 @@ export async function verifyUatTesterAccess(
   const githubConfigured = Boolean(env.MM_UAT_GITHUB_TOKEN?.trim());
   const githubRepo = resolveConfiguredGitHubRepo(env);
   const aiConfigured = isAiProviderConfiguredForUat(env);
+  const commitSha = resolveBuildCommitSha(env);
+  const deploymentEnv = resolveDeploymentEnvironment(env);
 
   let jar: Awaited<ReturnType<typeof cookies>> | null = null;
   try {
@@ -240,6 +245,8 @@ export async function verifyUatTesterAccess(
         githubConfigured,
         githubRepo,
         aiConfigured,
+        commitSha,
+        deploymentEnv,
       };
     }
     return { enabled: false, status: 403, reason: "supabase_not_configured" };
@@ -310,6 +317,8 @@ export async function verifyUatTesterAccess(
       githubConfigured,
       githubRepo,
       aiConfigured,
+      commitSha,
+      deploymentEnv,
     };
   }
 
@@ -327,6 +336,8 @@ export async function verifyUatTesterAccess(
       githubConfigured,
       githubRepo,
       aiConfigured,
+      commitSha,
+      deploymentEnv,
     };
   }
 
@@ -360,6 +371,8 @@ export async function verifyUatTesterAccess(
       githubConfigured,
       githubRepo,
       aiConfigured,
+      commitSha,
+      deploymentEnv,
     };
   }
 
