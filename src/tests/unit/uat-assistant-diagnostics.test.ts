@@ -92,6 +92,24 @@ describe("redaction of personal data in free text", () => {
     const meta = captureElementMetadata(div, "http://localhost:3000/student/vihaan");
     expect(meta.visibleSnippet).not.toContain("Unpublished scholarship");
     expect(meta.visibleSnippet).toContain("draft content omitted");
+
+    // Also verify draft MCQ option <label>/<input> and <h2> stimulus inside [data-question-id] on /admin/review are redacted (M2)
+    document.body.innerHTML = `
+      <article data-question-id="draft-q-001">
+        <h2>Secret passage stimulus title</h2>
+        <label><input id="opt-b" type="radio" name="q" /><span>B 48 cm</span></label>
+      </article>
+    `;
+    const h2Meta = captureElementMetadata(document.querySelector("h2")!, "http://localhost:3000/admin/review");
+    expect(h2Meta.redacted).toBe(true);
+    expect(h2Meta.visibleSnippet).not.toContain("Secret passage");
+    expect(h2Meta.accessibleName).toBeNull();
+    expect(h2Meta.locator).not.toContain("Secret passage");
+
+    const radioMeta = captureElementMetadata(document.getElementById("opt-b")!, "http://localhost:3000/admin/review");
+    expect(radioMeta.redacted).toBe(true);
+    expect(radioMeta.visibleSnippet).not.toContain("48 cm");
+    expect(radioMeta.accessibleName).toBeNull();
   });
 });
 
@@ -440,5 +458,44 @@ describe("diagnostics on a defect: schema, Markdown, GitHub body and JSON export
 
   it("omits the section when nothing was captured", () => {
     expect(formatIssueMarkdown(makeIssue({ diagnostics: null }))).not.toContain("Console & Network Evidence");
+  });
+
+  it("redacts PII/secrets on JSON bundle import and enforces the 250-issue storage cap on import", async () => {
+    const { importUatIssues, listUatIssues, resetUatStoreForTests, UAT_MAX_STORED_ISSUES } = await import(
+      "@/features/uat-assistant/storage/uat-idb"
+    );
+    await resetUatStoreForTests();
+
+    const rawBundle = JSON.stringify({
+      schemaVersion: 1,
+      product: "MindMosaic UAT Assistant",
+      exportedAt: "2026-12-01T02:00:00.000Z",
+      issueCount: 1,
+      issues: [
+        makeIssue({
+          id: "DEF-IMP-1",
+          title: "Parent jane.citizen@gmail.com saw error",
+          originalNotes: "Used CVTN-SBRS and 0412 345 678",
+        }),
+      ],
+    });
+    const parsed = parseImportBundle(rawBundle);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.bundle.issues[0]?.title).toContain("[REDACTED_EMAIL]");
+      expect(parsed.bundle.issues[0]?.originalNotes).toContain("[REDACTED_LOGIN_CODE]");
+      expect(parsed.bundle.issues[0]?.originalNotes).toContain("[REDACTED_PHONE]");
+    }
+
+    const many = Array.from({ length: UAT_MAX_STORED_ISSUES + 15 }, (_, idx) =>
+      makeIssue({
+        id: `DEF-CAP-${idx}`,
+        status: idx < 20 ? "closed" : "open",
+        updatedAt: new Date(1_700_000_000_000 + idx * 1000).toISOString(),
+      }),
+    );
+    const res = await importUatIssues(many);
+    expect(res.total).toBe(UAT_MAX_STORED_ISSUES);
+    expect(await listUatIssues()).toHaveLength(UAT_MAX_STORED_ISSUES);
   });
 });

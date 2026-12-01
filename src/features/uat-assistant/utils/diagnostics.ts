@@ -388,42 +388,39 @@ export function installUatDiagnostics(): () => void {
         try {
           const meta = xhrMeta.get(this);
           if (meta && !isUatAssistantOwnRequest(meta.url)) {
-            this.addEventListener(
-              "load",
-              () => {
-                if (this.status >= 400) {
-                  recordUatDiagnostic({
-                    kind: "http_error",
-                    message: `HTTP ${this.status} (${meta.method} XHR)`,
-                    url: meta.url,
-                    status: this.status,
-                  });
-                }
-              },
-              { once: true, passive: true },
-            );
-            this.addEventListener(
-              "error",
-              () => {
+            const onLoad = () => {
+              if (this.status >= 400) {
                 recordUatDiagnostic({
-                  kind: "request_failed",
-                  message: `${meta.method} XHR request failed`,
+                  kind: "http_error",
+                  message: `HTTP ${this.status} (${meta.method} XHR)`,
                   url: meta.url,
+                  status: this.status,
                 });
-              },
-              { once: true, passive: true },
-            );
-            this.addEventListener(
-              "timeout",
-              () => {
-                recordUatDiagnostic({
-                  kind: "request_failed",
-                  message: `${meta.method} XHR timed out`,
-                  url: meta.url,
-                });
-              },
-              { once: true, passive: true },
-            );
+              }
+            };
+            const onErr = () => {
+              recordUatDiagnostic({
+                kind: "request_failed",
+                message: `${meta.method} XHR request failed`,
+                url: meta.url,
+              });
+            };
+            const onTimeout = () => {
+              recordUatDiagnostic({
+                kind: "request_failed",
+                message: `${meta.method} XHR timed out`,
+                url: meta.url,
+              });
+            };
+            const cleanup = () => {
+              this.removeEventListener("load", onLoad);
+              this.removeEventListener("error", onErr);
+              this.removeEventListener("timeout", onTimeout);
+            };
+            this.addEventListener("load", onLoad, { once: true, passive: true });
+            this.addEventListener("error", onErr, { once: true, passive: true });
+            this.addEventListener("timeout", onTimeout, { once: true, passive: true });
+            this.addEventListener("loadend", cleanup, { once: true, passive: true });
           }
         } catch {
           // Never interfere with XHR send.

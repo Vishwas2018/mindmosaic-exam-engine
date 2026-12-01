@@ -329,7 +329,31 @@ export function parseImportBundle(rawJson: string): ParseImportOutcome {
     };
   }
 
-  return { ok: true, bundle: validation.data };
+  const sanitizedBundle: UatExportBundle = {
+    ...validation.data,
+    issues: validation.data.issues.map((issue) => ({
+      ...issue,
+      title: redactSensitiveText(issue.title),
+      originalNotes: redactSensitiveText(issue.originalNotes),
+      description: redactSensitiveText(issue.description),
+      stepsToReproduce: issue.stepsToReproduce.map((s) => redactSensitiveText(s)),
+      actualResult: redactSensitiveText(issue.actualResult),
+      expectedResult: redactSensitiveText(issue.expectedResult),
+      environment: {
+        ...issue.environment,
+        pageUrl: sanitizeUrlForReport(issue.environment.pageUrl),
+      },
+      element: issue.element
+        ? {
+            ...issue.element,
+            pageUrl: sanitizeUrlForReport(issue.element.pageUrl),
+            visibleSnippet: redactSensitiveText(issue.element.visibleSnippet),
+          }
+        : null,
+    })),
+  };
+
+  return { ok: true, bundle: sanitizedBundle };
 }
 
 /**

@@ -59,6 +59,7 @@ import {
   parseImportBundle,
   serializeExportBundle,
 } from "../utils/exporters";
+import { redactSensitiveText } from "../utils/redaction";
 import { GitHubConfirmModal } from "./GitHubConfirmModal";
 
 const STATUS_BADGE_VARIANT: Record<UatIssueStatus, BadgeVariant> = {
@@ -205,15 +206,15 @@ export function DefectDashboard({
     if (!selectedIssue) return;
     const steps = editSteps
       .split(/\r?\n/)
-      .map((s) => s.replace(/^\s*\d+[.)]\s*/, "").trim())
+      .map((s) => redactSensitiveText(s.replace(/^\s*\d+[.)]\s*/, "").trim()))
       .filter(Boolean);
     const updated: UatIssue = {
       ...selectedIssue,
-      title: editTitle.trim() || selectedIssue.title,
-      description: editDescription.trim() || selectedIssue.originalNotes,
-      stepsToReproduce: steps.length > 0 ? steps : selectedIssue.stepsToReproduce,
-      actualResult: editActual.trim() || selectedIssue.actualResult,
-      expectedResult: editExpected.trim() || selectedIssue.expectedResult,
+      title: redactSensitiveText(editTitle.trim() || selectedIssue.title),
+      description: redactSensitiveText(editDescription.trim() || selectedIssue.originalNotes),
+      stepsToReproduce: steps.length > 0 ? steps : selectedIssue.stepsToReproduce.map((s) => redactSensitiveText(s)),
+      actualResult: redactSensitiveText(editActual.trim() || selectedIssue.actualResult),
+      expectedResult: redactSensitiveText(editExpected.trim() || selectedIssue.expectedResult),
       severity: editSeverity,
       category: editCategory,
       updatedAt: new Date().toISOString(),

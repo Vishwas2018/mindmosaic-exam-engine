@@ -189,8 +189,17 @@ export async function saveUatIssue(issue: UatIssue): Promise<void> {
       await runTx(STORE_ISSUES, "readwrite", (store) => store.put(issue));
       const all = await runTx<UatIssue[]>(STORE_ISSUES, "readonly", (store) => store.getAll());
       const evictIds = selectIssuesForPruning(all).filter((id) => id !== issue.id);
-      for (const evictId of evictIds) {
-        await runTx(STORE_ISSUES, "readwrite", (store) => store.delete(evictId));
+      if (evictIds.length > 0) {
+        const db = await openDatabase();
+        await new Promise<void>((resolve, reject) => {
+          const tx = db.transaction(STORE_ISSUES, "readwrite");
+          const store = tx.objectStore(STORE_ISSUES);
+          for (const evictId of evictIds) {
+            store.delete(evictId);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error ?? new Error("Failed pruning IndexedDB issues"));
+        });
       }
     } catch {
       // Memory fallback already holds the item so current session work is safe.
@@ -216,9 +225,11 @@ export async function importUatIssues(
 ): Promise<{ total: number; added: number; updated: number }> {
   const existing = await listUatIssues();
   const { merged, added, updated } = mergeImportedIssues(existing, incoming);
+  const evictSet = new Set(selectIssuesForPruning(merged));
+  const bounded = evictSet.size > 0 ? merged.filter((item) => !evictSet.has(item.id)) : merged;
 
   memoryIssues.clear();
-  for (const item of merged) {
+  for (const item of bounded) {
     memoryIssues.set(item.id, item);
   }
 
@@ -228,7 +239,8 @@ export async function importUatIssues(
       await new Promise<void>((resolve, reject) => {
         const tx = db.transaction(STORE_ISSUES, "readwrite");
         const store = tx.objectStore(STORE_ISSUES);
-        for (const item of merged) {
+        store.clear();
+        for (const item of bounded) {
           store.put(item);
         }
         tx.oncomplete = () => resolve();
@@ -240,7 +252,7 @@ export async function importUatIssues(
   }
 
   emitChange();
-  return { total: merged.length, added, updated };
+  return { total: bounded.length, added, updated };
 }
 
 export async function getUatDraft(): Promise<UatDraftState | null> {

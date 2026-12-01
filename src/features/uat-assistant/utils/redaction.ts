@@ -33,10 +33,10 @@ const SECRET_PATTERNS: readonly { pattern: RegExp; replacement: string }[] = [
       /\b(sk_(?:live|test)_[A-Za-z0-9]{10,}|rk_(?:live|test)_[A-Za-z0-9]{10,}|pk_(?:live|test)_[A-Za-z0-9]{10,}|cs_(?:live|test)_[A-Za-z0-9_]{10,}|whsec_[A-Za-z0-9]{10,}|sbp_[A-Za-z0-9]{10,}|sb_(?:secret|publishable)_[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{16,}|gho_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{12,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{25,}|nvapi-[A-Za-z0-9_-]{16,})\b/g,
     replacement: "[REDACTED_KEY]",
   },
-  // Named MindMosaic cookies / environment secret assignments
+  // Named MindMosaic cookies and *_SECRET_KEY / *_WEBHOOK_SECRET / *_SERVICE_ROLE_KEY / *_API_KEY env assignments
   {
     pattern:
-      /\b(mm_uat_tester|sb-[a-z0-9-]+-auth-token|EDGE_GATE_SECRET|MM_UAT_GITHUB_TOKEN|SUPABASE_SERVICE_ROLE_KEY|NVIDIA_API_KEY|STRIPE_SECRET_KEY|STRIPE_WEBHOOK_SECRET)\s*([:=])\s*([^\s,;'"`]{4,})/gi,
+      /\b(mm_uat_tester|sb-[a-z0-9-]+-auth-token|[A-Z][A-Z0-9_]*_(?:SECRET_KEY|WEBHOOK_SECRET|SERVICE_ROLE_KEY|API_KEY|GITHUB_TOKEN|GATE_SECRET))\s*([:=])\s*([^\s,;'"`]{4,})/gi,
     replacement: "$1$2[REDACTED]",
   },
   // Explicit key/password/pin assignments in text (e.g. password=..., pin: 123456)
@@ -298,6 +298,16 @@ export function isSensitiveDomElement(element: Element, pathname: string = "/"):
       return true;
     }
     if (isUnpublishedReviewSurface(pathname)) {
+      if (
+        element.matches(
+          '[data-question-id], [data-question-stem], [data-question-options], fieldset, [role="radiogroup"]',
+        ) ||
+        element.closest(
+          '[data-question-id], [data-question-stem], [data-question-options], fieldset, [role="radiogroup"]',
+        )
+      ) {
+        return true;
+      }
       if (
         element.matches(QUESTION_ANSWER_REVIEW_SELECTOR) &&
         /\b(correct|answer|explanation|rationale|solution|stem|passage|prompt|rubric)\b/i.test(

@@ -50,6 +50,8 @@ is_mindmosaic_next_pid() {
     esac
   elif [ -r "/proc/$pid/cmdline" ]; then
     tr '\0' ' ' <"/proc/$pid/cmdline" | grep -q "next.*start" && return 0
+  elif command -v ps >/dev/null 2>&1; then
+    ps -p "$pid" -o args= 2>/dev/null | grep -q "next.*start" && return 0
   fi
   return 1
 }
@@ -185,12 +187,14 @@ status() {
 }
 
 stop() {
+  local app_rc=0
   stop_recorded stripe
-  stop_recorded app
+  stop_recorded app || app_rc=$?
   if [ "${1:-}" != "--keep-db" ]; then
     supabase stop >/dev/null 2>&1 || true
     echo "Supabase stack stopped (data kept; next start resumes it)."
   fi
+  return "$app_rc"
 }
 
 case "${1:-}" in

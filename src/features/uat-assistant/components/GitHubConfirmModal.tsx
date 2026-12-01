@@ -98,7 +98,7 @@ export function GitHubConfirmModal({
           confirmed: true,
           evidenceReviewed: true,
           issueId: issue.id,
-          title: issue.title,
+          title: redactSensitiveText(issue.title),
           body: previewBody,
           severity: issue.severity,
           category: issue.category,
@@ -132,7 +132,7 @@ export function GitHubConfirmModal({
 
   const handleCopyMarkdown = async () => {
     try {
-      await navigator.clipboard.writeText(`# ${issue.title}\n\n${previewBody}`);
+      await navigator.clipboard.writeText(`# ${redactSensitiveText(issue.title)}\n\n${previewBody}`);
       setCopiedForKey(modalKey);
       setTimeout(() => setCopiedForKey(null), 2000);
     } catch {
