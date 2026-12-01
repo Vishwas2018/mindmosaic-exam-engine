@@ -98,4 +98,4 @@ At 390, 834 and 1440 px: no horizontal scroll, tap targets ≥ 44 px, and the ke
 
 ## 8. Reporting defects
 
-Use the **UAT Assistant** (section 5): Improve → Save → Export Markdown, and attach the `.md`. Include the URL path (no query string containing secrets), the account role (not its password), the expected and actual result, and the viewport. Severity: **Critical** = data exposure, wrong family/child, payment wrong; **High** = a core journey is blocked; **Medium** = a workaround exists; **Low** = cosmetic.
+Use the **UAT Assistant** (section 5) for every defect; it is mandatory for beta testing (see `UAT-ASSISTANT-BETA-TESTING.md`). Improve → Save → Export Markdown, and attach the `.md`. Include the URL path (no query string containing secrets), the account role (not its password), the expected and actual result, and the viewport. Severity: **Critical** = data exposure, wrong family/child, payment wrong; **High** = a core journey is blocked; **Medium** = a workaround exists; **Low** = cosmetic.

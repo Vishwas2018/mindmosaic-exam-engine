@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { deployEnv, isHostedRuntime } from "@/lib/security/deploy-env";
+import { resolveBuildCommitSha, resolveDeploymentEnvironment } from "@/lib/security/build-info";
+import { isHostedRuntime } from "@/lib/security/deploy-env";
 
 /**
  * Liveness probe for container platforms (Cloud Run startup/liveness probes, uptime monitors).
@@ -13,9 +14,13 @@ import { deployEnv, isHostedRuntime } from "@/lib/security/deploy-env";
 export const dynamic = "force-dynamic";
 
 export function GET(): NextResponse {
-  const commit = process.env.MM_GIT_SHA ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "unknown";
   return NextResponse.json(
-    { status: "ok", commit: commit.slice(0, 12), environment: deployEnv() ?? "local", hosted: isHostedRuntime() },
+    {
+      status: "ok",
+      commit: resolveBuildCommitSha(),
+      environment: resolveDeploymentEnvironment(),
+      hosted: isHostedRuntime(),
+    },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

@@ -118,6 +118,10 @@ export const uatEnvironmentContextSchema = z.object({
   entitledRoles: z.array(z.string().max(32)).max(8).optional(),
   activeWorkspace: z.enum(["admin", "student", "parent", "teacher"]).nullable().optional(),
   workspaceEntitled: z.boolean().optional(),
+  /** Short application commit SHA serving the page when the defect was captured (optional for older records). */
+  commitSha: z.string().min(1).max(64).optional(),
+  /** Deployment target classification (`local`, `development`, `preview`; optional for older records). */
+  deploymentEnv: z.string().min(1).max(64).optional(),
 });
 export type UatEnvironmentContext = z.infer<typeof uatEnvironmentContextSchema>;
 
@@ -135,6 +139,47 @@ export const uatAiDraftSchema = z.object({
   mode: z.enum(["ai", "local_structured"]),
 });
 export type UatAiDraft = z.infer<typeof uatAiDraftSchema>;
+
+/**
+ * Sanitised browser evidence captured passively while the assistant is loaded: console errors, uncaught errors and
+ * rejections, failed resource loads and HTTP error statuses. Never request/response bodies, headers or cookies; URLs
+ * keep only their path and query parameter NAMES; messages are redacted and truncated.
+ */
+export const UAT_DIAGNOSTIC_KINDS = [
+  "console_error",
+  "uncaught_error",
+  "unhandled_rejection",
+  "http_error",
+  "request_failed",
+  "resource_failed",
+  "websocket_failed",
+] as const;
+export type UatDiagnosticKind = (typeof UAT_DIAGNOSTIC_KINDS)[number];
+
+export const uatDiagnosticEntrySchema = z.object({
+  kind: z.enum(UAT_DIAGNOSTIC_KINDS),
+  message: z.string().max(400),
+  route: z.string().max(500),
+  url: z.string().max(500).nullable(),
+  status: z.number().int().min(0).max(999).nullable(),
+  firstSeenAt: z.string().max(64),
+  lastSeenAt: z.string().max(64),
+  count: z.number().int().min(1).max(100_000),
+});
+export type UatDiagnosticEntry = z.infer<typeof uatDiagnosticEntrySchema>;
+
+export const UAT_DIAGNOSTICS_MAX_ENTRIES = 30;
+
+export const uatDiagnosticsSchema = z.object({
+  entries: z.array(uatDiagnosticEntrySchema).max(UAT_DIAGNOSTICS_MAX_ENTRIES),
+  /** When capture started on this tab (assistant load, or the last clear after a saved defect). */
+  collectingSince: z.string().max(64),
+  /** False when the browser does not expose HTTP status codes (Resource Timing `responseStatus`). */
+  httpStatusSupported: z.boolean(),
+  /** True when older entries were dropped to stay within the cap. */
+  truncated: z.boolean(),
+});
+export type UatDiagnostics = z.infer<typeof uatDiagnosticsSchema>;
 
 export const uatGitHubLinkSchema = z.object({
   number: z.number().int().positive(),
@@ -160,6 +205,8 @@ export const uatIssueSchema = z.object({
   environment: uatEnvironmentContextSchema,
   aiDraft: uatAiDraftSchema.nullable(),
   screenshot: uatScreenshotSchema.nullable(),
+  /** Optional (records saved before this field existed have none). */
+  diagnostics: uatDiagnosticsSchema.nullable().optional(),
   githubIssue: uatGitHubLinkSchema.nullable(),
   createdAt: z.string().min(1).max(64),
   updatedAt: z.string().min(1).max(64),
@@ -216,6 +263,8 @@ export type UatImproveRequest = z.infer<typeof uatImproveRequestSchema>;
 
 export const uatGitHubCreateRequestSchema = z.object({
   confirmed: z.literal(true),
+  /** Required when the defect body carries attached element snippets or console/network diagnostics. */
+  evidenceReviewed: z.boolean().optional(),
   issueId: z.string().trim().min(1).max(120),
   title: z.string().trim().min(3).max(200),
   body: z.string().trim().min(10).max(24000),

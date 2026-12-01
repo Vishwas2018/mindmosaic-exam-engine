@@ -21,6 +21,11 @@ a trial household starts landing on `/billing`.
 
 Use two browser profiles (or a normal and a private window) so parent and student cookies are not shared.
 
+**UAT Assistant gate (mandatory before testing):** `manual.sh status` prints `UAT Assistant:  enabled`; signed in as
+`admin@e2e.mindmosaic.local`, the **Report Issue** bar shows on every page. Every defect is filed through it. Full
+instructions: `UAT-ASSISTANT-BETA-TESTING.md`. Defects live in the browser profile that filed them; export JSON at the
+end of each session.
+
 ## 1. Accounts
 
 Password for every adult: `Fixture-Password-123!` · PIN for every student: `194728` (local-only values).
@@ -110,7 +115,9 @@ Tick each row: **P** pass, **F** fail (report it, §8), **B** blocked.
 | M3 | UAT Assistant on a Parent page and an Admin page | Context shows the **active** role | |
 | M4 | Rough note → Improve | Deterministic rewrite, labelled as such (no NVIDIA key locally) | |
 | M5 | Attach a screenshot → Save → Export Markdown | Redacted image; `.md` has steps/expected/actual/environment, no secrets | |
-| M6 | "Create GitHub issue" | Confirmation gate appears → **Cancel** | |
+| M6 | "Create GitHub issue" | Confirmation gate with the public-repository warning appears → **Cancel** | |
+| M7 | Open a missing page (e.g. `/parent/does-not-exist?child=1`), then **Report Issue** | Console & network evidence lists the HTTP 404 as `/parent/does-not-exist?child=…`; the saved defect and `.md` include it | |
+| M8 | Leave a report half-written, close the browser, reopen | Notes and selected element are restored from the draft | |
 
 ## 8. Accessibility and responsive spot checks
 
@@ -119,7 +126,7 @@ visible focus ring when tabbing, timer and question number announced by a screen
 
 ## 9. Reporting defects
 
-Use the UAT Assistant (M4–M5) and attach the exported `.md`. Include path, role (not password), expected, actual,
+Use the UAT Assistant for **every** defect (mandatory; see `UAT-ASSISTANT-BETA-TESTING.md`) and attach the exported `.md`. Include path, role (not password), expected, actual,
 viewport. Severity: **Critical** data exposure / wrong child / wrong payment state · **High** core journey blocked ·
 **Medium** workaround exists · **Low** cosmetic.
 

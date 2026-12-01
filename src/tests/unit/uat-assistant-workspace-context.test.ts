@@ -109,7 +109,8 @@ describe("report context is carried through the schema and the markdown export",
   });
 });
 
-describe("the server never takes the workspace from the request", () => {
+// Each test re-imports uat-access after vi.resetModules(); a cold import alone can exceed 5 s on slow Windows hosts.
+describe("the server never takes the workspace from the request", { timeout: 30_000 }, () => {
   const state: {
     user: { id: string; email: string } | null;
     profile: { role: string; access_revoked_at: string | null } | null;

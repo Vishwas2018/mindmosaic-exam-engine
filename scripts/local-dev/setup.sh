@@ -20,8 +20,12 @@ SERVICE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm
 EXAM_WRITE='postgresql://mindmosaic_exam_writer:local-dev-exam-writer-not-a-secret@127.0.0.1:56322/postgres'
 SCORING='postgresql://mindmosaic_scoring:local-dev-scoring-not-a-secret@127.0.0.1:56322/postgres'
 STRIPE_ENV="${MM_STRIPE_SANDBOX_ENV:-C:/tmp/stripe-readiness/sandbox.env}"
+# Optional free NVIDIA NIM credentials for the UAT Assistant's "Improve with AI" (copied, never printed). Without
+# them the assistant structures reports locally from the tester's notes.
+UAT_AI_ENV="${MM_UAT_AI_ENV:-C:/tmp/uat-ai/nvidia.env}"
 
 write_env() {
+  local mode="${1:-}"
   if [ -f .env.local ] && ! grep -q '^# LOCAL full-stack' .env.local; then
     echo "Refusing to overwrite a .env.local that this script did not write (it may hold hosted credentials)." >&2
     echo "Move it aside first, e.g. mv .env.local .env.hosted.local" >&2
@@ -35,6 +39,23 @@ write_env() {
     echo "EXAM_WRITE_DB_URL=$EXAM_WRITE"
     echo "SCORING_DB_URL=$SCORING"
     echo "WRITING_PREVIEW_ENABLED=1"
+    # UAT Assistant is mandatory for manual beta testing (`next start` is a production build, so it must be opted in
+    # explicitly, and the flag is read at build time for microphone Permissions-Policy). Omitted on `--e2e` resets so
+    # the unflagged-build E2E safety check passes even if .env.local is still present.
+    if [ "$mode" != "--e2e" ]; then
+      echo "MM_UAT_ASSISTANT_ENABLED=1"
+      if [ -f "$UAT_AI_ENV" ]; then
+        nv_key=$(grep '^NVIDIA_API_KEY=' "$UAT_AI_ENV" | cut -d= -f2- | tr -d '\r')
+        nv_model=$(grep '^QF_AI_NVIDIA_MODEL=' "$UAT_AI_ENV" | cut -d= -f2- | tr -d '\r')
+        if [ -n "$nv_key" ] && [ -n "$nv_model" ]; then
+          echo "MM_UAT_AI_PROVIDER=nvidia"
+          echo "NVIDIA_API_KEY=$nv_key"
+          echo "QF_AI_NVIDIA_MODEL=$nv_model"
+        else
+          echo "# UAT AI skipped: $UAT_AI_ENV needs NVIDIA_API_KEY and QF_AI_NVIDIA_MODEL"
+        fi
+      fi
+    fi
     if [ -f "$STRIPE_ENV" ]; then
       key=$(grep '^STRIPE_SECRET_KEY=' "$STRIPE_ENV" | cut -d= -f2- | tr -d '\r')
       case "$key" in
@@ -58,7 +79,7 @@ write_env() {
   echo "Wrote .env.local and .env.e2e.local (local stack)."
 }
 
-write_env
+write_env "${1:-}"
 [ "${1:-}" = "--env-only" ] && exit 0
 
 # Restart so the running containers pick up the CURRENT supabase/config.toml (a stack started from an older config

@@ -1,5 +1,7 @@
 # MindMosaic AI UAT Assistant — User Guide
 
+> **Beta testing:** the assistant is mandatory for manual beta passes. Start with the readiness gate and filing steps in [`docs/release/UAT-ASSISTANT-BETA-TESTING.md`](release/UAT-ASSISTANT-BETA-TESTING.md).
+
 > **Scope:** DEV & Preview environments only. Hard-disabled on Vercel production (`VERCEL_ENV=production`) and restricted to verified `admin` (active admin entitlement, with Admin MFA when it is switched on) or explicitly allowlisted tester sessions.
 
 ---
@@ -70,6 +72,33 @@ Inside **Screenshot & annotations (optional)**:
 
 > **Redaction is permanent.** A redact mask overwrites the covered pixels the moment you release the mouse and the unmasked frame is discarded. Only the already-redacted image is kept in the draft, in IndexedDB, in JSON exports and in anything sent to GitHub, so nobody can lift the hidden content back out of a saved file. Because of that, a redaction cannot be undone; if you covered the wrong area, press **Remove** and capture again. Highlight boxes, arrows and freehand marks can still be undone while you are editing. Redact anything sensitive (names, emails, codes, unpublished question text) **before** saving.
 
+### 5a. Console & network evidence (automatic)
+
+While the assistant is loaded on a tab it passively records, for that tab only:
+
+- `console.error` calls (the original console output is unchanged), uncaught errors and unhandled promise rejections
+  (including early boot/hydration errors when a `mm_uat_hint=1` tester cookie or `/dev/uat` route is active);
+- images, scripts and stylesheets that failed to load;
+- `fetch` and `XMLHttpRequest` responses with status 4xx/5xx (with the method) and requests that fail or time out
+  with no response (offline, DNS, CORS); deliberate aborts are ignored;
+- `WebSocket` connection errors and abnormal closures (codes other than `1000`/`1001`);
+- HTTP 4xx/5xx for pages, images, scripts and styles, read from Resource/Navigation Timing (`responseStatus`,
+  Chrome/Edge 109+). Resource Timing is buffered, so error statuses from before the assistant loaded are included.
+
+The **Console & network evidence** box in the report dialog lists what was captured. Untick **Attach this evidence** if
+it is unrelated. When attached, it is saved with the defect, shown in the dashboard detail, and included in Markdown,
+JSON and GitHub issue exports; the list then starts afresh for the next report.
+
+Every entry is sanitised at capture: URLs keep only the path and query parameter **names**; fragments, credentials,
+tokens, JWTs, API keys, student login codes, PINs, phone numbers and personal email addresses are removed; objects
+passed to `console.error` are never serialised; messages are cut to 300 characters; at most 30 distinct entries are
+kept. `fetch`, `XMLHttpRequest` and `WebSocket` are observed passively, never modified (same arguments, same responses
+and prototypes to the app), and request/response bodies, WebSocket frames, headers and cookies are never read. The
+evidence is never sent to the AI provider.
+
+Gaps: `console.error` calls before the assistant shell finishes loading on a cold first visit without `mm_uat_hint=1`;
+other tabs or service workers.
+
 ---
 
 ## 6. Defect Dashboard, Persistence & Exports
@@ -88,8 +117,10 @@ Open the dashboard from the floating count button on any page, or visit **`/dev/
 ## 7. Optional GitHub Issue Creation
 
 1. Select a defect in the dashboard and select **Create GitHub issue…**.
-2. A mandatory **Confirm GitHub issue creation** dialog displays the target repository (`MM_UAT_GITHUB_REPO`), title, and full redacted Markdown body.
-3. Tick the explicit confirmation checkbox and select **Confirm & create GitHub issue** (`POST /api/uat/github`).
+   > The default repository is **public**. Check the preview for children's names, family details and unpublished
+   > question or answer text before confirming, and edit the defect first if any appear.
+2. A mandatory **Confirm GitHub issue creation** dialog displays the target repository (`MM_UAT_GITHUB_REPO`), title, an explicit **Attached evidence included in public payload** summary (build commit, environment, active role, selected element, and any attached console/network entries), and the full redacted Markdown body.
+3. Tick the explicit evidence review checkbox (shown whenever an element snippet or console/network diagnostics are attached) and the repository confirmation checkbox, then select **Confirm & create GitHub issue** (`POST /api/uat/github`).
    - Requires server-only `MM_UAT_GITHUB_TOKEN` (with Issues write permission). If unconfigured, use **Copy Markdown** in the same dialog to paste manually.
 
 ---

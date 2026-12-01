@@ -38,6 +38,7 @@ import {
   startNewUatTestSession,
   subscribeToUatStoreChanges,
 } from "../storage/uat-idb";
+import { DiagnosticsList } from "./DiagnosticsList";
 import {
   CATEGORY_LABELS,
   SEVERITY_LABELS,
@@ -58,6 +59,7 @@ import {
   parseImportBundle,
   serializeExportBundle,
 } from "../utils/exporters";
+import { redactSensitiveText } from "../utils/redaction";
 import { GitHubConfirmModal } from "./GitHubConfirmModal";
 
 const STATUS_BADGE_VARIANT: Record<UatIssueStatus, BadgeVariant> = {
@@ -204,15 +206,15 @@ export function DefectDashboard({
     if (!selectedIssue) return;
     const steps = editSteps
       .split(/\r?\n/)
-      .map((s) => s.replace(/^\s*\d+[.)]\s*/, "").trim())
+      .map((s) => redactSensitiveText(s.replace(/^\s*\d+[.)]\s*/, "").trim()))
       .filter(Boolean);
     const updated: UatIssue = {
       ...selectedIssue,
-      title: editTitle.trim() || selectedIssue.title,
-      description: editDescription.trim() || selectedIssue.originalNotes,
-      stepsToReproduce: steps.length > 0 ? steps : selectedIssue.stepsToReproduce,
-      actualResult: editActual.trim() || selectedIssue.actualResult,
-      expectedResult: editExpected.trim() || selectedIssue.expectedResult,
+      title: redactSensitiveText(editTitle.trim() || selectedIssue.title),
+      description: redactSensitiveText(editDescription.trim() || selectedIssue.originalNotes),
+      stepsToReproduce: steps.length > 0 ? steps : selectedIssue.stepsToReproduce.map((s) => redactSensitiveText(s)),
+      actualResult: redactSensitiveText(editActual.trim() || selectedIssue.actualResult),
+      expectedResult: redactSensitiveText(editExpected.trim() || selectedIssue.expectedResult),
       severity: editSeverity,
       category: editCategory,
       updatedAt: new Date().toISOString(),
@@ -783,10 +785,17 @@ export function DefectDashboard({
                   </div>
 
                   <div className="rounded-xl border border-mm-line bg-mm-page px-3 py-2 text-xs text-mm-muted tabular-nums">
+                    Env <code className="font-mono text-mm-ink">{selectedIssue.environment.deploymentEnv ?? "local"}</code> · Commit{" "}
+                    <code className="font-mono text-mm-ink">{selectedIssue.environment.commitSha ?? "unknown"}</code> · Role{" "}
+                    <code className="font-mono text-mm-ink">{selectedIssue.environment.activeRole ?? "unknown"}</code> ·{" "}
                     {selectedIssue.environment.browser} · {selectedIssue.environment.viewport.width}×
                     {selectedIssue.environment.viewport.height} · Session {selectedIssue.environment.testSessionId} ·{" "}
                     {new Date(selectedIssue.createdAt).toLocaleString("en-AU")}
                   </div>
+
+                  {selectedIssue.diagnostics && selectedIssue.diagnostics.entries.length > 0 && (
+                    <DiagnosticsList diagnostics={selectedIssue.diagnostics} testId="uat-detail-diagnostics" />
+                  )}
 
                   {selectedIssue.screenshot && (
                     <div>

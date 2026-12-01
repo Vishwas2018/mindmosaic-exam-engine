@@ -342,3 +342,197 @@ describe("UAT Assistant UI — voice dictation, AI improvement & dashboard workf
     expect(await screen.findByText(/Vishwas2018\/mindmosaic-exam-engine#88/)).toBeInTheDocument();
   });
 });
+
+describe("UAT Assistant UI — console & network evidence, role context, draft restore", () => {
+  beforeEach(async () => {
+    const { resetUatDiagnosticsForTests } = await import("@/features/uat-assistant/utils/diagnostics");
+    resetUatDiagnosticsForTests();
+  });
+
+  it("shows sanitised evidence, attaches it to the saved defect and starts the next report from a clean buffer", async () => {
+    const { recordUatDiagnostic, getUatDiagnosticsSnapshot } = await import(
+      "@/features/uat-assistant/utils/diagnostics"
+    );
+    const user = userEvent.setup();
+    const onSaved = vi.fn();
+
+    render(
+      <ReportIssueModal
+        open={true}
+        onClose={() => {}}
+        onStartElementPick={() => {}}
+        pickedElement={null}
+        onClearElement={() => {}}
+        environment={{ ...SAMPLE_ENV, activeRole: "student", activeWorkspace: "student", workspaceEntitled: true }}
+        aiConfigured={false}
+        onSaved={onSaved}
+      />,
+    );
+
+    expect(screen.getByTestId("uat-context-role")).toHaveTextContent("Role: student");
+    expect(screen.getByTestId("uat-context-env")).toHaveTextContent("Env: local");
+    expect(screen.getByTestId("uat-context-commit")).toHaveTextContent("Commit: unknown");
+    expect(screen.getByTestId("uat-diagnostics-empty")).toBeInTheDocument();
+
+    act(() => {
+      recordUatDiagnostic({
+        kind: "http_error",
+        message: "HTTP 500",
+        url: "http://localhost:3000/api/exam/session?child=jane@gmail.com",
+        status: 500,
+      });
+    });
+    const preview = await screen.findByTestId("uat-diagnostics-preview");
+    expect(preview).toHaveTextContent("HTTP error 500");
+    expect(preview).toHaveTextContent("/api/exam/session?child=…");
+    expect(preview).not.toHaveTextContent("jane");
+    expect(screen.getByTestId("uat-attach-diagnostics")).toBeChecked();
+
+    await user.type(screen.getByLabelText(/Your observation notes/i), "Exam would not start.");
+    await user.click(screen.getByTestId("uat-save-issue-btn"));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+
+    const [saved] = await listUatIssues();
+    expect(saved?.diagnostics?.entries).toEqual([
+      expect.objectContaining({ kind: "http_error", status: 500, url: "/api/exam/session?child=…" }),
+    ]);
+    expect(saved?.environment.activeRole).toBe("student");
+    expect(getUatDiagnosticsSnapshot().entries).toHaveLength(0);
+  });
+
+  it("does not attach evidence when the tester unticks it", async () => {
+    const { recordUatDiagnostic, getUatDiagnosticsSnapshot } = await import(
+      "@/features/uat-assistant/utils/diagnostics"
+    );
+    recordUatDiagnostic({ kind: "console_error", message: "Unrelated warning" });
+    const user = userEvent.setup();
+    const onSaved = vi.fn();
+    render(
+      <ReportIssueModal
+        open={true}
+        onClose={() => {}}
+        onStartElementPick={() => {}}
+        pickedElement={null}
+        onClearElement={() => {}}
+        environment={SAMPLE_ENV}
+        aiConfigured={false}
+        onSaved={onSaved}
+      />,
+    );
+    await user.click(await screen.findByTestId("uat-attach-diagnostics"));
+    await user.type(screen.getByLabelText(/Your observation notes/i), "Label typo on card.");
+    await user.click(screen.getByTestId("uat-save-issue-btn"));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+    const [saved] = await listUatIssues();
+    expect(saved?.diagnostics ?? null).toBeNull();
+    // Not attached, so the buffer is kept for the next report.
+    expect(getUatDiagnosticsSnapshot().entries).toHaveLength(1);
+  });
+
+  it("restores the selected element from a persisted draft after a browser restart", async () => {
+    const { saveUatDraft } = await import("@/features/uat-assistant/storage/uat-idb");
+    const element = {
+      locator: '[data-testid="start-exam"]',
+      locatorStrategy: "testid" as const,
+      tagName: "button",
+      role: "button",
+      accessibleName: "Start exam",
+      visibleSnippet: "Start exam",
+      pageUrl: "http://localhost:3000/student",
+    };
+    await saveUatDraft({
+      id: "active-draft",
+      title: "",
+      originalNotes: "Start button does nothing",
+      description: "",
+      stepsText: "",
+      actualResult: "",
+      expectedResult: "",
+      severity: "medium",
+      category: "functional",
+      inputMethod: "text",
+      element,
+      aiDraft: null,
+      screenshot: null,
+      updatedAt: "2026-12-01T00:00:00.000Z",
+    });
+    const onRestoreElement = vi.fn();
+    render(
+      <ReportIssueModal
+        open={true}
+        onClose={() => {}}
+        onStartElementPick={() => {}}
+        pickedElement={null}
+        onClearElement={() => {}}
+        onRestoreElement={onRestoreElement}
+        environment={SAMPLE_ENV}
+        aiConfigured={false}
+        onSaved={() => {}}
+      />,
+    );
+    await waitFor(() => expect(onRestoreElement).toHaveBeenCalledWith(element));
+    expect(screen.getByLabelText(/Your observation notes/i)).toHaveValue("Start button does nothing");
+  });
+
+  it("requires explicit evidence review before public GitHub submission when diagnostics or element snippets are attached", async () => {
+    const { recordUatDiagnostic } = await import("@/features/uat-assistant/utils/diagnostics");
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ok: true,
+          githubIssue: {
+            number: 101,
+            url: "https://github.com/Vishwas2018/mindmosaic-exam-engine/issues/101",
+            repo: "Vishwas2018/mindmosaic-exam-engine",
+            createdAt: "2026-12-01T03:00:00.000Z",
+          },
+        }),
+        { status: 201, headers: { "content-type": "application/json" } },
+      ),
+    );
+
+    recordUatDiagnostic({ kind: "http_error", message: "HTTP 503", url: "http://localhost:3000/api/exam/session", status: 503 });
+
+    render(
+      <ReportIssueModal
+        open={true}
+        onClose={() => {}}
+        onStartElementPick={() => {}}
+        pickedElement={null}
+        onClearElement={() => {}}
+        environment={{ ...SAMPLE_ENV, commitSha: "a5307018e9e2", deploymentEnv: "local" }}
+        aiConfigured={false}
+        onSaved={() => {}}
+      />,
+    );
+    await user.type(screen.getByLabelText(/Your observation notes/i), "Session API returned 503.");
+    await user.click(screen.getByTestId("uat-save-issue-btn"));
+    await waitFor(async () => expect(await listUatIssues()).toHaveLength(1));
+
+    render(
+      <DefectDashboard
+        mode="page"
+        githubRepo="Vishwas2018/mindmosaic-exam-engine"
+        githubConfigured={true}
+      />,
+    );
+
+    await user.click(await screen.findByTestId("uat-open-github-confirm"));
+    expect(screen.getByTestId("uat-github-evidence-summary")).toHaveTextContent("a5307018e9e2");
+    expect(screen.getByTestId("uat-github-evidence-diagnostics")).toHaveTextContent("HTTP error 503");
+
+    // Ticking ONLY the general confirm checkbox is still blocked until evidence review is ticked
+    await user.click(screen.getByTestId("uat-github-confirm-checkbox"));
+    await user.click(screen.getByTestId("uat-github-submit-confirm"));
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent(/evidence review checkbox/i);
+
+    // Ticking evidence review checkbox allows submission with evidenceReviewed: true
+    await user.click(screen.getByTestId("uat-github-evidence-review-checkbox"));
+    await user.click(screen.getByTestId("uat-github-submit-confirm"));
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(1));
+    const posted = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body ?? "{}")) as { evidenceReviewed?: boolean };
+    expect(posted.evidenceReviewed).toBe(true);
+  });
+});

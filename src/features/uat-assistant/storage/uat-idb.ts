@@ -13,6 +13,8 @@ const STORE_DRAFTS = "drafts";
 const STORE_META = "meta";
 const ACTIVE_SESSION_KEY = "active-test-session";
 const CHANGE_EVENT = "mm-uat-issues-changed";
+/** Hard bound on retained local issues so IndexedDB storage remains bounded across long beta campaigns. */
+export const UAT_MAX_STORED_ISSUES = 250;
 
 // In-memory fallback used only in environments where IndexedDB is unavailable (e.g. certain headless unit harnesses).
 const memoryIssues = new Map<string, UatIssue>();
@@ -162,11 +164,43 @@ export async function getUatIssue(id: string): Promise<UatIssue | null> {
   }
 }
 
+function selectIssuesForPruning(items: readonly UatIssue[]): string[] {
+  if (items.length <= UAT_MAX_STORED_ISSUES) return [];
+  const excess = items.length - UAT_MAX_STORED_ISSUES;
+  // Prefer evicting oldest closed defects first, then oldest overall.
+  const ordered = [...items].sort((a, b) => {
+    const aClosed = a.status === "closed" ? 0 : 1;
+    const bClosed = b.status === "closed" ? 0 : 1;
+    if (aClosed !== bClosed) return aClosed - bClosed;
+    return Date.parse(a.updatedAt) - Date.parse(b.updatedAt);
+  });
+  return ordered.slice(0, excess).map((item) => item.id);
+}
+
 export async function saveUatIssue(issue: UatIssue): Promise<void> {
   memoryIssues.set(issue.id, issue);
+  if (memoryIssues.size > UAT_MAX_STORED_ISSUES) {
+    for (const evictId of selectIssuesForPruning(Array.from(memoryIssues.values()))) {
+      if (evictId !== issue.id) memoryIssues.delete(evictId);
+    }
+  }
   if (isIndexedDbSupported()) {
     try {
       await runTx(STORE_ISSUES, "readwrite", (store) => store.put(issue));
+      const all = await runTx<UatIssue[]>(STORE_ISSUES, "readonly", (store) => store.getAll());
+      const evictIds = selectIssuesForPruning(all).filter((id) => id !== issue.id);
+      if (evictIds.length > 0) {
+        const db = await openDatabase();
+        await new Promise<void>((resolve, reject) => {
+          const tx = db.transaction(STORE_ISSUES, "readwrite");
+          const store = tx.objectStore(STORE_ISSUES);
+          for (const evictId of evictIds) {
+            store.delete(evictId);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error ?? new Error("Failed pruning IndexedDB issues"));
+        });
+      }
     } catch {
       // Memory fallback already holds the item so current session work is safe.
     }
@@ -191,9 +225,11 @@ export async function importUatIssues(
 ): Promise<{ total: number; added: number; updated: number }> {
   const existing = await listUatIssues();
   const { merged, added, updated } = mergeImportedIssues(existing, incoming);
+  const evictSet = new Set(selectIssuesForPruning(merged));
+  const bounded = evictSet.size > 0 ? merged.filter((item) => !evictSet.has(item.id)) : merged;
 
   memoryIssues.clear();
-  for (const item of merged) {
+  for (const item of bounded) {
     memoryIssues.set(item.id, item);
   }
 
@@ -203,7 +239,8 @@ export async function importUatIssues(
       await new Promise<void>((resolve, reject) => {
         const tx = db.transaction(STORE_ISSUES, "readwrite");
         const store = tx.objectStore(STORE_ISSUES);
-        for (const item of merged) {
+        store.clear();
+        for (const item of bounded) {
           store.put(item);
         }
         tx.oncomplete = () => resolve();
@@ -215,7 +252,7 @@ export async function importUatIssues(
   }
 
   emitChange();
-  return { total: merged.length, added, updated };
+  return { total: bounded.length, added, updated };
 }
 
 export async function getUatDraft(): Promise<UatDraftState | null> {

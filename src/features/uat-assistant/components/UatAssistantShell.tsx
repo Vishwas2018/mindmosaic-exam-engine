@@ -14,6 +14,7 @@ import type {
   UatEnvironmentContext,
   UatTestSession,
 } from "../types";
+import { installUatDiagnostics } from "../utils/diagnostics";
 import {
   resolveWorkspaceContext,
   sanitizeUrlForReport,
@@ -29,6 +30,8 @@ export interface UatSessionConfig {
   readonly aiConfigured: boolean;
   readonly githubConfigured: boolean;
   readonly githubRepo: string;
+  readonly commitSha?: string;
+  readonly deploymentEnv?: string;
 }
 
 export function UatAssistantShell({
@@ -91,6 +94,9 @@ export function UatAssistantShell({
   const [browserSummary] = useState(() =>
     typeof navigator !== "undefined" ? summarizeBrowserUserAgent(navigator.userAgent) : "Browser",
   );
+
+  // Passive, sanitised console/network evidence for this tab; removed when the assistant unmounts (End session).
+  useEffect(() => installUatDiagnostics(), []);
 
   useEffect(() => {
     let active = true;
@@ -157,6 +163,8 @@ export function UatAssistantShell({
     testSessionLabel: testSession.label,
     primaryRole: config.primaryRole,
     entitledRoles: [...config.entitledRoles],
+    commitSha: config.commitSha ?? "unknown",
+    deploymentEnv: config.deploymentEnv ?? "local",
   };
 
   return (
@@ -293,6 +301,7 @@ export function UatAssistantShell({
         }}
         pickedElement={pickedElement}
         onClearElement={() => setPickedElement(null)}
+        onRestoreElement={setPickedElement}
         environment={environmentContext}
         aiConfigured={config.aiConfigured}
         onSaved={() => {
