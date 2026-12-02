@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "./config";
+import { isHostedRuntime } from "@/lib/security/deploy-env";
 
 /**
  * Refreshes the Supabase auth session on every request and keeps the auth
@@ -25,6 +26,11 @@ export async function updateSession(
     return response;
   }
 
+  const isHttps =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https" ||
+    isHostedRuntime();
+
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
       getAll() {
@@ -36,7 +42,11 @@ export async function updateSession(
         }
         response = NextResponse.next({ request: { headers: requestHeaders } });
         for (const { name, value, options } of cookiesToSet) {
-          response.cookies.set(name, value, options);
+          response.cookies.set(name, value, {
+            ...options,
+            sameSite: options?.sameSite ?? "lax",
+            secure: isHttps ? true : options?.secure,
+          });
         }
       },
     },

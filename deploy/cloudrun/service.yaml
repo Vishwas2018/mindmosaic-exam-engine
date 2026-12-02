@@ -1,0 +1,91 @@
+# Cloud Run service spec for MindMosaic DEV. Contains NO secret values: secrets are Secret Manager references.
+# Render with deploy/cloudrun/render-service.mjs (fills ${...} from a local vars file and refuses any unfilled
+# placeholder), then: gcloud run services replace <rendered> --region europe-west9 --project mindmosaic-dev
+# Lines tagged `#if:<name>` are kept only when <name> is listed in OPTIONAL in the vars file (a secret that has no
+# version yet must not be referenced, or the revision fails to start).
+# Billing: request-based (CPU only during requests), 0 minimum instances, 1 maximum.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: mindmosaic-dev
+  labels:
+    app: mindmosaic
+    env: dev
+  annotations:
+    run.googleapis.com/ingress: all
+    # Public ingress is deliberate: Stripe webhooks and Supabase auth redirects cannot present Google credentials.
+    # Human/automation access is restricted by the app-level edge gate (MM_EDGE_GATE_*), see docs/cloudrun/SECURITY.md.
+spec:
+  template:
+    metadata:
+      labels:
+        commit: "${GIT_SHA_SHORT}"
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/cpu-throttling: "true"        # request-based billing
+        run.googleapis.com/startup-cpu-boost: "true"     # faster cold starts; boosted CPU only during startup
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      serviceAccountName: mm-dev-runtime@${PROJECT_ID}.iam.gserviceaccount.com
+      containerConcurrency: 40
+      timeoutSeconds: 60
+      containers:
+        - image: ${IMAGE}
+          ports: [{ name: http1, containerPort: 8080 }]
+          resources:
+            limits: { cpu: "1", memory: 1Gi }
+          startupProbe:
+            httpGet: { path: /api/health, port: 8080 }
+            periodSeconds: 3
+            failureThreshold: 20
+          env:
+            # Deployment identity and fail-closed gates (src/lib/security/deploy-env.ts, edge-gate.ts)
+            - { name: MM_DEPLOY_ENV, value: preview }
+            - { name: MM_HOSTED, value: "1" }
+            - { name: MM_PUBLICATION_GATE, value: enforce }
+            - { name: MM_EDGE_GATE_REQUIRED, value: "1" }
+            - { name: MM_GUEST_GUARD, value: memory }   # single instance only; replace with Upstash before maxScale > 1
+            - { name: MM_SITE_HOST, value: "${PUBLIC_HOST}" }
+            - { name: MM_DEV_AUTH_CSP_ENFORCE, value: "1" }
+            # DEV Supabase only. The production ref is a refusal guard value, not a credential.
+            - { name: NEXT_PUBLIC_SUPABASE_URL, value: https://mfglzabnayacssgertat.supabase.co }
+            - { name: NEXT_PUBLIC_SUPABASE_ANON_KEY, value: "${SUPABASE_ANON_KEY}" }
+            - { name: PRODUCTION_SUPABASE_PROJECT_REF, value: uermhsptduikehuyceiz }
+            # Stripe SANDBOX (acct_1StznKDtPH5dvWkm) prices, resolved by lookup key (scripts/billing-readiness/configure-cloudrun.mjs)
+            - { name: BILLING_ENFORCEMENT_ENABLED, value: "true" }
+            - { name: STRIPE_PRICE_INDIVIDUAL_MONTHLY, value: "${STRIPE_PRICE_INDIVIDUAL_MONTHLY}" }
+            - { name: STRIPE_PRICE_INDIVIDUAL_ANNUAL, value: "${STRIPE_PRICE_INDIVIDUAL_ANNUAL}" }
+            - { name: STRIPE_PRICE_FAMILY_MONTHLY, value: "${STRIPE_PRICE_FAMILY_MONTHLY}" }
+            - { name: STRIPE_PRICE_FAMILY_ANNUAL, value: "${STRIPE_PRICE_FAMILY_ANNUAL}" }
+            # DEV preview programmes, mirroring Vercel Preview (all refuse production by construction)
+            - { name: SINGAPORE_MATHS_SAMPLE_ENABLED, value: "1" }
+            - { name: SINGAPORE_MATHS_SAMPLE_SUPABASE_REF, value: mfglzabnayacssgertat }
+            - { name: SCHOLARSHIP_SAMPLE_PREVIEW, value: enabled }
+            - { name: SCHOLARSHIP_SAMPLE_SUPABASE_REF, value: mfglzabnayacssgertat }
+            - { name: SCHOLARSHIP_SAMPLE_FORBIDDEN_SUPABASE_REFS, value: uermhsptduikehuyceiz }
+            - { name: SCHOLARSHIP_SAMPLE_ALLOWED_USER_IDS, value: "${SCHOLARSHIP_SAMPLE_ALLOWED_USER_IDS}" }
+            - { name: VISHAAN_SCHOLARSHIP_PREP_ENABLED, value: "1" }
+            - { name: VISHAAN_SCHOLARSHIP_PREP_SUPABASE_REF, value: mfglzabnayacssgertat }
+            - { name: VISHAAN_SCHOLARSHIP_PREP_ALLOWED_USER_IDS, value: "${VISHAAN_SCHOLARSHIP_PREP_ALLOWED_USER_IDS}" }
+            # UAT Assistant: on for verified Admin entitlements; AI provider only when its key is loaded
+            - { name: MM_UAT_ASSISTANT_ENABLED, value: "1" }
+            - { name: MM_UAT_AI_PROVIDER, value: nvidia }                                  #if:nvidia
+            - { name: QF_AI_NVIDIA_MODEL, value: "${QF_AI_NVIDIA_MODEL}" }                 #if:nvidia
+            # Secrets (Secret Manager; the runtime account has accessor on each one individually)
+            - name: SUPABASE_SERVICE_ROLE_KEY
+              valueFrom: { secretKeyRef: { name: mm-dev-supabase-service-role, key: latest } }
+            - name: STRIPE_SECRET_KEY
+              valueFrom: { secretKeyRef: { name: mm-dev-stripe-secret-key, key: latest } }
+            - name: STRIPE_WEBHOOK_SECRET
+              valueFrom: { secretKeyRef: { name: mm-dev-stripe-webhook-secret, key: latest } }
+            - name: MM_EDGE_GATE_SECRET
+              valueFrom: { secretKeyRef: { name: mm-dev-edge-gate-secret, key: latest } }
+            - name: SCORING_DB_URL
+              valueFrom: { secretKeyRef: { name: mm-dev-scoring-db-url, key: latest } }
+            - name: EXAM_WRITE_DB_URL                                                       #if:exam-writer
+              valueFrom: { secretKeyRef: { name: mm-dev-exam-write-db-url, key: latest } }  #if:exam-writer
+            - name: NVIDIA_API_KEY                                                          #if:nvidia
+              valueFrom: { secretKeyRef: { name: mm-dev-nvidia-api-key, key: latest } }     #if:nvidia
+            # PRACTICE_SESSION_SECRET is deliberately absent: practice tokens are then keyed by HKDF over the service
+            # role key (src/server/practice-session-token.ts), which keeps the project inside 6 free secret versions.

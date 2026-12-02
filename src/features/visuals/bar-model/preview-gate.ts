@@ -9,10 +9,12 @@
  * the 320px / 1280px / print checks can run). Never set it on a real
  * deployment: VERCEL_ENV === "production" overrides it.
  */
+
+import { deployEnv } from "@/lib/security/deploy-env";
 export function isBarModelPreviewAllowed(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): boolean {
   // A real Vercel production deployment is never allowed, flag or not.
-  if (env.VERCEL_ENV === "production") return false;
+  if (deployEnv(env) === "production") return false;
   return env.NODE_ENV !== "production" || env.BAR_MODEL_PREVIEW_ENABLED === "1";
 }
