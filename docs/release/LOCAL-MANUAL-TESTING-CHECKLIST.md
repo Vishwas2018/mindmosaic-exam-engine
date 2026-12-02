@@ -19,6 +19,11 @@ bash scripts/local-dev/setup.sh                   # full reset + reseed (wipes e
 (≈300–500 MB) and, with `--stripe`, the Stripe CLI. Fixture trials last 7 days from the last `setup.sh`; re-run it if
 a trial household starts landing on `/billing`.
 
+With `--stripe`, `manual.sh` fetches the webhook signing secret into `.env.local` if it is missing and passes the
+sandbox key to `stripe listen` through the environment (never on the command line). `status` reports Stripe from the
+running listener and the app's answer: `forwarding, webhook ready` is the only healthy state; a `503` line means the
+app has no signing secret. If a key was ever exposed, follow `docs/security/STRIPE-SANDBOX-KEY-ROTATION.md`.
+
 Use two browser profiles (or a normal and a private window) so parent and student cookies are not shared.
 
 **UAT Assistant gate (mandatory before testing):** `manual.sh status` prints `UAT Assistant:  enabled`; signed in as

@@ -1,4 +1,5 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -43,6 +44,7 @@ vi.mock("@/lib/supabase/client", () => ({
 
 import { AuthProvider } from "@/features/auth";
 import { SignInPanel } from "@/features/auth/components/SignInPanel";
+import { StaffSignInForm } from "@/features/auth/components/StaffSignInForm";
 
 /**
  * Log in — design handoff screen 6. These cases pin the parts of it that
@@ -331,5 +333,56 @@ describe("SignInPanel — role chooser and student helper", () => {
 
     await user.click(screen.getByRole("tab", { name: /student/i }));
     expect(screen.queryByRole("link", { name: /staff & admin sign-in/i })).not.toBeInTheDocument();
+  });
+});
+
+/**
+ * Regression: the intermittent "first sign-in fails" on a cold start. Before hydration a sign-in form has no submit
+ * handler, so a click did a native GET that reloaded the page and cleared the fields with no message. The server HTML
+ * must render every field and submit button disabled; the hydrated client must enable them.
+ */
+describe("sign-in forms — no native submit before hydration", () => {
+  function serverHtml(node: React.ReactElement): HTMLElement {
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(<AuthProvider>{node}</AuthProvider>);
+    return host;
+  }
+
+  it.each(["parent", "student"] as const)("SignInPanel (%s) renders its fields and submit disabled on the server", (kind) => {
+    const host = serverHtml(<SignInPanel defaultKind={kind} defaultEntry="signin" />);
+    expect(host.querySelector("#auth-ident")).toBeDisabled();
+    if (kind === "parent") expect(host.querySelector("#auth-secret")).toBeDisabled();
+    const submits = host.querySelectorAll('button[type="submit"]');
+    expect(submits.length).toBeGreaterThan(0);
+    submits.forEach((b) => expect(b).toBeDisabled());
+  });
+
+  it("SignInPanel forgot-password form renders disabled on the server", () => {
+    const host = serverHtml(<SignInPanel defaultKind="parent" defaultEntry="forgot" />);
+    expect(host.querySelector("#reset-email")).toBeDisabled();
+    host.querySelectorAll('button[type="submit"]').forEach((b) => expect(b).toBeDisabled());
+  });
+
+  it("StaffSignInForm renders its fields and submit disabled on the server", () => {
+    const host = serverHtml(<StaffSignInForm next="/admin" />);
+    expect(host.querySelector("#staff-email")).toBeDisabled();
+    expect(host.querySelector("#staff-password")).toBeDisabled();
+    expect(within(host).getByTestId("staff-sign-in-submit")).toBeDisabled();
+  });
+
+  it("enables both forms once hydrated", () => {
+    const { unmount } = render(
+      <AuthProvider>
+        <StaffSignInForm next="/admin" />
+      </AuthProvider>,
+    );
+    expect(screen.getByLabelText("Work email")).toBeEnabled();
+    expect(screen.getByLabelText("Password")).toBeEnabled();
+    expect(screen.getByTestId("staff-sign-in-submit")).toBeEnabled();
+    unmount();
+    renderPanel({ defaultKind: "parent", defaultEntry: "signin" });
+    expect(document.querySelector("#auth-ident")).toBeEnabled();
+    expect(document.querySelector("#auth-secret")).toBeEnabled();
+    document.querySelectorAll('button[type="submit"]').forEach((b) => expect(b).toBeEnabled());
   });
 });

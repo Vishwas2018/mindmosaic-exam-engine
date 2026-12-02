@@ -7,6 +7,8 @@ import { ArrowLeft, ChevronRight, GraduationCap, Loader2, UserRound } from "luci
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+import { useHydrated } from "@/lib/use-hydrated";
+
 import { useAuth } from "../AuthProvider";
 import {
   FORGOT_COOLDOWN_SECONDS,
@@ -189,6 +191,9 @@ export function SignInPanel({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  /* Before hydration these forms have no submit handler: a click would do a native GET that reloads the page and
+     clears the fields with no message. Inputs and submit buttons stay disabled until React owns the form. */
+  const hydrated = useHydrated();
   /* Set only when the failure was specifically an unconfirmed email, which
      is the one sign-in failure with an action attached. */
   const [unconfirmed, setUnconfirmed] = useState<string | null>(null);
@@ -472,6 +477,7 @@ export function SignInPanel({
         <form key={shake.key} onSubmit={handleForgot} noValidate className={twMerge("grid gap-4", shake.className)}>
           <MmField
             id="reset-email"
+            disabled={!hydrated}
             label="Email"
             type="email"
             autoComplete="email"
@@ -495,9 +501,9 @@ export function SignInPanel({
           )}
           <button
             type="submit"
-            disabled={submitting || forgotCooldown > 0}
+            disabled={!hydrated || submitting || forgotCooldown > 0}
             className={mmAuthButton({
-              disabled: submitting || forgotCooldown > 0,
+              disabled: !hydrated || submitting || forgotCooldown > 0,
               className: "min-h-[54px] w-full rounded-[13px] text-base",
             })}
           >
@@ -581,6 +587,7 @@ export function SignInPanel({
       >
         <MmField
           id="auth-ident"
+          disabled={!hydrated}
           label={copy.idLabel}
           hint={
             kind === "student"
@@ -622,6 +629,7 @@ export function SignInPanel({
         ) : (
         <MmField
           id="auth-secret"
+          disabled={!hydrated}
           label={copy.secretLabel}
           type={showSecret ? "text" : "password"}
           autoComplete={copy.secretAutoComplete}
@@ -745,9 +753,9 @@ export function SignInPanel({
 
         <button
           type="submit"
-          disabled={submitting || isLocked}
+          disabled={!hydrated || submitting || isLocked}
           className={mmAuthButton({
-            disabled: submitting || isLocked,
+            disabled: !hydrated || submitting || isLocked,
             className: "mt-1 min-h-[50px] w-full rounded-xl text-[15px]",
           })}
         >
