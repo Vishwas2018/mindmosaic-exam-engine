@@ -103,6 +103,36 @@ stop_recorded() {
   fi
 }
 
+# True while the given (Windows or POSIX) process id is running.
+pid_alive() {
+  local pid="${1//$'\r'/}"
+  [ -n "$pid" ] || return 1
+  if command -v tasklist >/dev/null 2>&1; then
+    MSYS_NO_PATHCONV=1 tasklist /FI "PID eq $pid" /NH 2>/dev/null | tr -d '\r' | awk -v p="$pid" '$2 == p { f = 1 } END { exit !f }'
+  else
+    kill -0 "$pid" 2>/dev/null
+  fi
+}
+
+# How many `stripe listen` processes forward to this app's webhook, whoever started them. Prints a number only.
+stripe_listener_count() {
+  local n
+  if command -v powershell.exe >/dev/null 2>&1; then
+    n=$(powershell.exe -NoProfile -Command "@(Get-CimInstance Win32_Process -Filter \"Name='stripe.exe'\" -ErrorAction SilentlyContinue | Where-Object { \$_.CommandLine -like '*listen*127.0.0.1:${PORT}/api/stripe/webhook*' }).Count" 2>/dev/null | tr -d '\r')
+  else
+    n=$(pgrep -fc "stripe listen.*127.0.0.1:${PORT}/api/stripe/webhook" 2>/dev/null || true)
+  fi
+  case "$n" in '' | *[!0-9]*) echo 0 ;; *) echo "$n" ;; esac
+}
+
+# HTTP status of an unsigned POST to the webhook: 400 = secret configured (signature rejected), 503 = no secret.
+webhook_status() {
+  curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST "http://127.0.0.1:$PORT/api/stripe/webhook" -d '{}' 2>/dev/null || true
+}
+
+# Never let a webhook signing secret reach the log file (stripe listen prints it on start).
+redact_secrets() { sed -u -E 's/whsec_[A-Za-z0-9]+/whsec_[REDACTED]/g; s/(sk|rk)_(test|live)_[A-Za-z0-9]+/\1_\2_[REDACTED]/g'; }
+
 app_up() { curl -fsS -o /dev/null --max-time 3 "http://127.0.0.1:$PORT/api/health" 2>/dev/null; }
 stack_up() { docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^supabase_db_mindmosaic-rls-harness$'; }
 
@@ -128,6 +158,24 @@ start() {
     printf '\n# UAT Assistant (mandatory for manual beta testing)\nMM_UAT_ASSISTANT_ENABLED=1\n' >> .env.local
     echo "Enabled the UAT Assistant in .env.local; rebuilding so the build picks it up."
     build=1
+  fi
+
+  # Forwarded webhooks are rejected (503) unless the app has the forwarder's signing secret, and the app reads it
+  # at start-up. Fetch it once into .env.local: the key travels in the environment, and neither value is printed.
+  if [ "$stripe" = 1 ] && ! grep -q '^STRIPE_WEBHOOK_SECRET=whsec_' .env.local; then
+    local skey whsec
+    skey=$(grep '^STRIPE_SECRET_KEY=' .env.local | cut -d= -f2- | tr -d '\r')
+    case "$skey" in
+      sk_test_*)
+        whsec=$(STRIPE_API_KEY="$skey" stripe listen --print-secret 2>/dev/null | tr -d '\r\n' || true)
+        case "$whsec" in
+          whsec_*)
+            sed -i '/^STRIPE_WEBHOOK_SECRET=/d' .env.local
+            printf '\n# Stripe sandbox webhook signing secret (stripe listen --print-secret)\nSTRIPE_WEBHOOK_SECRET=%s\n' "$whsec" >>.env.local
+            echo "Added the Stripe sandbox webhook signing secret to .env.local." ;;
+          *) echo "Could not read the Stripe webhook signing secret; forwarded events will be rejected (503)." >&2 ;;
+        esac ;;
+    esac
   fi
 
   if [ "$build" = 1 ] || [ ! -f .next/BUILD_ID ]; then npm run build; fi
@@ -161,9 +209,16 @@ start() {
     local key
     key=$(grep '^STRIPE_SECRET_KEY=' .env.local | cut -d= -f2- | tr -d '\r')
     case "$key" in sk_test_*) ;; *) echo "No sk_test_ sandbox key in .env.local; Stripe forwarding skipped." >&2; key="" ;; esac
+    # A pid file whose process has gone is stale: drop it so a new forwarder can start.
+    if [ -f "$STATE/stripe.pid" ] && ! pid_alive "$(cat "$STATE/stripe.pid")"; then rm -f "$STATE/stripe.pid"; fi
+    if [ -n "$key" ] && [ ! -f "$STATE/stripe.pid" ] && [ "$(stripe_listener_count)" != 0 ]; then
+      echo "A stripe listen for :$PORT is already running but was not started by this script; not starting a second one." >&2
+      key=""
+    fi
     if [ -n "$key" ] && [ ! -f "$STATE/stripe.pid" ]; then
-      stripe listen --api-key "$key" --events "$STRIPE_EVENTS" \
-        --forward-to "http://127.0.0.1:$PORT/api/stripe/webhook" </dev/null >"$STATE/stripe.log" 2>&1 &
+      # The key goes in the environment, never as --api-key, so it does not appear in process listings.
+      STRIPE_API_KEY="$key" stripe listen --events "$STRIPE_EVENTS" \
+        --forward-to "http://127.0.0.1:$PORT/api/stripe/webhook" </dev/null > >(redact_secrets >"$STATE/stripe.log") 2>&1 &
       local stripe_bg=$!
       winpid "$stripe_bg" >"$STATE/stripe.pid"
       disown "$stripe_bg" 2>/dev/null || true
@@ -176,7 +231,25 @@ start() {
 status() {
   if stack_up; then echo "Supabase stack: running (API 127.0.0.1:56321, mail http://127.0.0.1:56324)"; else echo "Supabase stack: stopped"; fi
   if app_up; then echo "App:            http://localhost:$PORT"; else echo "App:            stopped"; fi
-  if [ -f "$STATE/stripe.pid" ]; then echo "Stripe:         forwarding (log $STATE/stripe.log)"; else echo "Stripe:         not forwarding"; fi
+  # Report forwarding from what is actually running and what the app answers, never from the pid file alone.
+  local listeners hook recorded=""
+  listeners=$(stripe_listener_count)
+  if [ -f "$STATE/stripe.pid" ]; then
+    if pid_alive "$(cat "$STATE/stripe.pid")"; then recorded="started by manual.sh"; else recorded="stale pid file"; fi
+  fi
+  if [ "$listeners" = 0 ]; then
+    echo "Stripe:         not forwarding${recorded:+ ($recorded)}"
+  elif ! app_up; then
+    echo "Stripe:         $listeners listener(s) running but the app is down"
+  else
+    hook=$(webhook_status)
+    case "$hook" in
+      400) echo "Stripe:         forwarding, webhook ready ($listeners listener(s)${recorded:+, $recorded}; log $STATE/stripe.log)" ;;
+      503) echo "Stripe:         listener running but the app has no STRIPE_WEBHOOK_SECRET, so events are rejected (503). Run: manual.sh stop --keep-db && manual.sh start --stripe" ;;
+      *) echo "Stripe:         listener running; webhook answered HTTP ${hook:-none}" ;;
+    esac
+  fi
+  if [ "$listeners" -gt 1 ]; then echo "Warning:        $listeners stripe listeners forward to :$PORT, so each event is delivered more than once." >&2; fi
   if grep -q '^MM_UAT_ASSISTANT_ENABLED=1' .env.local 2>/dev/null; then
     local ai="local fallback only (no NVIDIA key)"
     grep -q '^NVIDIA_API_KEY=.' .env.local 2>/dev/null && ai="NVIDIA NIM configured"

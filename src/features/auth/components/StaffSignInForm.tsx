@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
+import { useHydrated } from "@/lib/use-hydrated";
+
 import { useAuth } from "../AuthProvider";
 import { MmErrorPanel, MmField, mmAuthButton } from "./auth-fields";
 
@@ -16,6 +18,9 @@ const GENERIC_FAILURE = "That email and password did not match a staff sign-in. 
 export function StaffSignInForm({ next }: { next: string }) {
   const auth = useAuth();
   const router = useRouter();
+  /* Before hydration the form has no submit handler, so a click would do a native GET that reloads the page and
+     clears the fields with no message: inputs and the button stay disabled until React owns the form. */
+  const hydrated = useHydrated();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -51,6 +56,7 @@ export function StaffSignInForm({ next }: { next: string }) {
         label="Work email"
         type="email"
         autoComplete="username"
+        disabled={!hydrated}
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         invalid={Boolean(error)}
@@ -61,13 +67,19 @@ export function StaffSignInForm({ next }: { next: string }) {
         label="Password"
         type="password"
         autoComplete="current-password"
+        disabled={!hydrated}
         value={password}
         onChange={(event) => setPassword(event.target.value)}
         invalid={Boolean(error)}
         errorId="staff-error"
       />
       {error && <MmErrorPanel id="staff-error">{error}</MmErrorPanel>}
-      <button type="submit" disabled={submitting} className={mmAuthButton({ disabled: submitting })}>
+      <button
+        type="submit"
+        disabled={submitting || !hydrated}
+        className={mmAuthButton({ disabled: submitting || !hydrated })}
+        data-testid="staff-sign-in-submit"
+      >
         {submitting ? "Signing in…" : "Sign in"}
       </button>
       <p className="text-sm text-mm-muted">
