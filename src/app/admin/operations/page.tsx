@@ -5,6 +5,7 @@ import { AdminOperationsBoard } from "@/features/admin-analytics/components/Admi
 import { AdminShell } from "@/features/admin-analytics/components/AdminShell";
 import { getMockBackgroundJobs } from "@/features/admin-analytics/mock-operations-data";
 import type { ProfileRole } from "@/features/auth";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Admin — Operations" };
 
@@ -15,7 +16,8 @@ export const metadata: Metadata = { title: "Admin — Operations" };
  * getMockBackgroundJobs for a real loader once a job-queue backend ships.
  */
 
-export default function AdminOperationsPage() {
+export default async function AdminOperationsPage() {
+  await requireAdminPage("/admin/operations");
   /*
    * Layout (src/app/admin/layout.tsx) already ran
    * requireRole("admin", "/admin") before this renders, so `role` is always

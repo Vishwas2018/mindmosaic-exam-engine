@@ -1,7 +1,9 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+
+import { isAdminPreviewEnabled } from "@/features/admin/preview-mode";
 
 import {
   isProfileRole,
@@ -89,7 +91,13 @@ export async function requireRole(
   role: ProfileRole,
   nextPath: string,
 ): Promise<RoleGateResult> {
-  if (!isSupabaseConfigured) return { configured: false };
+  if (!isSupabaseConfigured) {
+    /* Without Supabase there is no account to check, so the Admin workspace must not exist at all (it holds every
+       answer key). The only exception is the local synthetic-data preview, which has its own loopback-only gate. Other
+       roles keep the pass-through: their pages render an honest "sign-in is not set up" state and hold no secrets. */
+    if (role === "admin" && !(await isAdminPreviewEnabled())) notFound();
+    return { configured: false };
+  }
 
   const supabase = await createClient();
   const {

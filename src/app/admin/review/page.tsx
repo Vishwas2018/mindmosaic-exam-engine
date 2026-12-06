@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/features/admin-analytics/components/AdminShell";
 import { DraftReview } from "@/features/admin-review/DraftReview";
 import { loadAdminReviewCatalogue } from "@/server/admin-review";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default async function AdminReviewPage({
 }: {
   searchParams?: Promise<{ bank?: string | string[] }>;
 }) {
+  await requireAdminPage("/admin/review");
   const resolvedParams = searchParams ? await searchParams : undefined;
   const rawBank = Array.isArray(resolvedParams?.bank)
     ? resolvedParams?.bank[0]

@@ -4,11 +4,13 @@ import Link from "next/link";
 import { AdminPaperDetailView } from "@/features/admin/components/AdminGovernanceViews";
 import { AdminShellPage } from "@/features/admin/components/AdminShellPage";
 import { getAdminPaper } from "@/server/admin-governance-data";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Paper review" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminPaperDetailPage({ params }: { params: Promise<{ patternId: string }> }) {
+  await requireAdminPage("/admin/papers");
   const paper = getAdminPaper(decodeURIComponent((await params).patternId));
   /* An in-page state rather than notFound(): see src/tests/unit/route-loading-boundaries.test.ts. */
   const content = paper ? (

@@ -6,6 +6,7 @@ import { getPreviewAdminData } from "@/features/admin/adapters/preview-adapter";
 import { getAuthenticatedDevAdminData } from "@/server/admin-workspace-data";
 import { AdminWorkspace } from "@/features/admin/components/AdminWorkspace";
 import type { AdminView } from "@/features/admin/types";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Admin Workspace" };
 
@@ -31,6 +32,7 @@ interface AdminHomePageProps {
  * with honest unavailable states for unbuilt services.
  */
 export default async function AdminHomePage({ searchParams }: AdminHomePageProps) {
+  await requireAdminPage("/admin");
   const params = await searchParams;
   const initialView = (params?.view as AdminView) ?? "overview";
 

@@ -3,7 +3,11 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 
-import nextConfig from "../../../next.config";
+import { PHASE_TEST } from "next/constants";
+
+import loadNextConfig from "../../../next.config";
+
+const nextConfig = loadNextConfig(PHASE_TEST);
 
 // servedBank() returns [] when content/publication-approvals/ is missing from the deployment.
 // The route-wide trace glob matches files, so an approvals folder with no files is not bundled.
