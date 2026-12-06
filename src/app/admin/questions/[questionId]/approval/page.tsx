@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ApprovalDecision } from "@/features/admin/components/ApprovalDecision";
+import { DecisionPanel } from "@/features/admin-review/components/DecisionPanel";
 import { AdminShellPage } from "@/features/admin/components/AdminShellPage";
 import { getAdminQuestionDetail } from "@/server/admin-library-data";
 import { getDraftForApproval } from "@/app/admin/review/actions";
 import { getAuthenticatedDevAdminData } from "@/server/admin-workspace-data";
 import { isAdminPreviewEnabled } from "@/features/admin/preview-mode";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Human approval" };
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ const panel = "rounded-2xl border border-royal/10 bg-white p-5 shadow-xs";
  * published bank carries its approval as a repository evidence record, shown read-only.
  */
 export default async function AdminQuestionApprovalPage({ params }: { params: Promise<{ questionId: string }> }) {
+  await requireAdminPage("/admin/questions");
   const questionId = decodeURIComponent((await params).questionId);
   const preview = await isAdminPreviewEnabled();
   const draft = preview ? null : await getDraftForApproval(questionId);
@@ -27,27 +29,27 @@ export default async function AdminQuestionApprovalPage({ params }: { params: Pr
 
   let content: React.ReactNode;
   if (draft) {
-    const f = draft.findings;
+    const f = draft.entry.findings;
     content = (
       <div className="space-y-5">
         <div className={`${panel} flex flex-wrap items-center justify-between gap-3`}>
           <p className="min-w-0 break-all text-sm">
             <span className="font-mono font-semibold">{questionId}</span>{" "}
-            <span className="rounded-md bg-royal/[0.06] px-2 py-0.5 font-mono text-xs">{draft.contentHash.slice(0, 8)}</span>{" "}
+            <span className="rounded-md bg-royal/[0.06] px-2 py-0.5 font-mono text-xs">{draft.entry.contentHash.slice(0, 8)}</span>{" "}
             <span className="text-xs text-[#6e6779]">Draft, unpublished</span>
           </p>
-          <Link href="/admin/review" className="inline-flex min-h-11 items-center text-sm font-semibold text-royal hover:underline">
+          <Link href={`/admin/review?bank=${encodeURIComponent(draft.bankId)}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-royal hover:underline">
             Full review
           </Link>
         </div>
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="space-y-5">
-            <ApprovalDecision
-              questionId={questionId}
-              contentHash={draft.contentHash}
-              reviewerName={reviewer}
-              revisionLabel={draft.sourceRevision ? `revision ${draft.sourceRevision.slice(0, 7)}` : "this revision"}
-              existing={draft.approval}
+            <DecisionPanel
+              entry={draft.entry}
+              available={draft.approvalsAvailable}
+              extendedAvailable={draft.extendedDecisionsAvailable}
+              blindSolved={false}
+              reviewer={draft.reviewer}
             />
             <section className={`${panel} bg-royal/[0.03]`} aria-labelledby="agents-found">
               <h2 id="agents-found" className="text-base font-semibold text-[#1f1b24]">
@@ -73,12 +75,13 @@ export default async function AdminQuestionApprovalPage({ params }: { params: Pr
             <h2 id="signing" className="text-base font-semibold text-[#1f1b24]">What you are signing</h2>
             <dl className="mt-3 grid gap-2 text-xs">
               <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Reviewer</dt><dd className="font-semibold">{reviewer}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Content hash</dt><dd className="font-mono">{draft.contentHash.slice(0, 8)}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Programme gate</dt><dd className="font-semibold">Scholarship · enforce</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Content hash</dt><dd className="font-mono">{draft.entry.contentHash.slice(0, 8)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Programme gate</dt><dd className="font-semibold">{draft.bankLabel} · enforce</dd></div>
             </dl>
             <p className="mt-3 rounded-xl bg-royal/[0.05] p-3 text-xs leading-relaxed text-[#4a4454]">
-              In enforce mode only a revision with a matching approval is served. If the draft changes, this approval no
-              longer applies and a new one is needed.
+              Approval is not publication. Recording a decision here changes nothing a student sees: an approved draft is
+              served only after it is exported, recorded as publication evidence and deployed. In enforce mode only a
+              revision with a matching approval is served; if the draft changes, a new decision is needed.
             </p>
           </aside>
         </div>

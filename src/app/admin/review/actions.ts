@@ -4,8 +4,10 @@ import { z } from "zod";
 
 import { requireRole } from "@/features/auth/require-role";
 import {
+  REVIEW_BANK_IDS,
   REVIEW_DECISION_KINDS,
   reviewBankIdSchema,
+  type ReviewBankId,
   reviewChecksSchema,
   type ReviewDecisionRecord,
 } from "@/features/admin-review/contracts";
@@ -333,17 +335,21 @@ export async function recordReviewDecision(input: unknown): Promise<{
 }
 
 /**
- * One draft's identity and independent-review findings for the approval screen.
- * Lives beside the approval actions so the private catalogue reader keeps its
- * strict importer boundary. Admin only; returns no question content.
+ * One draft, exactly as Draft review sees it, for the single-question approval screen
+ * (/admin/questions/[id]/approval). Returns the full catalogue entry plus the same availability flags and server-bound
+ * reviewer that Draft review passes to DecisionPanel, so both screens record decisions through one code path
+ * (recordReviewDecision when the revision-bound decisions table exists, the legacy approval otherwise).
+ *
+ * Lives beside the approval actions so the private catalogue reader keeps its strict importer boundary
+ * (enforced by the Scholarship draft validator). Admin only. The entry carries the answer key, as Draft review does.
  */
 export async function getDraftForApproval(questionId: string): Promise<{
-  contentHash: string;
-  sourceRevision?: string;
-  findings?: NonNullable<
-    Awaited<ReturnType<typeof loadAdminReviewCatalogue>>["entries"][number]["findings"]
-  >;
-  approval?: { approvedBy: string; approvedAt: string };
+  entry: Awaited<ReturnType<typeof loadAdminReviewCatalogue>>["entries"][number];
+  bankId: ReviewBankId;
+  bankLabel: string;
+  approvalsAvailable: boolean;
+  extendedDecisionsAvailable: boolean;
+  reviewer?: Awaited<ReturnType<typeof loadAdminReviewCatalogue>>["reviewer"];
 } | null> {
   const access = await requireRole("admin", "/admin/review");
   if (!access.configured) return null;
@@ -353,24 +359,19 @@ export async function getDraftForApproval(questionId: string): Promise<{
     questionId.length > 100
   )
     return null;
-  const primary = await loadAdminReviewCatalogue();
-  let entry = primary.entries.find((e) => e.question.id === questionId);
-  if (!entry && questionId.startsWith("vihaan-")) {
-    const vihaan = await loadAdminReviewCatalogue({
-      bankId: "vihaan-scholarship-500",
-    });
-    entry = vihaan.entries.find((e) => e.question.id === questionId);
+  for (const bankId of REVIEW_BANK_IDS) {
+    const catalogue = await loadAdminReviewCatalogue({ bankId });
+    const entry = catalogue.entries.find((e) => e.question.id === questionId);
+    if (!entry) continue;
+    const bank = (catalogue.banks ?? []).find((b) => b.id === bankId);
+    return {
+      entry,
+      bankId,
+      bankLabel: bank?.shortLabel ?? bankId,
+      approvalsAvailable: catalogue.approvalsAvailable,
+      extendedDecisionsAvailable: catalogue.extendedDecisionsAvailable === true,
+      reviewer: catalogue.reviewer,
+    };
   }
-  if (!entry) return null;
-  return {
-    contentHash: entry.contentHash,
-    sourceRevision: entry.sourceRevision,
-    findings: entry.findings,
-    approval: entry.approval
-      ? {
-          approvedBy: entry.approval.reviewerName ?? entry.approval.approvedBy,
-          approvedAt: entry.approval.approvedAt,
-        }
-      : undefined,
-  };
+  return null;
 }
