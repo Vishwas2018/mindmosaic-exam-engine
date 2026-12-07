@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import nextConfig from "../../../next.config";
+import { PHASE_TEST } from "next/constants";
+
+import loadNextConfig from "../../../next.config";
+
 import { buildContentSecurityPolicy } from "@/lib/security/csp";
+
+const nextConfig = loadNextConfig(PHASE_TEST);
 
 describe("Task 2 — static security headers and CSP", () => {
   it("nextConfig emits the required static security headers", async () => {

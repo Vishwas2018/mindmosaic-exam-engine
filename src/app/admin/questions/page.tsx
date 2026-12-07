@@ -7,6 +7,7 @@ import { parseLibraryQuery, queryLibrary } from "@/features/admin/library-query"
 import { isAdminPreviewEnabled } from "@/features/admin/preview-mode";
 import { getAdminLibraryRows } from "@/server/admin-library-data";
 import { getAuthenticatedDevAdminData } from "@/server/admin-workspace-data";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Question library" };
 export const dynamic = "force-dynamic";
@@ -20,6 +21,7 @@ export default async function AdminQuestionLibraryPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await requireAdminPage("/admin/questions");
   const query = parseLibraryQuery(await searchParams);
   const result = queryLibrary(getAdminLibraryRows(), query);
   const data = (await isAdminPreviewEnabled()) ? getPreviewAdminData() : await getAuthenticatedDevAdminData();

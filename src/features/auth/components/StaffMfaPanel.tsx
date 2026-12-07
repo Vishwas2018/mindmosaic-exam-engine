@@ -43,6 +43,15 @@ export function StaffMfaPanel({ next }: { next: string }) {
         setPhase({ kind: "verify", factorId: verified.id });
         return;
       }
+      /* An abandoned setup (page left before the first code was entered) leaves an UNVERIFIED factor behind. Each
+         new visit would enrol another one: the same-day friendly name then collides and setup fails, and abandoned
+         factors pile up towards the per-user limit. An unverified factor can never be used to sign in, so remove
+         them before starting a fresh setup. */
+      const abandoned = (factors?.all ?? []).filter((f) => f.factor_type === "totp" && f.status === "unverified");
+      for (const factor of abandoned) {
+        await supabase.auth.mfa.unenroll({ factorId: factor.id });
+      }
+      if (!active) return;
       const { data: enrolled, error: enrollError } = await supabase.auth.mfa.enroll({
         factorType: "totp",
         friendlyName: `MindMosaic staff ${new Date().toISOString().slice(0, 10)}`,

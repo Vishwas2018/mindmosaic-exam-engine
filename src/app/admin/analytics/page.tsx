@@ -18,6 +18,7 @@ import {
 } from "@/features/admin-analytics/components/charts";
 import { fetchAdminAnalytics } from "@/server/admin-analytics";
 import { requireAdminAccess } from "@/server/admin-access";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Admin — Analytics" };
 
@@ -151,6 +152,7 @@ function SectionCard({
 }
 
 export default async function AdminAnalyticsPage() {
+  await requireAdminPage("/admin/analytics");
   const access = await requireAdminAccess();
 
   if (access.status === "not_configured") {

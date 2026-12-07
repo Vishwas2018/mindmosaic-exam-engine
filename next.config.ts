@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 import { isUatAssistantEnvironmentAllowed } from "./src/features/uat-assistant/flags";
+import { deployedBuildAuthConfigProblem } from "./src/lib/security/deploy-config-guard";
 
 // Microphone access stays `microphone=()` in production and unflagged builds;
 // same-origin `microphone=(self)` is enabled only when the DEV UAT Assistant
@@ -70,4 +72,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/*
+ * A deployed build without Supabase authentication would run in guest-only mode; refuse to build it at all. Checked
+ * only in the build phase: `next start` also loads this file, and the guest E2E suite deliberately starts the local
+ * build with VERCEL_ENV=production. The running server re-checks real hosting markers at start-up
+ * (src/instrumentation.ts) in case a platform builds without declaring its target.
+ */
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    const problem = deployedBuildAuthConfigProblem(process.env);
+    if (problem) throw new Error(problem);
+  }
+  return nextConfig;
+}
