@@ -26,7 +26,7 @@ import { Skeleton, SkeletonText } from "@/components/ui";
 function ShellHeaderSkeleton() {
   return (
     <div className="border-b border-royal/8 bg-white">
-      <div className="site-width flex min-h-20 items-center justify-between gap-4 py-3">
+      <div className="mm-container-standard flex min-h-20 items-center justify-between gap-4 py-3">
         <Skeleton className="h-9 w-40" />
         <div className="hidden items-center gap-2 lg:flex">
           <Skeleton className="h-9 w-24" />
@@ -65,7 +65,7 @@ export function DashboardLoading({
   return (
     <div className="min-h-screen bg-page">
       <ShellHeaderSkeleton />
-      <main className="site-width py-10 sm:py-12">
+      <main className="mm-container-standard py-10 sm:py-12">
         <div className="mx-auto max-w-5xl space-y-8">
           <div role="status" aria-label={label}>
             <Skeleton className="h-10 w-72 max-w-full" />
@@ -85,7 +85,7 @@ export function DashboardLoading({
 export function PageLoading({ label = "Loading" }: { label?: string }) {
   return (
     <main id="main-content" className="min-h-screen bg-page">
-      <div className="site-width py-10 sm:py-14">
+      <div className="mm-container-standard py-10 sm:py-14">
         <div role="status" aria-label={label}>
           <Skeleton className="h-10 w-80 max-w-full" />
           <span className="sr-only">{label}</span>
@@ -110,12 +110,12 @@ export function ExamLoading() {
   return (
     <main id="main-content" className="min-h-screen bg-page">
       <div className="border-b border-royal/8 bg-white">
-        <div className="site-width flex min-h-20 items-center justify-between py-3">
+        <div className="mm-container-standard flex min-h-20 items-center justify-between py-3">
           <Skeleton className="h-9 w-40" />
           <Skeleton className="h-9 w-32" />
         </div>
       </div>
-      <div className="site-width py-10">
+      <div className="mm-container-standard py-10">
         <div role="status" aria-label="Getting your exam ready">
           <Skeleton className="h-3 w-full rounded-full" />
           <span className="sr-only">Getting your exam ready</span>

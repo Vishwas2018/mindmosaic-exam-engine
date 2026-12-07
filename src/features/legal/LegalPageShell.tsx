@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { SiteFooter } from "@/features/landing/components/Closing";
 import { SiteNav } from "@/features/landing/components/SiteNav";
 
@@ -18,8 +19,8 @@ export function LegalPageShell({
     <div className="legal-page min-h-screen">
       <SiteNav />
       <DraftBanner />
-      <main id="main-content" className="site-width py-12 sm:py-16">
-        <article className="mx-auto max-w-3xl">
+      <LayoutShell variant="standard" className="py-12 sm:py-16">
+        <article className="mm-prose">
           <header className="border-b border-royal/10 pb-6">
             <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
               {title}
@@ -30,7 +31,7 @@ export function LegalPageShell({
           </header>
           <div className="legal-prose mt-8">{children}</div>
         </article>
-      </main>
+      </LayoutShell>
       <SiteFooter />
     </div>
   );

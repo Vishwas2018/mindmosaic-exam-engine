@@ -16,7 +16,7 @@ export default function AmcComingSoonPage() {
   return (
     <div className="min-h-screen overflow-hidden bg-page">
       <AppHeader />
-      <main id="main-content" className="site-width py-12 sm:py-16">
+      <main id="main-content" className="mm-container-standard py-12 sm:py-16">
         <p className="mb-8 rounded-2xl border border-mm-line bg-white p-5 text-ink">
           AMC-style practice papers for Year 3 and Year 5 are now open as shorter practice modules while more reviewed
           questions are added.{" "}

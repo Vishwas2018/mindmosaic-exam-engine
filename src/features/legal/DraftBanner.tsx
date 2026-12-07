@@ -8,7 +8,7 @@ import { AlertTriangle } from "lucide-react";
 export function DraftBanner() {
   return (
     <div role="note" className="border-y border-warning/25 bg-warning/8">
-      <div className="site-width flex items-start gap-3 py-4">
+      <div className="mm-container-standard flex items-start gap-3 py-4">
         <AlertTriangle
           aria-hidden="true"
           className="mt-0.5 h-5 w-5 shrink-0 text-warning"

@@ -102,7 +102,7 @@ export function ResultsColdLoad() {
 
   if (state.kind === "loading") {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="Looking for your results…"
           description="One moment while we check for finished sessions."
@@ -115,7 +115,7 @@ export function ResultsColdLoad() {
      the original empty state unchanged. */
   if (state.kind === "guest" || state.attempts.length === 0) {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="No results to show yet"
           description="Finish an exam to see your results here."
@@ -130,9 +130,8 @@ export function ResultsColdLoad() {
   }
 
   return (
-    <main id="main-content" className="site-width py-10 sm:py-14">
-      <div className="mx-auto max-w-3xl">
-        <div className="text-center">
+    <main id="main-content" className="mm-container-standard py-10 sm:py-14">
+      <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">
             Your history
           </p>
@@ -167,7 +166,6 @@ export function ResultsColdLoad() {
             Back to dashboard
           </Link>
         </div>
-      </div>
     </main>
   );
 }

@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-page">
       <header className="border-b border-royal/8 bg-white">
-        <div className="site-width flex min-h-20 items-center py-3">
+        <div className="mm-container-standard flex min-h-20 items-center py-3">
           <Link
             href="/"
             aria-label="MindMosaic home"
@@ -21,7 +21,7 @@ export default function NotFound() {
           </Link>
         </div>
       </header>
-      <main id="main-content" className="site-width py-10 sm:py-12">
+      <main id="main-content" className="mm-container-standard py-10 sm:py-12">
         <div className="mx-auto max-w-5xl">
           <EmptyState
             icon={<SearchX aria-hidden="true" className="h-6 w-6" />}

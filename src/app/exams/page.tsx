@@ -58,7 +58,7 @@ export default async function ExamPatternPickerPage() {
 
       <main id="main-content" className="flex-1">
         <section className="border-b border-mm-line bg-white">
-          <div className="site-width py-[clamp(28px,3.2vw,44px)]">
+          <div className="mm-container-standard py-[clamp(28px,3.2vw,44px)]">
             <p className={EYEBROW_CLASSES}>
               <span
                 aria-hidden="true"
@@ -86,7 +86,7 @@ export default async function ExamPatternPickerPage() {
         </section>
 
         {isScholarshipSampleAllowedFor(viewerId) && (
-          <div className="site-width pt-6">
+          <div className="mm-container-standard pt-6">
             <p
               role="note"
               data-testid="scholarship-sample-notice"
@@ -97,7 +97,7 @@ export default async function ExamPatternPickerPage() {
           </div>
         )}
 
-        <div className="site-width pt-6">
+        <div className="mm-container-standard pt-6">
           <ActiveSessionBanner />
         </div>
 
@@ -105,7 +105,7 @@ export default async function ExamPatternPickerPage() {
           <section
             key={yearGroup.yearLevel}
             aria-labelledby={`year-${yearGroup.yearLevel}-heading`}
-            className="site-width py-8 sm:py-10"
+            className="mm-container-standard py-8 sm:py-10"
           >
             <h2
               id={`year-${yearGroup.yearLevel}-heading`}
@@ -150,7 +150,7 @@ export default async function ExamPatternPickerPage() {
           </section>
         ))}
 
-        <div className="site-width pb-16 sm:pb-20">
+        <div className="mm-container-standard pb-16 sm:pb-20">
           <p className="rounded-[20px] border border-dashed border-mm-line-quiet bg-white/60 p-[clamp(20px,2.4vw,32px)] text-[14.5px] leading-[1.6] text-mm-muted">
             Want to choose the subject and length yourself instead?{" "}
             <Link

@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { AppHeader } from "@/components/shell/AppHeader";
 import { useAuth } from "@/features/auth";
 import { roleHomeLabel, roleHomePath } from "@/features/auth/roles";
@@ -362,16 +363,15 @@ export default function ResultsPage() {
       <div className="print:hidden">
         <AppHeader />
       </div>
-      <div className="site-width flex justify-end pt-4 print:hidden">
+      <div className="mm-header flex justify-end pt-4 print:hidden">
         <Badge variant="success">
           <Check aria-hidden="true" className="h-3.5 w-3.5" />
           Exam complete
         </Badge>
       </div>
 
-      <main id="main-content" className="site-width py-10 sm:py-14">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center">
+      <LayoutShell variant="wide" className="py-10 sm:py-14">
+        <div className="text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">
               {verdict.headline}
             </p>
@@ -848,8 +848,7 @@ export default function ResultsPage() {
               Try another exam
             </Button>
           </div>
-        </div>
-      </main>
+      </LayoutShell>
     </div>
   );
 }

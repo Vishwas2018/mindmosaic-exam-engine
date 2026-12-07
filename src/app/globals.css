@@ -270,6 +270,15 @@
   --lp-section-py-major: clamp(88px, 8vw, 96px);
   --lp-section-py-minor: clamp(64px, 6vw, 72px);
   --lp-motion: transform var(--motion-base) ease, box-shadow var(--motion-base) ease, background-color var(--motion-base) ease, border-color var(--motion-base) ease;
+
+  /* Centralised responsive layout tokens (layout optimisation, no design change) */
+  --mm-layout-standard: 1440px;      /* Standard product container maximum width */
+  --mm-layout-wide: 1800px;          /* Wide container maximum (dashboards, tables, results) */
+  --mm-layout-prose-min: 768px;      /* Prose readable column minimum */
+  --mm-layout-prose-max: 880px;      /* Prose readable column maximum (~65-75ch) */
+  --mm-layout-gutter: var(--lp-gutter-desktop);    /* 32px desktop */
+  --mm-layout-gutter-tablet: var(--lp-gutter-tablet); /* 24px tablet */
+  --mm-layout-gutter-mobile: var(--lp-gutter-mobile); /* 16px mobile */
 }
 
 @theme inline {
@@ -628,6 +637,84 @@
   margin-inline: auto;
   padding-inline: clamp(20px, 4vw, 64px);
 }
+
+/* ---------- Centralised responsive layout containers ---------- */
+/* Replaces ad-hoc max-w-* utilities across shells and pages.
+   Marketing surface retains .mm-width (1440px) unchanged. */
+
+/* Standard product container: max 1440px */
+.mm-container-standard {
+  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-standard));
+  margin-inline: auto;
+}
+
+/* Wide container: max 1800px for dashboards, tables, results */
+.mm-container-wide {
+  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-wide));
+  margin-inline: auto;
+}
+
+/* Fluid container: available workspace width (Admin Portal, data-intensive screens) */
+.mm-container-fluid {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--mm-layout-gutter);
+}
+
+/* Readable text column: 768-880px (~65-75ch) */
+.mm-prose {
+  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-prose-max));
+  margin-inline: auto;
+}
+
+/* Shared header container: standard width */
+.mm-header {
+  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-standard));
+  margin-inline: auto;
+}
+
+/* Responsive gutter overrides for container utilities */
+@media (max-width: 1023px) {
+  .mm-container-standard,
+  .mm-container-wide,
+  .mm-container-fluid,
+  .mm-prose,
+  .mm-header {
+    width: min(100% - (var(--mm-layout-gutter-tablet) * 2), var(--mm-layout-standard));
+    padding-inline: var(--mm-layout-gutter-tablet);
+  }
+  .mm-container-wide {
+    width: min(100% - (var(--mm-layout-gutter-tablet) * 2), var(--mm-layout-wide));
+  }
+  .mm-container-fluid {
+    padding-inline: var(--mm-layout-gutter-tablet);
+  }
+}
+
+@media (max-width: 639px) {
+  .mm-container-standard,
+  .mm-container-wide,
+  .mm-container-fluid,
+  .mm-prose,
+  .mm-header {
+    width: min(100% - (var(--mm-layout-gutter-mobile) * 2), var(--mm-layout-standard));
+    padding-inline: var(--mm-layout-gutter-mobile);
+  }
+  .mm-container-wide {
+    width: min(100% - (var(--mm-layout-gutter-mobile) * 2), var(--mm-layout-wide));
+  }
+  .mm-container-fluid {
+    padding-inline: var(--mm-layout-gutter-mobile);
+  }
+}
+
+/* Prevent horizontal scroll on product roots */
+@layer base {
+  html {
+    overflow-x: clip;
+  }
+}
+
 
 .surface-grid {
   background-image:

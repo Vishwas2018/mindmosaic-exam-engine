@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { GlobalNav } from "./GlobalNav";
 import { ProfileMenu } from "./ProfileMenu";
 import { ROLE_LABELS, type AppRole, type ShellNavItem, type ShellUser } from "./types";
@@ -50,7 +51,7 @@ export function AppShell({
   return (
     <div className={twMerge("min-h-screen bg-page", className)}>
       <header className="border-b border-royal/10 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
+        <div className="mm-header flex items-center gap-4 px-4 py-3 sm:px-6">
           {logoSlot}
 
           <GlobalNav
@@ -90,9 +91,13 @@ export function AppShell({
         )}
       </header>
 
-      <main aria-label={`${ROLE_LABELS[role]} content`} className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <LayoutShell
+        variant="standard"
+        className="px-4 py-6 sm:px-6"
+        aria-label={`${ROLE_LABELS[role]} content`}
+      >
         {children}
-      </main>
+      </LayoutShell>
     </div>
   );
 }

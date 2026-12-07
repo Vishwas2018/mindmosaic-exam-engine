@@ -56,7 +56,7 @@ export default async function IcasHubPage({
   return (
     <div className="min-h-screen overflow-hidden bg-page">
       <AppHeader />
-      <main id="main-content" className="site-width py-12 sm:py-16">
+      <main id="main-content" className="mm-container-standard py-12 sm:py-16">
         <Link
           href="/practice"
           className="inline-flex min-h-11 items-center gap-1.5 rounded-xl text-sm font-bold text-royal transition hover:gap-2.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-royal/20"

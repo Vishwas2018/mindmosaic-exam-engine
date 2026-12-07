@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { MindMosaicLogo } from "@/components/branding";
 
 /**
@@ -14,14 +15,14 @@ export function WritingPageShell({ children, back }: { children: ReactNode; back
   return (
     <div className="min-h-screen bg-page">
       <header className="border-b border-royal/8 bg-white">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mm-header flex items-center justify-between gap-4 px-4 py-3">
           <Link href="/" aria-label="MindMosaic home" className="rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-royal/20">
             <MindMosaicLogo size="md" />
           </Link>
           {back}
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
+      <LayoutShell variant="standard" className="px-4 py-8">{children}</LayoutShell>
     </div>
   );
 }

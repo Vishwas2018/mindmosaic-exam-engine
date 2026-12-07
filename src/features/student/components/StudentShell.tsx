@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Home } from "lucide-react";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { MindMosaicLogo } from "@/components/branding";
 import { AuthNav } from "@/features/auth";
 
@@ -27,7 +28,7 @@ export function StudentShell({
   return (
     <div className="min-h-screen bg-mm-tint-soft">
       <header className="sticky top-0 z-40 border-b border-mm-brand/8 bg-white/85 backdrop-blur-xl">
-        <div className="site-width relative flex min-h-20 items-center justify-between gap-4 py-3">
+        <div className="mm-header relative flex min-h-20 items-center justify-between gap-4 py-3">
           <div className="flex items-center gap-8">
             <Link
               href="/"
@@ -78,9 +79,9 @@ export function StudentShell({
           </div>
         </div>
       </header>
-      <main id="main-content" className="site-width pb-20 pt-8 sm:pt-10">
+      <LayoutShell variant="standard" className="pb-20 pt-8 sm:pt-10">
         {children}
-      </main>
+      </LayoutShell>
     </div>
   );
 }

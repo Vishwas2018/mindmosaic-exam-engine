@@ -44,7 +44,7 @@ const FOOTER_GROUPS: { heading: string; links: { label: string; href: string }[]
 export function AppFooter() {
   return (
     <footer className="border-t border-royal/8 bg-white">
-      <div className="site-width grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] lg:py-14">
+      <div className="mm-container-standard grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] lg:py-14">
         <div>
           <MindMosaicLogo />
           <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
@@ -75,7 +75,7 @@ export function AppFooter() {
       </div>
 
       <div className="border-t border-royal/8">
-        <p className="site-width py-6 text-sm leading-6 text-muted">
+        <p className="mm-container-standard py-6 text-sm leading-6 text-muted">
           MindMosaic provides original practice content inspired by common
           assessment formats. It is not affiliated with or endorsed by NAPLAN,
           ICAS, AMC or other assessment organisations.

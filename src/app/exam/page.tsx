@@ -174,7 +174,7 @@ export default function ExamPage() {
 
   if (isCheckingResume) {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="Checking for an exam in progress…"
           description="One moment while we check whether you have an exam to resume."
@@ -185,7 +185,7 @@ export default function ExamPage() {
 
   if (status === "not_started" || !config) {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="No exam in progress"
           description="Set up an exam from the practice page to begin practising."
@@ -208,7 +208,7 @@ export default function ExamPage() {
    */
   if (status === "submitted") {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="This exam has already been submitted"
           description={
@@ -240,7 +240,7 @@ export default function ExamPage() {
   const currentQuestion = questions[currentQuestionIndex];
   if (!currentQuestion) {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="The exam could not be opened"
           description="The selected questions are unavailable. Return to practice and try again."
@@ -290,7 +290,7 @@ export default function ExamPage() {
             style={{ width: `${headerProgressPercent}%` }}
           />
         </div>
-        <div className="site-width flex min-h-20 flex-wrap items-center justify-between gap-3 py-3">
+        <div className="mm-header flex min-h-20 flex-wrap items-center justify-between gap-3 py-3">
           <Link
             href="/"
             aria-label="MindMosaic home"
@@ -310,7 +310,7 @@ export default function ExamPage() {
         </div>
       </header>
 
-      <main id="main-content" className="site-width py-6 sm:py-8">
+      <main id="main-content" className="mm-container-standard py-6 sm:py-8">
         {/* Design handoff screen 10, view 3: the strip that makes it
             unambiguous a paper is being sat under exam conditions, and
             carries the countdown, the real autosave state and the way out. */}

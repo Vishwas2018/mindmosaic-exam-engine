@@ -156,7 +156,7 @@ export default async function PracticeCataloguePage({
           there is no spare column for it.
         */}
         <section className="border-b border-mm-line bg-white">
-          <div className="site-width grid items-center gap-[clamp(28px,3vw,48px)] py-[clamp(28px,3.2vw,44px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+          <div className="mm-container-standard grid items-center gap-[clamp(28px,3vw,48px)] py-[clamp(28px,3.2vw,44px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
             <div className="min-w-0 max-w-[640px]">
               <p className={EYEBROW_CLASSES}>
                 <span
@@ -222,7 +222,7 @@ export default async function PracticeCataloguePage({
           </div>
         </section>
 
-        <div className="site-width pt-6">
+        <div className="mm-container-standard pt-6">
           <ActiveSessionBanner />
         </div>
 
@@ -235,7 +235,7 @@ export default async function PracticeCataloguePage({
           list of). It also gives "Planned programs" at the foot of the page
           something to be the opposite of.
         */}
-        <section aria-labelledby="live-programs-heading" className="site-width py-8 sm:py-10">
+        <section aria-labelledby="live-programs-heading" className="mm-container-standard py-8 sm:py-10">
           <h2
             id="live-programs-heading"
             className="mb-5 text-[clamp(22px,2.4vw,30px)] font-bold leading-[1.2] text-mm-ink"
@@ -250,7 +250,7 @@ export default async function PracticeCataloguePage({
           />
         </section>
 
-        <div className="site-width pb-16 sm:pb-20">
+        <div className="mm-container-standard pb-16 sm:pb-20">
           <ComingSoonPrograms programs={comingSoonPrograms} />
         </div>
       </main>

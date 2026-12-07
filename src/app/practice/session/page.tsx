@@ -76,7 +76,7 @@ function PracticeSkillSessionContent() {
   // 1. Handle invalid query parameters
   if (!parsedParams.ok) {
     return (
-      <main id="main-content" className="site-width py-16" role="alert">
+      <main id="main-content" className="mm-container-standard py-16" role="alert">
         <ErrorState
           title="Invalid drill parameters"
           description={parsedParams.error}
@@ -104,7 +104,7 @@ function PracticeSkillSessionContent() {
   // 2. Handle missing or expired drill launch record
   if (parsedParams.mode === "drill" && !drillLaunchRequest) {
     return (
-      <main id="main-content" className="site-width py-16" role="alert">
+      <main id="main-content" className="mm-container-standard py-16" role="alert">
         <ErrorState
           title="Practice drill session not found"
           description="This practice drill launch record has expired or was opened in a different browser session."
@@ -132,7 +132,7 @@ function PracticeSkillSessionContent() {
   // 3. Loading state
   if (status === "loading") {
     return (
-      <main id="main-content" className="site-width py-16">
+      <main id="main-content" className="mm-container-standard py-16">
         <ErrorState
           title="Loading your practice session…"
           description="One moment while we put together your questions."
@@ -147,7 +147,7 @@ function PracticeSkillSessionContent() {
     const isStudio =
       parsedParams.mode === "standard" && searchParams.has("strand");
     return (
-      <main id="main-content" className="site-width py-16" role="alert">
+      <main id="main-content" className="mm-container-standard py-16" role="alert">
         <ErrorState
           title={drillShortfall !== null ? "There aren't enough published questions for this skill yet" : "We couldn't load practice questions"}
           description={drillShortfall === null
@@ -187,7 +187,7 @@ function PracticeSkillSessionContent() {
   const exitLabel = isDrill ? "Back to results" : isStudio ? "Back to Practice Studio" : "Back to Learn";
   if (candidateSession.questions.length === 0) {
     return (
-      <main id="main-content" className="site-width py-16" role="alert">
+      <main id="main-content" className="mm-container-standard py-16" role="alert">
         <ErrorState
           title={isStudio ? "No practice questions available for this strand yet" : "No practice is available for this skill yet"}
           description="We couldn't find published questions for this selection. Try another skill."
@@ -219,7 +219,7 @@ export default function PracticeSkillSessionPage() {
   return (
     <Suspense
       fallback={
-        <main id="main-content" className="site-width py-16">
+        <main id="main-content" className="mm-container-standard py-16">
           <ErrorState
             title="Loading your practice session…"
             description="One moment while we put together your questions."

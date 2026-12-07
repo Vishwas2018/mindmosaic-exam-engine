@@ -97,9 +97,8 @@ export default function ResultsReviewPage() {
   return (
     <div className="min-h-screen bg-mm-tint-soft">
       <AppHeader />
-      <main id="main-content" className="site-width py-10 sm:py-16">
-        <div className="mx-auto max-w-3xl">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-8">
+      <main id="main-content" className="mm-container-standard py-10 sm:py-16">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-8">
             <div>
               <Badge variant="orange">Question review</Badge>
               <h1 className="font-[family-name:var(--font-display)] tracking-[-0.02em] mt-3 font-jakarta text-2xl font-semibold tracking-[-0.03em] text-plum-dark">
@@ -250,7 +249,6 @@ export default function ResultsReviewPage() {
               Try another exam
             </Button>
           </div>
-        </div>
       </main>
     </div>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Calendar, HelpCircle, UserCircle, Users } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { MindMosaicLogo } from "@/components/branding";
 
 import { ParentAccountMenu } from "./ParentAccountMenu";
@@ -49,7 +50,7 @@ export function ParentShell({ active, children }: ParentShellProps) {
   return (
     <div className="mm-root min-h-screen bg-mm-tint-soft text-mm-ink">
       <header className="sticky top-0 z-30 border-b border-mm-line bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[72px] max-w-[1200px] items-center gap-6 px-4 sm:px-8">
+        <div className="mm-header flex h-[72px] items-center gap-6 px-4 sm:px-8">
           <Link
             href="/parent"
             aria-label="MindMosaic parent home"
@@ -100,9 +101,9 @@ export function ParentShell({ active, children }: ParentShellProps) {
       </header>
 
       {/* pb-28 below lg keeps the last card clear of the bottom navigation. */}
-      <main id="main-content" className="mx-auto min-w-0 max-w-[1200px] px-4 pt-6 pb-28 sm:px-8 sm:pt-8 lg:pb-16">
+      <LayoutShell variant="standard" className="min-w-0 px-4 pt-6 pb-28 sm:px-8 sm:pt-8 lg:pb-16">
         {children}
-      </main>
+      </LayoutShell>
 
       <nav
         aria-label="Parent navigation, mobile"

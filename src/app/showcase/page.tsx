@@ -108,7 +108,7 @@ export default function ShowcasePage() {
   return (
     <div className="min-h-screen bg-page">
       <header className="border-b border-royal/8 bg-white/90 backdrop-blur-xl">
-        <div className="site-width flex min-h-20 items-center justify-between gap-4 py-3">
+        <div className="mm-container-standard flex min-h-20 items-center justify-between gap-4 py-3">
           <Link
             href="/"
             aria-label="MindMosaic home"
@@ -125,7 +125,7 @@ export default function ShowcasePage() {
 
       <main id="main-content">
         <section className="surface-grid border-b border-royal/8 py-14 sm:py-18">
-          <div className="site-width">
+          <div className="mm-container-standard">
             <Badge variant="orange">
               <Code2 aria-hidden="true" className="h-3.5 w-3.5" />
               Renderer showcase
@@ -151,7 +151,7 @@ export default function ShowcasePage() {
         </section>
 
         <section
-          className="site-width py-14 sm:py-18"
+          className="mm-container-standard py-14 sm:py-18"
           aria-labelledby="question-renderers-title"
         >
           <div className="flex items-center gap-4">
@@ -215,7 +215,7 @@ export default function ShowcasePage() {
         </section>
 
         <section
-          className="site-width py-14 sm:py-18"
+          className="mm-container-standard py-14 sm:py-18"
           aria-labelledby="prompt-layout-title"
           data-testid="showcase-prompt-layout"
         >
@@ -247,7 +247,7 @@ export default function ShowcasePage() {
           className="border-t border-royal/8 bg-white py-14 sm:py-18"
           aria-labelledby="visual-renderers-title"
         >
-          <div className="site-width">
+          <div className="mm-container-standard">
             <div className="flex items-center gap-4">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-royal-orange text-ink">
                 <BarChart3 aria-hidden="true" className="h-6 w-6" />

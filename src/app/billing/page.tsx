@@ -35,7 +35,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-page">
       <header className="border-b border-royal/8 bg-white">
-        <div className="site-width flex min-h-20 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+        <div className="mm-container-standard flex min-h-20 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
           <Link
             href="/"
             aria-label="MindMosaic home"
@@ -66,7 +66,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </header>
-      <main id="main-content" className="site-width py-10 sm:py-16">
+      <main id="main-content" className="mm-container-standard py-10 sm:py-16">
         {children}
       </main>
     </div>
@@ -173,7 +173,7 @@ export default async function BillingPage() {
             papers and a parent dashboard.
           </p>
         </div>
-        <div className="mx-auto mt-10 max-w-5xl space-y-8">
+        <div className="mx-auto mt-10 space-y-8">
           <PricingPlans availability={availability} />
           <PlanComparisonTable />
         </div>
@@ -183,7 +183,7 @@ export default async function BillingPage() {
 
   return (
     <Shell>
-      <div className="mx-auto max-w-3xl space-y-8">
+      <div className="mx-auto space-y-8">
         <div>
           <h1 className="text-3xl font-black tracking-[-0.03em] text-ink sm:text-4xl">
             Billing &amp; subscription

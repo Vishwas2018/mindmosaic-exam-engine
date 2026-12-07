@@ -206,7 +206,7 @@ export function AppHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-royal/8 bg-white/85 backdrop-blur-xl">
-      <div className="site-width flex h-18 items-center justify-between gap-4">
+      <div className="mm-header flex h-18 items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <Link
             href="/"
@@ -279,7 +279,7 @@ export function AppHeader() {
           id="app-mobile-nav"
           className="border-t border-royal/8 bg-white lg:hidden"
         >
-          <nav aria-label="Primary navigation, mobile" className="site-width grid gap-1 py-4">
+          <nav aria-label="Primary navigation, mobile" className="mm-header grid gap-1 py-4">
             {items.map((item) => {
               const active = isActive(pathname, item.href);
               return (
