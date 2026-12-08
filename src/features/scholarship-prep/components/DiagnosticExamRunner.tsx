@@ -27,6 +27,8 @@ export interface DiagnosticCompletionResult {
   accuracy: number;
   timeTakenSeconds: number;
   responses: Record<string, unknown>;
+  /** The full scored response, including per-question details and post-submit review material. */
+  scored: VihaanAttemptScoredResponse;
 }
 
 function formatSubjectLabel(subject: string): string {
@@ -71,6 +73,9 @@ export function VihaanDiagnosticExamRunner({
   storageKey,
   onComplete,
   onExit,
+  requestExtras,
+  resultsTitle = "Diagnostic Results",
+  resultsAction,
 }: {
   questions: readonly CandidateQuestion[];
   subject: string;
@@ -84,6 +89,11 @@ export function VihaanDiagnosticExamRunner({
   storageKey?: string;
   onComplete?: (result: DiagnosticCompletionResult) => void;
   onExit?: () => void;
+  /** Extra fields for the attempt request (e.g. the daily-session day and step). */
+  requestExtras?: Readonly<Record<string, unknown>>;
+  resultsTitle?: string;
+  /** Replaces "Back to dashboard" on the results screen (e.g. "Continue to writing"). */
+  resultsAction?: { readonly label: string; readonly onClick: () => void };
 }) {
   const [phase, setPhase] = useState<Phase>("starting");
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -189,6 +199,7 @@ export function VihaanDiagnosticExamRunner({
         submittedAt,
         submissionReason: reason,
         responses,
+        ...requestExtras,
       });
       lastRequestBodyRef.current = body;
 
@@ -212,6 +223,7 @@ export function VihaanDiagnosticExamRunner({
           accuracy: data.result.objectivePercentage,
           timeTakenSeconds: data.result.timeTakenSeconds,
           responses,
+          scored: data,
         });
       } catch (error) {
         setSubmitError(
@@ -235,6 +247,7 @@ export function VihaanDiagnosticExamRunner({
       postAttempt,
       storageKey,
       onComplete,
+      requestExtras,
     ],
   );
 
@@ -311,7 +324,7 @@ export function VihaanDiagnosticExamRunner({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-            <h2 className="text-xl font-bold text-ink">Diagnostic Results</h2>
+            <h2 className="text-xl font-bold text-ink">{resultsTitle}</h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {saveStatus === "saved" && (
@@ -447,7 +460,16 @@ export function VihaanDiagnosticExamRunner({
         </div>
 
         <div className="flex justify-end">
-          {onExit ? (
+          {resultsAction ? (
+            <button
+              type="button"
+              data-testid="vihaan-results-continue"
+              onClick={resultsAction.onClick}
+              className="inline-flex items-center gap-2 rounded-btn border border-primary bg-primary px-4 py-2 text-xs font-semibold text-white shadow-xs hover:opacity-95"
+            >
+              {resultsAction.label}
+            </button>
+          ) : onExit ? (
             <button
               type="button"
               onClick={onExit}

@@ -118,6 +118,26 @@ describe("POST /api/student/vihaan/attempt — server-side scoring and post-subm
     expect(isVihaanAttemptScoredResponse(body) && body.result.submissionReason).toBe("timer_expired");
   });
 
+  it("records which daily-session day and step an attempt belongs to", async () => {
+    const response = await POST(
+      request({
+        questionIds: [mcq[0]!.id],
+        subject: "numeracy",
+        mode: "practice",
+        responses: {},
+        daily: { day: 4, date: "2026-12-09", step: "guided" },
+      }),
+    );
+    expect(response.status).toBe(200);
+    const config = (mockCreateSession.mock.calls[0]![0] as { config: Record<string, unknown> }).config;
+    expect(config.daily).toEqual({ day: 4, date: "2026-12-09", step: "guided" });
+
+    const invalid = await POST(
+      request({ questionIds: [mcq[0]!.id], responses: {}, daily: { day: 4, date: "9/12/2026", step: "guided" } }),
+    );
+    expect(invalid.status).toBe(400);
+  });
+
   it("reveals nothing to an unauthenticated or non-allowlisted caller", async () => {
     mockGetUser.mockResolvedValue({ data: { user: null } });
     const anon = await POST(request({ questionIds: [mcq[0]!.id], responses: {} }));

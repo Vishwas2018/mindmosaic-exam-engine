@@ -68,6 +68,7 @@ export function VihaanDashboard({
   outcomes = NO_OUTCOMES,
   writingHistory = NO_WRITING_HISTORY,
   isSyntheticE2e = false,
+  today,
 }: {
   student: StudentContext;
   shellData?: StudentPortalShellData;
@@ -77,6 +78,8 @@ export function VihaanDashboard({
   outcomes?: readonly RecordedOutcome[];
   writingHistory?: readonly WritingHistoryItem[];
   isSyntheticE2e?: boolean;
+  /** Today's guided daily session: which day it is and its main subject. */
+  today?: { readonly day: number; readonly focusLabel: string; readonly continuing: boolean };
 }) {
   const [activeSession, setActiveSession] = useState<ActiveSessionConfig | null>(null);
   const storageKey = vihaanSnapshotStorageKey(student.userId, "dashboard");
@@ -341,6 +344,36 @@ export function VihaanDashboard({
           </span>
         )}
       </div>
+
+      {today && hasApprovedQuestions && (
+        <section
+          data-testid="vihaan-today-card"
+          aria-labelledby="vihaan-today-heading"
+          className="rounded-2xl border-2 border-primary bg-mm-tint/40 p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-mm-muted">
+                Day {today.day} · 60 minutes · guided
+              </p>
+              <h2 id="vihaan-today-heading" className="mt-1 text-2xl font-black text-ink">
+                Today&apos;s focus: {today.focusLabel} + Writing
+              </h2>
+              <p className="mt-1 text-sm text-mm-muted">
+                Your tutor session: revision, a short lesson, practice with instant feedback, a timed
+                check, then planning and writing. Just follow the steps.
+              </p>
+            </div>
+            <Link
+              href={isSyntheticE2e ? "/student/vihaan/today?e2e=1" : "/student/vihaan/today"}
+              data-testid="vihaan-start-today"
+              className="rounded-btn border border-primary bg-primary px-5 py-3 text-base font-bold text-white shadow-xs hover:opacity-95"
+            >
+              {today.continuing ? "Continue Today's Learning Session" : "Start Today's Learning Session"}
+            </Link>
+          </div>
+        </section>
+      )}
 
       {savedSession && (
         <section

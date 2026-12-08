@@ -13,6 +13,8 @@ import {
   getVihaanPracticePool,
   loadVihaanParentOutcomes,
 } from "@/server/vihaan-practice";
+import { SUBJECT_LABELS } from "@/features/scholarship-prep/lib/daily-session";
+import { resolveVihaanToday } from "@/server/vihaan-daily";
 import { loadWritingHistory } from "@/server/writing/queries";
 
 export const metadata: Metadata = {
@@ -46,6 +48,7 @@ export default async function VihaanScholarshipPrepPage({
   const outcomes = await loadVihaanParentOutcomes(supabase, student.userId, 200, {
     includeSyntheticE2e,
   });
+  const today = await resolveVihaanToday(supabase, student.userId, outcomes, { includeSyntheticE2e });
   const rawWritingHistory = await loadWritingHistory(supabase, {
     studentIds: [student.userId],
     submittedOnly: true,
@@ -68,6 +71,7 @@ export default async function VihaanScholarshipPrepPage({
         questions={practiceQuestions}
         mockQuestions={mockQuestions}
         outcomes={outcomes}
+        today={{ day: today.day, focusLabel: SUBJECT_LABELS[today.focusSubject], continuing: today.continuing }}
         writingHistory={writingHistory}
         isSyntheticE2e={includeSyntheticE2e}
       />

@@ -39,7 +39,7 @@ export const VIHAAN_SNAPSHOT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type SnapshotStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-export function vihaanSnapshotStorageKey(userId: string, scope: "dashboard" | "diagnostic"): string {
+export function vihaanSnapshotStorageKey(userId: string, scope: "dashboard" | "diagnostic" | "daily-timed" | "daily-writing"): string {
   return `mindmosaic:vihaan:session:v${VIHAAN_SNAPSHOT_VERSION}:${scope}:${userId}`;
 }
 

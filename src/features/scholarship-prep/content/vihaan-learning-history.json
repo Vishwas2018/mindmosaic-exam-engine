@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "studentLabel": "Vihaan",
+  "note": "Days completed outside MindMosaic (tutoring through ChatGPT). Record only results actually reported by that tutoring; never estimate. A day stays 'completed_results_pending' until its results are supplied. See docs/vihaan/learning-history-import.md.",
+  "days": [
+    {
+      "day": 1,
+      "date": null,
+      "source": "chatgpt",
+      "status": "completed_results_pending",
+      "subjectsCovered": [],
+      "scores": [],
+      "strengths": [],
+      "weaknesses": [],
+      "writing": null,
+      "notes": "Completed through ChatGPT tutoring; results not yet provided."
+    },
+    {
+      "day": 2,
+      "date": null,
+      "source": "chatgpt",
+      "status": "completed_results_pending",
+      "subjectsCovered": [],
+      "scores": [],
+      "strengths": [],
+      "weaknesses": [],
+      "writing": null,
+      "notes": "Completed through ChatGPT tutoring; results not yet provided."
+    },
+    {
+      "day": 3,
+      "date": null,
+      "source": "chatgpt",
+      "status": "completed_results_pending",
+      "subjectsCovered": [],
+      "scores": [],
+      "strengths": [],
+      "weaknesses": [],
+      "writing": null,
+      "notes": "Completed through ChatGPT tutoring; results not yet provided."
+    }
+  ]
+}

@@ -14,7 +14,7 @@ import type { BrowserContext, Page } from "@playwright/test";
 import { expect, test } from "../fixtures/auth.fixture";
 import { e2eEnv } from "../fixtures/env";
 import { buildAuthCookies, signInWithPassword } from "../fixtures/session-cookie";
-import { ensureVihaanFixture } from "../fixtures/vihaan-seed";
+import { ensureVihaanFixture, resetVihaanDailySessions } from "../fixtures/vihaan-seed";
 import { VIHAAN_E2E_PARENT, VIHAAN_E2E_STUDENT } from "../fixtures/vihaan-identities";
 import { AUTH_APP_ORIGIN } from "../../playwright.auth.config";
 
@@ -29,6 +29,14 @@ async function signedInContext(
   const session = await signInWithPassword(email, credential);
   await context.addCookies(buildAuthCookies(AUTH_APP_ORIGIN, e2eEnv.supabaseUrl, session));
   return context;
+}
+
+/**
+ * Waits until streamed server content has been swapped into place. Until then React keeps the incoming
+ * markup in a hidden `S:n` container, so a test id briefly matches twice.
+ */
+async function settled(page: Page): Promise<void> {
+  await expect(page.locator('div[hidden][id^="S:"]')).toHaveCount(0);
 }
 
 /** Answers the current question whatever its renderer: the first option, else a short typed answer. */
@@ -82,6 +90,7 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
     const page = await context.newPage();
 
     const dashboard = await page.goto("/student/vihaan?e2e=1");
+    await settled(page);
     expect(dashboard?.ok()).toBe(true);
     await expect(page.getByRole("heading", { level: 1, name: "Vihaan Scholarship Prep" })).toBeVisible();
 
@@ -97,6 +106,7 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
 
     // A reload loses nothing: the dashboard offers the unfinished session and Resume restores it.
     await page.reload();
+    await settled(page);
     const banner = page.getByTestId("vihaan-resume-banner");
     await expect(banner).toBeVisible();
     await expect(banner).toContainText("1 of");
@@ -128,6 +138,7 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
 
     // The finished session is no longer offered for resume, and the saved attempt counts as progress.
     await page.goto("/student/vihaan?e2e=1");
+    await settled(page);
     await expect(page.getByTestId("vihaan-resume-banner")).toHaveCount(0);
     await context.close();
   });
@@ -146,8 +157,135 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
     const context = await signedInContext(browser, VIHAAN_E2E_PARENT.email, e2eEnv.fixturePassword);
     const page = await context.newPage();
     await page.goto("/parent/vihaan?e2e=1");
+    await settled(page);
     await expect(page.getByTestId("vihaan-parent-dashboard")).toBeVisible();
     await expect(page.getByTestId("parent-activities-count")).not.toHaveText("0");
+    await context.close();
+  });
+
+  test("the student starts Today's Learning Session and is guided through the whole hour on his own", async ({
+    browser,
+  }) => {
+    test.setTimeout(180_000);
+    await resetVihaanDailySessions();
+    const context = await signedInContext(browser, VIHAAN_E2E_STUDENT.email, e2eEnv.fixturePin);
+    const page = await context.newPage();
+    const pageErrors: string[] = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+
+    // One clear starting point on the dashboard. Days 1–3 came from earlier tutoring, so this is Day 4.
+    await page.goto("/student/vihaan?e2e=1");
+    await settled(page);
+    // Next.js can hold a hidden streamed copy of the markup for a moment; assert on the visible card.
+    const card = page.getByTestId("vihaan-today-card").filter({ visible: true });
+    await expect(card).toContainText("Day 4");
+    await expect(card).toContainText("Reading Comprehension");
+    await card.getByTestId("vihaan-start-today").click();
+    await page.waitForURL(/\/student\/vihaan\/today/);
+
+    // The page carries no answers, explanations or worked solutions.
+    expect(await page.content()).not.toMatch(/answerKey|workedSolution|correctOptionId/);
+
+    const welcome = page.getByTestId("daily-welcome");
+    await expect(welcome).toContainText("This is Day 4");
+    await expect(welcome).toContainText("Huntingtower");
+    await expect(welcome).toContainText("still to be added");
+    await page.getByTestId("daily-continue").click();
+
+    const answerAndCheck = async () => {
+      const block = page.locator("[data-testid$='-block']");
+      await block.getByRole("radio").first().check();
+      const checked = page.waitForResponse((r) => r.url().includes("/api/student/vihaan/check"));
+      await page.getByTestId("daily-check-answer").click();
+      expect((await checked).status()).toBe(200);
+      await expect(page.getByTestId("daily-feedback")).toBeVisible();
+      await expect(page.getByTestId("daily-feedback")).toContainText(/Correct!|Not quite/);
+    };
+    const finishPracticeBlock = async (prefix: string) => {
+      for (;;) {
+        await answerAndCheck();
+        const finish = page.getByTestId("daily-finish-block");
+        if (await finish.isVisible()) {
+          await finish.click();
+          break;
+        }
+        await page.getByTestId("daily-next-question").click();
+      }
+      await expect(page.getByTestId(`${prefix}-saved`)).toBeVisible();
+      await page.getByTestId("daily-continue").click();
+    };
+
+    // Revision warm-up with immediate feedback, saved to progress.
+    await expect(page.getByTestId("daily-step-revision")).toBeVisible();
+    await finishPracticeBlock("daily-revision");
+
+    // Concept lesson, revealed step by step.
+    await expect(page.getByTestId("daily-lesson")).toBeVisible();
+    while (await page.getByTestId("daily-lesson-next-step").isVisible()) {
+      await page.getByTestId("daily-lesson-next-step").click();
+    }
+    await page.getByTestId("daily-continue").click();
+
+    // A reload in the middle of the hour resumes at the same step.
+    await expect(page.getByTestId("daily-step-guided")).toBeVisible();
+    await page.reload();
+    await settled(page);
+    await expect(page.getByTestId("daily-step-guided")).toBeVisible();
+
+    // Guided practice with adaptive levels and feedback.
+    await expect(page.getByTestId("daily-level")).toBeVisible();
+    await finishPracticeBlock("daily-guided");
+
+    // Independent timed check: no hints, no feedback until it is submitted.
+    await page.getByTestId("daily-start-timed").click();
+    await expect(page.getByTestId("vihaan-exam-timer")).toBeVisible();
+    await expect(page.getByTestId("daily-hint")).toHaveCount(0);
+    const next = page.getByRole("button", { name: "Next", exact: true });
+    for (;;) {
+      await page.getByRole("radio").first().check();
+      if (!(await next.isVisible())) break;
+      await next.click();
+    }
+    const timedSaved = page.waitForResponse((r) => r.url().includes("/api/student/vihaan/attempt"));
+    await page.getByRole("button", { name: "Submit Exam" }).click();
+    expect((await timedSaved).status()).toBe(200);
+    await expect(page.getByTestId("vihaan-attempt-persisted")).toBeVisible();
+    await page.getByTestId("vihaan-results-continue").click();
+
+    // Writing: a mini-lesson, a planner, timed writing, then feedback and a rubric self-check.
+    while (await page.getByTestId("daily-lesson-next-step").isVisible()) {
+      await page.getByTestId("daily-lesson-next-step").click();
+    }
+    await page.getByTestId("daily-continue").click();
+    await page.getByTestId("daily-plan-character").fill("A girl who wants to win the race");
+    await page.getByTestId("daily-start-writing").click();
+    await page
+      .getByTestId("daily-writing-write")
+      .getByRole("textbox")
+      .fill('Mira stood at the start line.\n\n"Not today," she whispered, and ran the long way round.');
+    const writingSaved = page.waitForResponse((r) => r.url().includes("/api/student/vihaan/attempt"));
+    await page.getByRole("button", { name: "Submit Exam" }).click();
+    expect((await writingSaved).status()).toBe(200);
+    await page.getByTestId("vihaan-results-continue").click();
+    await expect(page.getByTestId("daily-writing-checks")).toBeVisible();
+    for (const criterion of ["punctuation", "creativity", "construction", "grammar", "spelling", "relevance"]) {
+      await page.getByTestId(`daily-self-${criterion}-3`).check();
+    }
+    await page.getByTestId("daily-continue").click();
+
+    // Summary with tomorrow's plan.
+    await expect(page.getByTestId("daily-summary")).toBeVisible();
+    await expect(page.getByTestId("daily-tomorrow")).toContainText("Tomorrow: Day 5");
+
+    // Back on the dashboard the day is recorded as started today.
+    await page.getByTestId("daily-finish").click();
+    await page.waitForURL(/\/student\/vihaan(\?|$)/);
+    await page.goto("/student/vihaan?e2e=1");
+    await settled(page);
+    await expect(page.getByTestId("vihaan-start-today").filter({ visible: true })).toHaveText(
+      "Continue Today's Learning Session",
+    );
+    expect(pageErrors).toEqual([]);
     await context.close();
   });
 });

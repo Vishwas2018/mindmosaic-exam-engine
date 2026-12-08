@@ -9,6 +9,7 @@ import type {
   VihaanAttemptReview,
   VihaanAttemptScoredResponse,
 } from "@/features/scholarship-prep/lib/attempt-contract";
+import { DAILY_RECORDED_STEPS } from "@/features/scholarship-prep/lib/daily-session";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -44,6 +45,14 @@ const attemptRequestSchema = z.object({
   startedAt: z.number().int().positive().optional(),
   submittedAt: z.number().int().positive().optional(),
   submissionReason: z.enum(["user_submitted", "timer_expired"]).optional().default("user_submitted"),
+  /** Set by the daily learning session: which day and step this attempt belongs to. */
+  daily: z
+    .object({
+      day: z.number().int().min(1).max(999),
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      step: z.enum(DAILY_RECORDED_STEPS),
+    })
+    .optional(),
 });
 
 function toSessionSubject(subject: string): string {
@@ -164,6 +173,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     vihaanMode: parsed.data.mode,
     requestedSubject: parsed.data.subject,
     isSyntheticE2e: parsed.data.isSyntheticE2e,
+    ...(parsed.data.daily ? { daily: parsed.data.daily } : {}),
     title:
       parsed.data.title ??
       (parsed.data.subject === "mixed"

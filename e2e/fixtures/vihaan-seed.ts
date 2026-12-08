@@ -50,3 +50,25 @@ export async function ensureVihaanFixture(): Promise<void> {
     .eq("id", VIHAAN_E2E_STUDENT.id);
   if (profile.error) throw new Error(`Failed to prepare Vihaan fixture profile: ${profile.error.message}`);
 }
+
+/**
+ * Removes the fixture student's earlier daily-session attempts, so each run starts today's session from
+ * the beginning rather than resuming a run from earlier today. Touches only the fixed-id fixture.
+ */
+export async function resetVihaanDailySessions(): Promise<void> {
+  const admin = createAdminClient();
+  const sessions = await admin
+    .from("exam_sessions")
+    .select("id")
+    .eq("student_id", VIHAAN_E2E_STUDENT.id)
+    .not("config->daily", "is", null);
+  if (sessions.error) throw new Error(`Failed to list Vihaan fixture daily sessions: ${sessions.error.message}`);
+  const ids = (sessions.data ?? []).map((row) => row.id as string);
+  if (ids.length === 0) return;
+  const attempts = await admin.from("exam_attempts").delete().in("session_id", ids);
+  if (attempts.error) throw new Error(`Failed to clear Vihaan fixture daily attempts: ${attempts.error.message}`);
+  const writing = await admin.from("writing_attempts").delete().eq("student_id", VIHAAN_E2E_STUDENT.id);
+  if (writing.error) throw new Error(`Failed to clear Vihaan fixture writing attempts: ${writing.error.message}`);
+  const removed = await admin.from("exam_sessions").delete().in("id", ids);
+  if (removed.error) throw new Error(`Failed to clear Vihaan fixture daily sessions: ${removed.error.message}`);
+}
