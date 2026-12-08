@@ -43,21 +43,48 @@ function outcome(questionId: string, status: RecordedOutcome["status"], submitte
 }
 
 describe("Vihaan learning history (Days 1–3 from ChatGPT tutoring)", () => {
-  it("records Days 1–3 as completed with results still pending, inventing no scores", () => {
-    expect(recordedHistory.days.map((d) => d.day)).toEqual([1, 2, 3]);
-    for (const day of recordedHistory.days) {
-      expect(day.status).toBe("completed_results_pending");
-      expect(day.scores).toEqual([]);
-      expect(day.weaknesses).toEqual([]);
-      expect(day.writing).toBeNull();
-    }
-    expect(signals.lastCompletedDay).toBe(3);
-    expect(signals.daysAwaitingResults).toEqual([1, 2, 3]);
-    expect(signals.subjectAccuracy).toEqual({});
+  const day = (n: number, part: string) => recordedHistory.days.find((d) => d.day === n && d.part === part)!;
+
+  it("imports the confirmed Day 1 and Day 3 results with the tutor's original rubrics", () => {
+    expect(recordedHistory.days.map((d) => `${d.day}:${d.part}`)).toEqual(["1:main", "2:main", "3:main", "3:evening"]);
+    expect(day(1, "main").scores.map((s) => [s.subject, s.correct, s.total])).toEqual([
+      ["numeracy", 2, 2],
+      ["numerical_reasoning", 2, 2],
+      ["verbal_reasoning", 1, 2],
+      ["reading", 2, 2],
+    ]);
+    const d1 = day(1, "main").writing[0]!;
+    expect(d1.rubric.name).toBe("Persuasive writing: five criteria, each out of 5");
+    expect(d1.rubric.criteria.map((c) => [c.id, c.score, c.max])).toEqual([
+      ["ideas", 3, 5],
+      ["organisation", 2, 5],
+      ["vocabulary", 2, 5],
+      ["argument_development", 2, 5],
+      ["grammar_punctuation", 3, 5],
+    ]);
+    expect([d1.total, d1.max]).toEqual([12, 25]);
+    expect([day(3, "main").writing[0]!.total, day(3, "main").writing[0]!.max]).toEqual([14, 25]);
+    // The evening exercises keep their own four-criterion rubric: not converted to the portal's six.
+    const evening = day(3, "evening").writing[0]!;
+    expect(evening.rubric.criteria).toHaveLength(4);
+    expect([evening.total, evening.max]).toEqual([9, 20]);
   });
 
-  it("refuses results on a day still marked as pending, impossible scores and duplicate days", () => {
-    const base = recordedHistory.days[0]!;
+  it("never splits a mixed score across subjects and never invents Day 2", () => {
+    expect(day(3, "main").scores).toEqual([expect.objectContaining({ subject: "mixed", correct: 14, total: 14 })]);
+    expect(day(3, "evening").scores).toEqual([expect.objectContaining({ subject: "mixed", correct: 7, total: 12 })]);
+    const d2 = day(2, "main");
+    expect(d2.status).toBe("completed_results_pending");
+    expect(d2.scores).toEqual([]);
+    expect(d2.writing).toEqual([]);
+    expect(signals.lastCompletedDay).toBe(3);
+    expect(signals.daysAwaitingResults).toEqual([2]);
+    expect(signals.mixedAccuracy).toEqual({ correct: 21, total: 26 });
+    expect(signals.subjectAccuracy.verbal_reasoning).toEqual({ correct: 1, total: 2 });
+  });
+
+  it("refuses results on a pending day, impossible scores, totals that do not add up and duplicate days", () => {
+    const base = recordedHistory.days[1]!;
     const withResults = { ...recordedHistory, days: [{ ...base, scores: [{ subject: "reading", correct: 3, total: 5 }] }] };
     expect(learningHistorySchema.safeParse(withResults).success).toBe(false);
     const impossible = {
@@ -66,6 +93,9 @@ describe("Vihaan learning history (Days 1–3 from ChatGPT tutoring)", () => {
     };
     expect(learningHistorySchema.safeParse(impossible).success).toBe(false);
     expect(learningHistorySchema.safeParse({ ...recordedHistory, days: [base, base] }).success).toBe(false);
+    const d1 = day(1, "main");
+    const badTotal = { ...recordedHistory, days: [{ ...d1, writing: [{ ...d1.writing[0]!, total: 20 }] }] };
+    expect(learningHistorySchema.safeParse(badTotal).success).toBe(false);
   });
 
   it("any skill named in the history exists in the question bank", () => {
@@ -80,25 +110,46 @@ describe("Vihaan learning history (Days 1–3 from ChatGPT tutoring)", () => {
 
 describe("which day today is", () => {
   it("continues from Day 3 of earlier tutoring: tomorrow is Day 4", () => {
-    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: [], today: "2026-12-09" })).toEqual({
+    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: [], today: "2026-12-09" })).toMatchObject({
       day: 4,
       continuing: false,
-      stepsDoneToday: [],
+      complete: false,
+      stepsDone: [],
     });
   });
 
-  it("keeps the same day all day once started, and moves on the next session day", () => {
-    const records = [
-      { day: 4, date: "2026-12-09", step: "revision" as const },
-      { day: 4, date: "2026-12-09", step: "guided" as const },
-    ];
-    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: records, today: "2026-12-09" })).toEqual({
+  const ALL = ["revision", "guided", "timed", "writing"] as const;
+  const rec = (step: (typeof ALL)[number], date = "2026-12-09", day = 4) => ({ day, date, step, planned: ALL });
+
+  it("does not advance after a single saved step: the unfinished day is resumed, even on a later date", () => {
+    const records = [rec("revision"), rec("guided")];
+    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: records, today: "2026-12-09" })).toMatchObject({
       day: 4,
       continuing: true,
-      stepsDoneToday: ["revision", "guided"],
+      complete: false,
+      stepsDone: ["revision", "guided"],
     });
-    // A rest day between sessions never skips a day.
-    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: records, today: "2026-12-11" }).day).toBe(5);
+    const later = resolveDailyDay({ historyLastDay: 3, portalRecords: records, today: "2026-12-11" });
+    expect(later).toMatchObject({ day: 4, continuing: true, complete: false, resumedFromEarlier: true });
+  });
+
+  it("moves to the next day only once every planned step is saved", () => {
+    const records = ALL.map((s) => rec(s));
+    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: records, today: "2026-12-09" })).toMatchObject({
+      day: 4,
+      complete: true,
+    });
+    expect(resolveDailyDay({ historyLastDay: 3, portalRecords: records, today: "2026-12-10" })).toMatchObject({
+      day: 5,
+      continuing: false,
+    });
+  });
+
+  it("treats a day with no known plan as unfinished and carries lessons taught", () => {
+    const old = [{ day: 4, date: "2026-12-09", step: "revision" as const, lessonId: "lesson-vr-logic" }];
+    const r = resolveDailyDay({ historyLastDay: 3, portalRecords: old, today: "2026-12-10" });
+    expect(r).toMatchObject({ day: 4, complete: false });
+    expect(r.lessonsTaught).toEqual(["lesson-vr-logic"]);
   });
 
   it("dates sessions in Melbourne time", () => {
@@ -128,12 +179,25 @@ describe("Day 4 plan for 9 December 2026", () => {
     ]);
   });
 
-  it("focuses on Reading Comprehension with a narrative writing task, 66 days before the exam", () => {
+  it("follows his demonstrated weaknesses, not the fixed rotation: Verbal Reasoning logic and persuasive writing", () => {
     expect(plan.day).toBe(4);
-    expect(plan.focusSubject).toBe("reading");
-    expect(plan.writing.genre).toBe("narrative");
+    expect(plan.focusSubject).toBe("verbal_reasoning");
+    expect(plan.focusReason).toMatch(/logical deduction/);
     expect(plan.daysToExam).toBe(66);
-    expect(VIHAAN_CONCEPT_LESSONS.find((l) => l.id === plan.lessonId)?.subject).toBe("reading");
+    expect(VIHAAN_CONCEPT_LESSONS.find((l) => l.id === plan.lessonId)?.subject).toBe("verbal_reasoning");
+    expect(plan.writing.genre).toBe("persuasive");
+    expect(plan.writing.lastMarks).toContain("14/25");
+    expect(plan.writing.focusThemes.join(" ")).toMatch(/Sentence construction/);
+    expect(VIHAAN_CONCEPT_LESSONS.find((l) => l.id === plan.writing.lessonId)?.subject).toBe("writing");
+  });
+
+  it("revises the maths topics he got wrong on Day 3 and says why, and previews a different day tomorrow", () => {
+    const reasons = Object.values(plan.revision.reasons).join(" | ");
+    expect(reasons).toMatch(/Ratios/);
+    expect(reasons).toMatch(/Averages/);
+    expect(reasons).toMatch(/Multi-step/);
+    expect(plan.tomorrow.day).toBe(5);
+    expect(plan.tomorrow.focusSubject).not.toBe(plan.focusSubject);
   });
 
   it("uses only verified, published, non-mock bank questions of the right subjects", () => {
@@ -143,12 +207,12 @@ describe("Day 4 plan for 9 December 2026", () => {
       const q = byId.get(id);
       expect(q?.status).toBe("published");
     }
-    expect(plan.guided.poolIds.every((id) => byId.get(id)!.metadata.subject === "reading")).toBe(true);
-    expect(plan.timed.poolIds.every((id) => byId.get(id)!.metadata.subject === "reading")).toBe(true);
-    expect(plan.timed.count).toBe(6);
+    expect(plan.guided.poolIds.every((id) => byId.get(id)!.metadata.subject === plan.focusSubject)).toBe(true);
+    expect(plan.timed.poolIds.every((id) => byId.get(id)!.metadata.subject === plan.focusSubject)).toBe(true);
+    expect(plan.timed.count).toBe(8);
     expect(byId.get(plan.writing.promptId!)!.metadata.subject).toBe("writing");
     expect(plan.revision.questionIds).toHaveLength(4);
-    expect(plan.revision.questionIds.every((id) => byId.get(id)!.metadata.subject !== "reading")).toBe(true);
+    expect(plan.revision.questionIds.some((id) => byId.get(id)!.metadata.subject === "numeracy")).toBe(true);
   });
 
   it("teaches before practice: guided practice opens on the lesson's skill", () => {
@@ -194,19 +258,20 @@ describe("personalisation from his record", () => {
     const history: LearningHistory = {
       ...recordedHistory,
       days: [
-        ...recordedHistory.days.slice(0, 2),
+        recordedHistory.days[1]!,
         {
-          ...recordedHistory.days[2]!,
-          status: "recorded",
+          ...recordedHistory.days[0]!,
           scores: [{ subject: "reading", correct: 4, total: 10 }],
+          strengths: [],
           weaknesses: [{ subject: "reading", skill: "scholarship.rc-authorial-craft" }],
+          writing: [],
         },
       ],
     };
     const plan = buildDailyPlan({ bank, outcomes: [], history: summariseHistory(history), day: 4, date: "2026-12-09", seed: "v" });
     expect(plan.lessonId).toBe("lesson-rc-craft");
     expect(plan.guided.startLevel).toBe("easy");
-    expect(plan.revision.questionIds.some((id) => byId.get(id)!.metadata.skill === "scholarship.rc-authorial-craft")).toBe(true);
+    expect(byId.get(plan.guided.poolIds[0]!)!.metadata.skill).toBe("scholarship.rc-authorial-craft");
   });
 });
 
@@ -269,9 +334,9 @@ describe("writing feedback and recommendations", () => {
       writingChecksToImprove: ["Use at least 3 paragraphs."],
     });
     expect(recs.tomorrow.day).toBe(5);
-    expect(recs.tomorrow.focusLabel).toBe("Mathematics");
+    expect(recs.tomorrow.focusLabel).toBe(plan.tomorrow.focusLabel);
     expect(recs.tomorrow.note).toContain("Purpose of a repeated detail");
-    expect(recs.workOn.join(" ")).toContain("Guided Reading Comprehension: 3/6");
+    expect(recs.workOn.join(" ")).toContain("Guided Verbal Reasoning: 3/6");
     expect(recs.strengths.join(" ")).toContain("Timed check 5/6");
   });
 });
@@ -282,5 +347,50 @@ describe("friendly topic names", () => {
     expect(friendlyTopic("rc factual inference")).toBe("Factual inference");
     expect(friendlyTopic("maths fractions decimals")).toBe("Fractions decimals");
     expect(friendlyTopic("Locate decisive evidence")).toBe("Locate decisive evidence");
+  });
+});
+
+describe("question bank exhaustion", () => {
+  it("recycles earlier questions (wrong ones first) instead of failing once the unseen pool runs out", () => {
+    const verbal = bank.filter((q) => q.metadata.subject === "verbal_reasoning");
+    const outcomes = verbal.map((q, i) => outcome(q.id, i % 30 === 0 ? "incorrect" : "correct", `2026-12-0${(i % 8) + 1}T09:00:00Z`));
+    const plan = buildDailyPlan({ bank, outcomes, history: signals, day: 4, date: "2026-12-09", seed: "vihaan" });
+    expect(plan.focusSubject).toBe("verbal_reasoning");
+    expect(plan.bank.unseenBySubject.verbal_reasoning).toBe(0);
+    expect(plan.bank.recycled).toBeGreaterThan(0);
+    expect(plan.guided.poolIds.length).toBeGreaterThanOrEqual(plan.guided.count);
+    expect(plan.timed.poolIds.length).toBeGreaterThanOrEqual(plan.timed.count);
+  });
+});
+
+describe("concept lesson coverage", () => {
+  it("has a lesson for every weakness reported so far, with verified worked examples", () => {
+    const ids = new Set(VIHAAN_CONCEPT_LESSONS.map((l) => l.id));
+    for (const id of [
+      "lesson-math-averages",
+      "lesson-math-multistep",
+      "lesson-vr-conditional",
+      "lesson-writing-counterargument",
+      "lesson-writing-formal-register",
+      "lesson-writing-sentences",
+      "lesson-writing-paragraphs",
+      "lesson-writing-punctuation",
+    ]) {
+      expect(ids.has(id)).toBe(true);
+    }
+    for (const l of VIHAAN_CONCEPT_LESSONS) {
+      expect(l.workedExample.steps.length).toBeGreaterThanOrEqual(2);
+      expect(l.workedExample.answer.length).toBeGreaterThan(0);
+    }
+    expect(new Set(VIHAAN_CONCEPT_LESSONS.map((l) => l.id)).size).toBe(VIHAAN_CONCEPT_LESSONS.length);
+  });
+
+  it("teaches a different lesson once one has been taught", () => {
+    const first = buildDailyPlan({ bank, outcomes: [], history: signals, day: 4, date: "2026-12-09", seed: "v" });
+    const next = buildDailyPlan({
+      bank, outcomes: [], history: signals, day: 5, date: "2026-12-10", seed: "v",
+      lessonsTaught: [first.lessonId, first.writing.lessonId],
+    });
+    expect(next.writing.lessonId).not.toBe(first.writing.lessonId);
   });
 });

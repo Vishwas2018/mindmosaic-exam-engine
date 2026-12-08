@@ -9,7 +9,7 @@ import type {
   VihaanAttemptReview,
   VihaanAttemptScoredResponse,
 } from "@/features/scholarship-prep/lib/attempt-contract";
-import { DAILY_RECORDED_STEPS } from "@/features/scholarship-prep/lib/daily-session";
+import { DAILY_RECORDED_STEPS, dailyPlanSchema } from "@/features/scholarship-prep/lib/daily-session";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -51,6 +51,11 @@ const attemptRequestSchema = z.object({
       day: z.number().int().min(1).max(999),
       date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       step: z.enum(DAILY_RECORDED_STEPS),
+      /** The recorded steps the day's plan contains: the day is finished once all are saved. */
+      planned: z.array(z.enum(DAILY_RECORDED_STEPS)).max(4).optional(),
+      lessonId: z.string().max(120).optional(),
+      /** The day's plan, so the same session can be resumed on another device. */
+      plan: dailyPlanSchema.optional(),
     })
     .optional(),
 });

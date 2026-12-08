@@ -48,7 +48,7 @@ export default async function VihaanScholarshipPrepPage({
   const outcomes = await loadVihaanParentOutcomes(supabase, student.userId, 200, {
     includeSyntheticE2e,
   });
-  const today = await resolveVihaanToday(supabase, student.userId, outcomes, { includeSyntheticE2e });
+  const today = await resolveVihaanToday(supabase, student.userId, getVihaanPracticePool(student.userId), outcomes, { includeSyntheticE2e });
   const rawWritingHistory = await loadWritingHistory(supabase, {
     studentIds: [student.userId],
     submittedOnly: true,

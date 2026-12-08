@@ -24,7 +24,6 @@ import {
   type DailyRecordedStep,
   type DailyStepKind,
 } from "../../lib/daily-session";
-import type { DailySubject } from "../../lib/learning-history";
 import { vihaanSnapshotStorageKey } from "../../lib/session-snapshot";
 import { VihaanDiagnosticExamRunner } from "../DiagnosticExamRunner";
 import { DailyLesson } from "./DailyLesson";
@@ -49,8 +48,10 @@ export function VihaanDailySession({
   serverPlan,
   bank,
   stepsDoneToday,
+  complete = false,
+  resumedFromEarlier = false,
+  todayDate,
   historyNotice,
-  weakestSubject,
   isSyntheticE2e = false,
 }: {
   userId: string;
@@ -59,8 +60,13 @@ export function VihaanDailySession({
   /** Answer-free questions; feedback and scoring come from the server. */
   bank: readonly CandidateQuestion[];
   stepsDoneToday: readonly DailyRecordedStep[];
+  /** Every step of this day is already saved: show the finished state, do not restart it. */
+  complete?: boolean;
+  /** This day was started on an earlier date and is being finished now. */
+  resumedFromEarlier?: boolean;
+  /** Today's date in Melbourne: saved steps are stamped with it. */
+  todayDate?: string;
   historyNotice: string | null;
-  weakestSubject?: DailySubject;
   isSyntheticE2e?: boolean;
 }) {
   const storageKey = dailyProgressStorageKey(userId);
@@ -72,11 +78,11 @@ export function VihaanDailySession({
     const saved = readDailyProgress(storageKey, { date: serverPlan.date, day: serverPlan.day });
     let initial = saved ?? newDailyProgress(serverPlan);
     if (!saved && stepsDoneToday.length > 0) {
-      // Started on another device today: skip the steps already saved there.
-      const firstOpen = initial.plan.steps.findIndex(
-        (s, i) => i > 0 && !stepsDoneToday.includes(s.kind as DailyRecordedStep) && s.kind !== "lesson" && s.kind !== "writing_lesson",
+      // Started on another device or an earlier day: land on the step after the last one saved.
+      const lastDone = Math.max(
+        ...initial.plan.steps.map((st, i) => (stepsDoneToday.includes(st.kind as DailyRecordedStep) ? i : -1)),
       );
-      initial = { ...initial, stepIndex: Math.max(0, firstOpen) };
+      initial = { ...initial, stepIndex: Math.min(initial.plan.steps.length - 1, Math.max(0, lastDone + 1)) };
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from browser storage
     setProgress(initial);
@@ -93,8 +99,17 @@ export function VihaanDailySession({
 
   const plan = progress?.plan ?? serverPlan;
   const dailyMeta = useCallback(
-    (step: DailyRecordedStep) => ({ daily: { day: plan.day, date: plan.date, step } }),
-    [plan.day, plan.date],
+    (step: DailyRecordedStep) => ({
+      daily: {
+        day: plan.day,
+        date: todayDate ?? plan.date,
+        step,
+        planned: plan.planned,
+        lessonId: plan.lessonId,
+        plan,
+      },
+    }),
+    [plan, todayDate],
   );
   const timedExtras = useMemo(() => dailyMeta("timed"), [dailyMeta]);
   const writingExtras = useMemo(() => dailyMeta("writing"), [dailyMeta]);
@@ -147,6 +162,24 @@ export function VihaanDailySession({
     return (
       <div className="flex h-64 items-center justify-center rounded-2xl border border-mm-line bg-white text-mm-muted">
         Getting today&apos;s session ready...
+      </div>
+    );
+  }
+
+  if (complete) {
+    return (
+      <div className="space-y-4 rounded-2xl border border-mm-line bg-white p-6 shadow-sm" data-testid="daily-complete">
+        <h1 className="text-2xl font-black text-ink">Day {plan.day} is done. Well done!</h1>
+        <p className="text-sm text-ink">
+          Every part of today&apos;s session is saved. Your next session is Day {plan.tomorrow.day}:{" "}
+          <span className="font-semibold">{plan.tomorrow.focusLabel}</span>. {plan.tomorrow.reason}
+        </p>
+        <Link
+          href="/student/vihaan"
+          className="inline-flex rounded-btn border border-primary bg-primary px-4 py-2 text-sm font-semibold text-white shadow-xs hover:opacity-95"
+        >
+          Back to my dashboard
+        </Link>
       </div>
     );
   }
@@ -258,6 +291,19 @@ export function VihaanDailySession({
                 ))}
               </ul>
             </div>
+            <p className="rounded-xl border border-mm-line bg-white p-3 text-sm text-ink" data-testid="daily-focus-reason">
+              <span className="font-bold">Why {plan.focusLabel} today:</span> {plan.focusReason}
+            </p>
+            {plan.writing.lastMarks && (
+              <p className="text-sm text-ink" data-testid="daily-last-marks">
+                <span className="font-bold">Your last writing marks:</span> {plan.writing.lastMarks}
+              </p>
+            )}
+            {resumedFromEarlier && (
+              <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-ink" data-testid="daily-resumed">
+                You started Day {plan.day} earlier and did not finish it, so today you finish Day {plan.day} before moving on.
+              </p>
+            )}
             {(plan.personalisationNotes.length > 0 || historyNotice) && (
               <div className="rounded-xl border border-mm-line bg-mm-page/50 p-3 text-xs text-mm-muted">
                 {historyNotice && <p>{historyNotice}</p>}
@@ -473,7 +519,6 @@ export function VihaanDailySession({
       timed,
       writingWords,
       writingChecksToImprove: writingAnalysis?.checks.filter((c) => !c.ok).map((c) => c.message) ?? [],
-      weakestSubject,
     });
     const rows: { label: string; value: string }[] = [
       revision ? { label: "Revision", value: `${revision.correct}/${revision.total}` } : null,

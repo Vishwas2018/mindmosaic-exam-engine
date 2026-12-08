@@ -179,7 +179,8 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
     // Next.js can hold a hidden streamed copy of the markup for a moment; assert on the visible card.
     const card = page.getByTestId("vihaan-today-card").filter({ visible: true });
     await expect(card).toContainText("Day 4");
-    await expect(card).toContainText("Reading Comprehension");
+    // Weakness-driven, not the fixed rotation: Day 1 and Day 3 reported logical deduction as hard.
+    await expect(card).toContainText("Verbal Reasoning");
     await card.getByTestId("vihaan-start-today").click();
     await page.waitForURL(/\/student\/vihaan\/today/);
 
@@ -190,6 +191,8 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
     await expect(welcome).toContainText("This is Day 4");
     await expect(welcome).toContainText("Huntingtower");
     await expect(welcome).toContainText("still to be added");
+    await expect(page.getByTestId("daily-focus-reason")).toContainText("logical deduction");
+    await expect(page.getByTestId("daily-last-marks")).toContainText("14/25");
     await page.getByTestId("daily-continue").click();
 
     const answerAndCheck = async () => {
@@ -218,6 +221,15 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
     // Revision warm-up with immediate feedback, saved to progress.
     await expect(page.getByTestId("daily-step-revision")).toBeVisible();
     await finishPracticeBlock("daily-revision");
+
+    // Saving one step must not advance the day: the dashboard still says Day 4 and offers to continue.
+    await page.goto("/student/vihaan?e2e=1");
+    await settled(page);
+    const midCard = page.getByTestId("vihaan-today-card").filter({ visible: true });
+    await expect(midCard).toContainText("Day 4");
+    await page.goto("/student/vihaan/today?e2e=1");
+    await settled(page);
+    await expect(page.getByTestId("daily-step-lesson")).toBeVisible();
 
     // Concept lesson, revealed step by step.
     await expect(page.getByTestId("daily-lesson")).toBeVisible();
@@ -257,12 +269,14 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
       await page.getByTestId("daily-lesson-next-step").click();
     }
     await page.getByTestId("daily-continue").click();
-    await page.getByTestId("daily-plan-character").fill("A girl who wants to win the race");
+    await page.getByTestId("daily-plan-position").fill("Schools should start later in the morning");
     await page.getByTestId("daily-start-writing").click();
     await page
       .getByTestId("daily-writing-write")
       .getByRole("textbox")
-      .fill('Mira stood at the start line.\n\n"Not today," she whispered, and ran the long way round.');
+      .fill(
+        "Schools should start later in the morning. Tired students struggle to concentrate, because sleep matters for learning.\n\nSome people argue that sport would suffer. However, practice could move to lunchtime.",
+      );
     const writingSaved = page.waitForResponse((r) => r.url().includes("/api/student/vihaan/attempt"));
     await page.getByRole("button", { name: "Submit Exam" }).click();
     expect((await writingSaved).status()).toBe(200);
@@ -280,11 +294,10 @@ test.describe("Vihaan Scholarship Prep — pilot journey", () => {
     // Back on the dashboard the day is recorded as started today.
     await page.getByTestId("daily-finish").click();
     await page.waitForURL(/\/student\/vihaan(\?|$)/);
-    await page.goto("/student/vihaan?e2e=1");
+    // Every planned step is saved, so reopening today shows the finished state rather than restarting.
+    await page.goto("/student/vihaan/today?e2e=1");
     await settled(page);
-    await expect(page.getByTestId("vihaan-start-today").filter({ visible: true })).toHaveText(
-      "Continue Today's Learning Session",
-    );
+    await expect(page.getByTestId("daily-complete")).toContainText("Day 4 is done");
     expect(pageErrors).toEqual([]);
     await context.close();
   });

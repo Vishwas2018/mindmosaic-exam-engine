@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 
 import { toCandidateQuestions } from "@/features/exam-engine/types";
 import { VihaanDailySession } from "@/features/scholarship-prep/components/daily/VihaanDailySession";
-import { buildDailyPlan } from "@/features/scholarship-prep/lib/daily-session";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import { StudentPortalShell } from "@/features/student/components/StudentPortalShell";
 import { fetchStudentPortalShellData } from "@/features/student/components/student-portal-shell-data";
@@ -35,15 +34,8 @@ export default async function VihaanTodayPage({
   const bank = getVihaanPracticePool(student.userId);
   const supabase = await createClient();
   const outcomes = await loadVihaanParentOutcomes(supabase, student.userId, 200, { includeSyntheticE2e });
-  const today = await resolveVihaanToday(supabase, student.userId, outcomes, { includeSyntheticE2e });
-  const plan = buildDailyPlan({
-    bank,
-    outcomes,
-    history: today.history,
-    day: today.day,
-    date: today.date,
-    seed: student.userId,
-  });
+  const today = await resolveVihaanToday(supabase, student.userId, bank, outcomes, { includeSyntheticE2e });
+  const plan = today.plan;
 
   return (
     <StudentPortalShell
@@ -58,9 +50,11 @@ export default async function VihaanTodayPage({
         serverPlan={plan}
         // Answer-free: feedback and scoring come from the server, one answered question at a time.
         bank={toCandidateQuestions(bank)}
-        stepsDoneToday={today.stepsDoneToday}
+        stepsDoneToday={today.stepsDone}
         historyNotice={today.historyNotice}
-        weakestSubject={today.weakestSubject}
+        todayDate={today.date}
+        complete={today.complete}
+        resumedFromEarlier={today.resumedFromEarlier}
         isSyntheticE2e={includeSyntheticE2e}
       />
     </StudentPortalShell>

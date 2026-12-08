@@ -60,8 +60,9 @@ export async function resetVihaanDailySessions(): Promise<void> {
   const sessions = await admin
     .from("exam_sessions")
     .select("id")
-    .eq("student_id", VIHAAN_E2E_STUDENT.id)
-    .not("config->daily", "is", null);
+    // Every session of the fixture student (never a real account), so earlier specs' practice answers cannot
+    // change which subject today's plan focuses on.
+    .eq("student_id", VIHAAN_E2E_STUDENT.id);
   if (sessions.error) throw new Error(`Failed to list Vihaan fixture daily sessions: ${sessions.error.message}`);
   const ids = (sessions.data ?? []).map((row) => row.id as string);
   if (ids.length === 0) return;

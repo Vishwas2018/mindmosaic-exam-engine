@@ -1,43 +1,158 @@
 {
   "schemaVersion": 1,
   "studentLabel": "Vihaan",
-  "note": "Days completed outside MindMosaic (tutoring through ChatGPT). Record only results actually reported by that tutoring; never estimate. A day stays 'completed_results_pending' until its results are supplied. See docs/vihaan/learning-history-import.md.",
+  "note": "Sessions completed outside MindMosaic (tutoring through ChatGPT), recorded as reported by the owner on 9 December 2026. Nothing here is estimated: a day without reported results stays 'completed_results_pending'. Writing keeps the rubric it was actually marked with. See docs/vihaan/learning-history-import.md.",
   "days": [
     {
       "day": 1,
-      "date": null,
+      "part": "main",
+      "date": "2026-12-06",
       "source": "chatgpt",
-      "status": "completed_results_pending",
-      "subjectsCovered": [],
-      "scores": [],
-      "strengths": [],
-      "weaknesses": [],
-      "writing": null,
-      "notes": "Completed through ChatGPT tutoring; results not yet provided."
+      "status": "recorded",
+      "subjectsCovered": ["numeracy", "numerical_reasoning", "verbal_reasoning", "reading", "writing"],
+      "scores": [
+        { "subject": "numeracy", "correct": 2, "total": 2 },
+        { "subject": "numerical_reasoning", "correct": 2, "total": 2 },
+        { "subject": "verbal_reasoning", "correct": 1, "total": 2 },
+        { "subject": "reading", "correct": 2, "total": 2 }
+      ],
+      "strengths": [
+        { "subject": "numeracy" },
+        { "subject": "numerical_reasoning" },
+        { "subject": "reading" }
+      ],
+      "weaknesses": [
+        {
+          "subject": "verbal_reasoning",
+          "skill": "scholarship.vr-sentence-logic",
+          "topic": "logical deduction",
+          "note": "Reported as a weakness of logical deduction. The bank skill is MindMosaic's nearest match."
+        },
+        {
+          "subject": "verbal_reasoning",
+          "skill": "scholarship.vr-sentence-logic",
+          "topic": "reversing logical relationships",
+          "note": "Reported as a weakness. The bank skill is MindMosaic's nearest match."
+        }
+      ],
+      "writing": [
+        {
+          "genre": "persuasive",
+          "rubric": {
+            "name": "Persuasive writing: five criteria, each out of 5",
+            "criteria": [
+              { "id": "ideas", "label": "Ideas", "score": 3, "max": 5 },
+              { "id": "organisation", "label": "Organisation", "score": 2, "max": 5 },
+              { "id": "vocabulary", "label": "Vocabulary", "score": 2, "max": 5 },
+              { "id": "argument_development", "label": "Argument development", "score": 2, "max": 5 },
+              { "id": "grammar_punctuation", "label": "Grammar and punctuation", "score": 3, "max": 5 }
+            ]
+          },
+          "total": 12,
+          "max": 25,
+          "weaknesses": ["informal language", "paragraph structure", "punctuation", "underdeveloped arguments"]
+        }
+      ],
+      "notes": "Objective total 7/8."
     },
     {
       "day": 2,
-      "date": null,
+      "part": "main",
+      "date": "2026-12-07",
       "source": "chatgpt",
       "status": "completed_results_pending",
       "subjectsCovered": [],
       "scores": [],
       "strengths": [],
       "weaknesses": [],
-      "writing": null,
-      "notes": "Completed through ChatGPT tutoring; results not yet provided."
+      "writing": [],
+      "notes": "Results unavailable. Nothing has been recorded or estimated for this day."
     },
     {
       "day": 3,
-      "date": null,
+      "part": "main",
+      "date": "2026-12-08",
       "source": "chatgpt",
-      "status": "completed_results_pending",
-      "subjectsCovered": [],
-      "scores": [],
+      "status": "recorded",
+      "subjectsCovered": ["numeracy", "numerical_reasoning", "verbal_reasoning", "reading", "writing"],
+      "scores": [
+        {
+          "subject": "mixed",
+          "correct": 14,
+          "total": 14,
+          "note": "14 of 14 valid questions. One further question was invalid and excluded. The tutoring did not report this split by subject."
+        }
+      ],
       "strengths": [],
       "weaknesses": [],
-      "writing": null,
-      "notes": "Completed through ChatGPT tutoring; results not yet provided."
+      "writing": [
+        {
+          "genre": "persuasive",
+          "rubric": {
+            "name": "Persuasive writing: five criteria, each out of 5",
+            "criteria": [
+              { "id": "ideas", "label": "Ideas", "score": 3, "max": 5 },
+              { "id": "organisation", "label": "Organisation", "score": 3, "max": 5 },
+              { "id": "vocabulary", "label": "Vocabulary", "score": 3, "max": 5 },
+              { "id": "argument_development", "label": "Argument development", "score": 3, "max": 5 },
+              { "id": "grammar_punctuation", "label": "Grammar and punctuation", "score": 2, "max": 5 }
+            ]
+          },
+          "total": 14,
+          "max": 25,
+          "weaknesses": ["sentence construction", "punctuation", "repetitive sentence openings", "counterarguments"]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "part": "evening",
+      "date": "2026-12-08",
+      "source": "chatgpt",
+      "status": "recorded",
+      "subjectsCovered": ["numeracy", "verbal_reasoning", "writing"],
+      "scores": [
+        {
+          "subject": "mixed",
+          "correct": 7,
+          "total": 12,
+          "note": "Evening challenge. Not reported by subject."
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [
+        { "subject": "numeracy", "skill": "scholarship.maths-ratios-rates", "topic": "ratios" },
+        { "subject": "numeracy", "topic": "averages", "note": "The question bank has no averages skill; MindMosaic teaches it through a lesson." },
+        { "subject": "numeracy", "topic": "multi-step problem solving" },
+        {
+          "subject": "verbal_reasoning",
+          "skill": "scholarship.vr-sentence-logic",
+          "topic": "logical deduction",
+          "note": "The tutoring did not name the subject; assigned to Verbal Reasoning because Day 1 reported the same weakness there."
+        },
+        {
+          "subject": "verbal_reasoning",
+          "skill": "scholarship.vr-sentence-logic",
+          "topic": "conditional reasoning",
+          "note": "The tutoring did not name the subject; assigned to Verbal Reasoning because Day 1 reported the same weakness there."
+        }
+      ],
+      "writing": [
+        {
+          "rubric": {
+            "name": "Writing exercises: four criteria, each out of 5",
+            "criteria": [
+              { "id": "grammar_punctuation", "label": "Grammar and punctuation", "score": 3, "max": 5 },
+              { "id": "sentence_construction", "label": "Sentence construction", "score": 2, "max": 5 },
+              { "id": "formal_vocabulary", "label": "Formal vocabulary", "score": 2, "max": 5 },
+              { "id": "counterarguments", "label": "Counterarguments", "score": 2, "max": 5 }
+            ]
+          },
+          "total": 9,
+          "max": 20,
+          "weaknesses": ["sentence construction", "formal vocabulary", "counterarguments"]
+        }
+      ]
     }
   ]
 }

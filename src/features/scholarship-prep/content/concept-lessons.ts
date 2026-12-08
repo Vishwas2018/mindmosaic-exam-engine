@@ -4,6 +4,8 @@ export interface VihaanConceptLesson {
   readonly subjectLabel: string;
   readonly skillId?: string;
   readonly tagFilter?: string;
+  /** Words in a reported weakness that this lesson teaches (matched against the tutoring's own wording). */
+  readonly topicKeys?: readonly string[];
   readonly title: string;
   readonly durationMinutes: number;
   readonly summary: string;
@@ -22,6 +24,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "numeracy",
     subjectLabel: "Mathematics",
     skillId: "scholarship.maths-fractions-decimals",
+    topicKeys: ["fraction", "remainder"],
     title: "Multi-step fractions of a remainder & working backwards",
     durationMinutes: 15,
     summary:
@@ -43,6 +46,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "numeracy",
     subjectLabel: "Mathematics",
     skillId: "scholarship.maths-ratios-rates",
+    topicKeys: ["ratio"],
     title: "Scaling ratios from part differences and total parts",
     durationMinutes: 15,
     summary:
@@ -64,6 +68,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "numeracy",
     subjectLabel: "Mathematics",
     skillId: "scholarship.maths-percentages",
+    topicKeys: ["percent", "discount"],
     title: "Sequential percentage discounts, mark-ups & non-discounted fees",
     durationMinutes: 15,
     summary:
@@ -86,6 +91,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "numerical_reasoning",
     subjectLabel: "Numerical Reasoning",
     skillId: "scholarship.nr-number-series",
+    topicKeys: ["series", "sequence", "difference"],
     title: "Second-order differences & alternating number series",
     durationMinutes: 15,
     summary:
@@ -106,6 +112,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "numerical_reasoning",
     subjectLabel: "Numerical Reasoning",
     skillId: "scholarship.nr-number-matrices",
+    topicKeys: ["matri"],
     title: "Discovering row/column rules in 3-entry grids & matrices",
     durationMinutes: 15,
     summary:
@@ -126,6 +133,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "numerical_reasoning",
     subjectLabel: "Numerical Reasoning",
     skillId: "scholarship.nr-logic-deduction-numbers",
+    topicKeys: ["deduction"],
     title: "Eliminating unknowns in balance & digit puzzles",
     durationMinutes: 15,
     summary:
@@ -148,6 +156,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "verbal_reasoning",
     subjectLabel: "Verbal Reasoning",
     skillId: "scholarship.vr-analogies",
+    topicKeys: ["analog"],
     title: "Precision bridge sentences for word analogies",
     durationMinutes: 15,
     summary:
@@ -167,6 +176,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "verbal_reasoning",
     subjectLabel: "Verbal Reasoning",
     skillId: "scholarship.vr-sentence-logic",
+    topicKeys: ["deduction", "logic"],
     title: "Conditional rules, contrapositives & avoiding invalid reversals",
     durationMinutes: 15,
     summary:
@@ -187,6 +197,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "verbal_reasoning",
     subjectLabel: "Verbal Reasoning",
     skillId: "scholarship.vr-synonyms-antonyms",
+    topicKeys: ["vocab", "synonym", "antonym"],
     title: "Contrast clues and register in context vocabulary",
     durationMinutes: 15,
     summary:
@@ -209,6 +220,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "reading",
     subjectLabel: "Reading Comprehension",
     skillId: "scholarship.rc-factual-inference",
+    topicKeys: ["inference"],
     title: "Text-grounded inference without over-reaching",
     durationMinutes: 15,
     summary:
@@ -229,6 +241,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "reading",
     subjectLabel: "Reading Comprehension",
     skillId: "scholarship.rc-authorial-craft",
+    topicKeys: ["craft", "purpose"],
     title: "Why a writer includes a contrasting action or detail",
     durationMinutes: 15,
     summary:
@@ -249,6 +262,7 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
     subject: "reading",
     subjectLabel: "Reading Comprehension",
     skillId: "scholarship.rc-argument-evaluation",
+    topicKeys: ["argument", "evidence"],
     title: "Distinguishing evidence, opinion & counter-arguments",
     durationMinutes: 15,
     summary:
@@ -326,5 +340,344 @@ export const VIHAAN_CONCEPT_LESSONS: readonly VihaanConceptLesson[] = [
       answer: "Parent marks independently on the 6 criteria (1–5 scale, total out of 30).",
     },
     commonTrap: "Listing disconnected adjectives instead of building a unified atmosphere or sequence.",
+  },
+
+  // Added for the daily sessions: topics reported as weak and lessons for skills that had none.
+  {
+    "id": "lesson-math-averages",
+    "subject": "numeracy",
+    "subjectLabel": "Mathematics",
+    "topicKeys": [
+      "average",
+      "mean"
+    ],
+    "title": "Averages: finding a missing value from the total",
+    "durationMinutes": 15,
+    "summary": "The average (mean) is the total divided by how many values there are. To find a missing value, work in totals: total = average × number of values.",
+    "workedExample": {
+      "problem": "The mean of five test scores is 14. Four of the scores are 12, 15, 11 and 16. What is the fifth score?",
+      "steps": [
+        "Total of all five scores = 14 × 5 = 70.",
+        "Total of the four known scores = 12 + 15 + 11 + 16 = 54.",
+        "Fifth score = 70 − 54 = 16."
+      ],
+      "answer": "16"
+    },
+    "commonTrap": "Averaging the four known scores, or subtracting the mean (14) from 70 instead of subtracting the known total (54)."
+  },
+  {
+    "id": "lesson-math-multistep",
+    "subject": "numeracy",
+    "subjectLabel": "Mathematics",
+    "topicKeys": [
+      "multi-step",
+      "multistep",
+      "problem solving"
+    ],
+    "title": "Multi-step problems: one small step at a time",
+    "durationMinutes": 15,
+    "summary": "Write down what each step finds before doing it. Finish by checking that your last answer is the quantity the question asked for, not the total you found in the middle.",
+    "workedExample": {
+      "problem": "Mia buys 3 notebooks at $4 each and 2 pens at $1.50 each. She pays with a $20 note. How much change does she get?",
+      "steps": [
+        "Notebooks cost 3 × $4 = $12.",
+        "Pens cost 2 × $1.50 = $3.",
+        "Total cost = $12 + $3 = $15.",
+        "Change = $20 − $15 = $5."
+      ],
+      "answer": "$5"
+    },
+    "commonTrap": "Stopping at the total cost ($15), or leaving out one of the items."
+  },
+  {
+    "id": "lesson-math-geometry",
+    "subject": "numeracy",
+    "subjectLabel": "Mathematics",
+    "skillId": "scholarship.maths-geometry",
+    "topicKeys": [
+      "perimeter",
+      "area",
+      "geometry"
+    ],
+    "title": "Perimeter and area: when the shape changes but the perimeter stays",
+    "durationMinutes": 15,
+    "summary": "Perimeter is the distance around a shape; area is the space inside. When a problem keeps one fixed, find it first, then use it to build the other shape.",
+    "workedExample": {
+      "problem": "A rectangle is 12 cm long and 5 cm wide. A square has the same perimeter. What is the area of the square?",
+      "steps": [
+        "Perimeter of the rectangle = 2 × (12 + 5) = 34 cm.",
+        "The square has 4 equal sides, so each side = 34 ÷ 4 = 8.5 cm.",
+        "Area of the square = 8.5 × 8.5 = 72.25 cm²."
+      ],
+      "answer": "72.25 cm²"
+    },
+    "commonTrap": "Using the rectangle's area (60 cm²) or dividing the perimeter by 2 instead of by 4."
+  },
+  {
+    "id": "lesson-math-probability",
+    "subject": "numeracy",
+    "subjectLabel": "Mathematics",
+    "skillId": "scholarship.maths-probability",
+    "topicKeys": [
+      "probab",
+      "chance"
+    ],
+    "title": "Probability without replacement",
+    "durationMinutes": 15,
+    "summary": "When an item is not put back, the total and the number of favourable items both change for the second draw. Multiply the probability of each draw in order.",
+    "workedExample": {
+      "problem": "A bag has 4 red and 6 blue counters. One counter is taken out and not replaced, then a second is taken. What is the probability that both are red?",
+      "steps": [
+        "First draw: 4 red out of 10 counters, so 4/10.",
+        "Second draw: 3 red are left out of 9 counters, so 3/9.",
+        "Both red: 4/10 × 3/9 = 12/90 = 2/15."
+      ],
+      "answer": "2/15"
+    },
+    "commonTrap": "Using 4/10 for the second draw as well, as if the first counter had been put back."
+  },
+  {
+    "id": "lesson-nr-arithmetic",
+    "subject": "numerical_reasoning",
+    "subjectLabel": "Numerical Reasoning",
+    "skillId": "scholarship.nr-arithmetical-reasoning",
+    "topicKeys": [
+      "arithmetical",
+      "operation",
+      "rule"
+    ],
+    "title": "Finding the rule: test it on every row",
+    "durationMinutes": 15,
+    "summary": "A number rule must work for every pair you are given. Guess a rule from the first pair, then test it on the others before you use it.",
+    "workedExample": {
+      "problem": "3 becomes 11, 5 becomes 19 and 8 becomes 31. What does 10 become?",
+      "steps": [
+        "Try multiplying by 4 and subtracting 1 on the first pair: 3 × 4 − 1 = 11. It fits.",
+        "Test the other pairs: 5 × 4 − 1 = 19 and 8 × 4 − 1 = 31. Both fit.",
+        "Apply the rule: 10 × 4 − 1 = 39."
+      ],
+      "answer": "39"
+    },
+    "commonTrap": "Choosing a rule that fits only the first pair, such as adding 8 (3 + 8 = 11 but 5 + 8 = 13, not 19)."
+  },
+  {
+    "id": "lesson-vr-conditional",
+    "subject": "verbal_reasoning",
+    "subjectLabel": "Verbal Reasoning",
+    "skillId": "scholarship.vr-sentence-logic",
+    "topicKeys": [
+      "conditional",
+      "revers",
+      "converse",
+      "if-then",
+      "contrapositive"
+    ],
+    "title": "If–then statements: what follows, and what does not",
+    "durationMinutes": 15,
+    "summary": "'If A then B' does not mean 'If B then A': reversing a statement changes its meaning. What always follows is the contrapositive: 'if not B, then not A'.",
+    "workedExample": {
+      "problem": "All the swimmers in the club wear caps. Sam is not wearing a cap. What must be true?",
+      "steps": [
+        "Write it as if–then: if someone is a swimmer in the club, then they wear a cap.",
+        "Sam does not wear a cap, so Sam breaks the 'then' part.",
+        "If Sam were a swimmer in the club he would wear a cap, so he cannot be one."
+      ],
+      "answer": "Sam is not a swimmer in the club."
+    },
+    "commonTrap": "Reversing the statement ('everyone in a cap is a swimmer'), which is a different claim that the information does not support."
+  },
+  {
+    "id": "lesson-vr-codes",
+    "subject": "verbal_reasoning",
+    "subjectLabel": "Verbal Reasoning",
+    "skillId": "scholarship.vr-coded-words",
+    "topicKeys": [
+      "code",
+      "letter series"
+    ],
+    "title": "Codes: find the pattern letter by letter",
+    "durationMinutes": 15,
+    "summary": "Work out how one letter changes (how many places, and in which direction), check it on every letter you are given, then apply it to the new word.",
+    "workedExample": {
+      "problem": "In a code, CAT is written as ECV. How is DOG written in the same code?",
+      "steps": [
+        "C → E, A → C and T → V: each letter moves 2 places forward in the alphabet.",
+        "Check the direction on every letter: C, D, E (two places) fits; T, U, V (two places) fits.",
+        "Apply it to DOG: D → F, O → Q, G → I."
+      ],
+      "answer": "FQI"
+    },
+    "commonTrap": "Checking only the first letter, or moving the letters backwards."
+  },
+  {
+    "id": "lesson-rc-structure",
+    "subject": "reading",
+    "subjectLabel": "Reading Comprehension",
+    "skillId": "scholarship.rc-text-structure",
+    "topicKeys": [
+      "structure",
+      "main idea",
+      "summary"
+    ],
+    "title": "How a passage is built",
+    "durationMinutes": 15,
+    "summary": "Ask what job each paragraph does: setting up a problem, giving a cause, giving an example, or offering a solution. The structure often shows the main idea.",
+    "workedExample": {
+      "problem": "A passage opens with a question about why bees are disappearing, gives three causes in separate paragraphs, then ends with what gardeners can do. What is its structure?",
+      "steps": [
+        "The opening question introduces a problem.",
+        "Each middle paragraph gives one cause of that problem.",
+        "The final paragraph moves to action: a solution."
+      ],
+      "answer": "Problem, causes, then solution."
+    },
+    "commonTrap": "Choosing the first sentence or one detail as the main idea instead of what the whole passage does."
+  },
+  {
+    "id": "lesson-rc-figurative",
+    "subject": "reading",
+    "subjectLabel": "Reading Comprehension",
+    "skillId": "scholarship.rc-figurative-language",
+    "topicKeys": [
+      "figurative",
+      "metaphor",
+      "simile"
+    ],
+    "title": "Figurative language: what the picture means",
+    "durationMinutes": 15,
+    "summary": "A metaphor says one thing is another to give a feeling. Ask what the two things have in common, then say it in plain words.",
+    "workedExample": {
+      "problem": "'The classroom was a beehive before the bell.' What does the metaphor suggest?",
+      "steps": [
+        "A beehive is busy, crowded and humming with noise.",
+        "'Before the bell' places it just before the lesson begins.",
+        "So the room was full of busy, noisy movement."
+      ],
+      "answer": "The classroom was busy and noisy."
+    },
+    "commonTrap": "Reading it literally (there were bees) or picking a calm meaning that does not fit the picture."
+  },
+  {
+    "id": "lesson-writing-counterargument",
+    "subject": "writing",
+    "subjectLabel": "Written Expression",
+    "tagFilter": "persuasive",
+    "topicKeys": [
+      "counterargument",
+      "rebuttal",
+      "underdeveloped argument"
+    ],
+    "title": "Counterarguments: answer the other side fairly",
+    "durationMinutes": 15,
+    "summary": "A counterargument is the best point the other side could make. Name it fairly ('Some people argue that…'), answer it with a reason ('However…'), then link back to your view so your argument looks stronger.",
+    "workedExample": {
+      "problem": "Prompt: Should school start later in the morning? Write a paragraph that answers the other side.",
+      "steps": [
+        "Give your position and reason: later starts give students more sleep.",
+        "Name the other side fairly: 'Some people argue that a later start would leave too little time for sport.'",
+        "Answer it: 'However, practice could move to lunchtime, and rested students would play better.'",
+        "Link back: 'So a later start helps learning without losing sport.'"
+      ],
+      "answer": "A fair counterargument, a reasoned reply and a link back to your view."
+    },
+    "commonTrap": "Ignoring the other side, dismissing it ('that is silly'), or naming it and never answering it."
+  },
+  {
+    "id": "lesson-writing-formal-register",
+    "subject": "writing",
+    "subjectLabel": "Written Expression",
+    "tagFilter": "persuasive",
+    "topicKeys": [
+      "informal",
+      "formal",
+      "tone"
+    ],
+    "title": "Formal language: sound like a writer, not a text message",
+    "durationMinutes": 15,
+    "summary": "Persuasive writing uses formal words: no contractions or slang, exact vocabulary in place of 'a lot', 'bad' or 'kids', and a firm, polite tone.",
+    "workedExample": {
+      "problem": "Rewrite in formal language: 'Kids don't get enough sleep, which is really bad for them.'",
+      "steps": [
+        "Replace the informal noun: 'Kids' → 'Students'.",
+        "Remove the contraction: 'don't get' → 'do not receive'.",
+        "Replace the vague words: 'really bad for them' → 'harmful to their learning'."
+      ],
+      "answer": "Students do not receive enough sleep, which is harmful to their learning."
+    },
+    "commonTrap": "Using long words you are not sure of, which makes the sentence stiff or wrong rather than formal."
+  },
+  {
+    "id": "lesson-writing-sentences",
+    "subject": "writing",
+    "subjectLabel": "Written Expression",
+    "tagFilter": "persuasive",
+    "topicKeys": [
+      "sentence construction",
+      "repetitive",
+      "opening"
+    ],
+    "title": "Sentence construction: vary the opening and join ideas",
+    "durationMinutes": 15,
+    "summary": "Every sentence needs a subject and a verb. Vary how sentences start (a reason, a time, an -ing word), and join short ideas with because, although or while so the reasoning is clear.",
+    "workedExample": {
+      "problem": "Fix the repeated openings: 'Schools should start later. Schools help students learn. Schools need to listen. Schools can change.'",
+      "steps": [
+        "Keep a clear first sentence: 'Schools should start later.'",
+        "Join the reason with a connective: 'Because tired students struggle to concentrate, early starts reduce learning.'",
+        "Start the call to action differently: 'Therefore, schools should listen to the evidence and change.'"
+      ],
+      "answer": "Three sentences that start differently and carry linked reasons."
+    },
+    "commonTrap": "Joining everything with 'and' into one long sentence, or still starting each sentence with the same word."
+  },
+  {
+    "id": "lesson-writing-paragraphs",
+    "subject": "writing",
+    "subjectLabel": "Written Expression",
+    "tagFilter": "persuasive",
+    "topicKeys": [
+      "paragraph",
+      "organisation",
+      "structure"
+    ],
+    "title": "Paragraphs: one idea, then link back",
+    "durationMinutes": 15,
+    "summary": "Give each idea its own paragraph: make a point, support it with an example, explain it, then link back to your view (PEEL). Start a new paragraph for each new reason.",
+    "workedExample": {
+      "problem": "Organise a persuasive piece with two reasons and a counterargument.",
+      "steps": [
+        "Paragraph 1: introduce the topic and state your position.",
+        "Paragraphs 2 and 3: one reason each, with a point, an example, an explanation and a link back.",
+        "Paragraph 4: the counterargument and your reply.",
+        "Paragraph 5: a conclusion that restates your view."
+      ],
+      "answer": "Five paragraphs, each with one job."
+    },
+    "commonTrap": "Packing all the reasons into one block, or ending a paragraph without linking back to your view."
+  },
+  {
+    "id": "lesson-writing-punctuation",
+    "subject": "writing",
+    "subjectLabel": "Written Expression",
+    "tagFilter": "persuasive",
+    "topicKeys": [
+      "punctuation",
+      "grammar",
+      "comma",
+      "apostrophe"
+    ],
+    "title": "Punctuation check: capitals, commas and apostrophes",
+    "durationMinutes": 15,
+    "summary": "Check in this order: capital letters and full stops, commas after openers such as 'However,' and in lists, then apostrophes (it's = it is; its = belonging to it).",
+    "workedExample": {
+      "problem": "Correct: 'however many students feel tired by lunchtime its a real problem'",
+      "steps": [
+        "Start with a capital and put a comma after the opener: 'However, many students…'",
+        "Split the run-on with a full stop: '…tired by lunchtime.'",
+        "Capitalise the new sentence and add the apostrophe for 'it is': 'It's a real problem.'"
+      ],
+      "answer": "However, many students feel tired by lunchtime. It's a real problem."
+    },
+    "commonTrap": "Writing 'its' when you mean 'it is', or joining two sentences with only a comma."
   },
 ];
