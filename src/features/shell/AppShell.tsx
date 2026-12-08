@@ -51,7 +51,7 @@ export function AppShell({
   return (
     <div className={twMerge("min-h-screen bg-page", className)}>
       <header className="border-b border-royal/10 bg-white">
-        <div className="mm-header flex items-center gap-4 px-4 py-3 sm:px-6">
+        <div className="mm-header flex items-center gap-4 py-3">
           {logoSlot}
 
           <GlobalNav
@@ -93,7 +93,7 @@ export function AppShell({
 
       <LayoutShell
         variant="standard"
-        className="px-4 py-6 sm:px-6"
+        className="py-6 sm:py-6"
         aria-label={`${ROLE_LABELS[role]} content`}
       >
         {children}

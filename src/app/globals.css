@@ -644,14 +644,18 @@
 
 /* Standard product container: max 1440px */
 .mm-container-standard {
-  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-standard));
+  width: 100%;
+  max-width: var(--mm-layout-standard);
   margin-inline: auto;
+  padding-inline: var(--mm-layout-gutter);
 }
 
 /* Wide container: max 1800px for dashboards, tables, results */
 .mm-container-wide {
-  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-wide));
+  width: 100%;
+  max-width: var(--mm-layout-wide);
   margin-inline: auto;
+  padding-inline: var(--mm-layout-gutter);
 }
 
 /* Fluid container: available workspace width (Admin Portal, data-intensive screens) */
@@ -663,14 +667,18 @@
 
 /* Readable text column: 768-880px (~65-75ch) */
 .mm-prose {
-  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-prose-max));
+  width: 100%;
+  max-width: var(--mm-layout-prose-max);
   margin-inline: auto;
+  padding-inline: var(--mm-layout-gutter);
 }
 
 /* Shared header container: standard width */
 .mm-header {
-  width: min(100% - (var(--mm-layout-gutter) * 2), var(--mm-layout-standard));
+  width: 100%;
+  max-width: var(--mm-layout-standard);
   margin-inline: auto;
+  padding-inline: var(--mm-layout-gutter);
 }
 
 /* Responsive gutter overrides for container utilities */
@@ -680,13 +688,6 @@
   .mm-container-fluid,
   .mm-prose,
   .mm-header {
-    width: min(100% - (var(--mm-layout-gutter-tablet) * 2), var(--mm-layout-standard));
-    padding-inline: var(--mm-layout-gutter-tablet);
-  }
-  .mm-container-wide {
-    width: min(100% - (var(--mm-layout-gutter-tablet) * 2), var(--mm-layout-wide));
-  }
-  .mm-container-fluid {
     padding-inline: var(--mm-layout-gutter-tablet);
   }
 }
@@ -697,21 +698,7 @@
   .mm-container-fluid,
   .mm-prose,
   .mm-header {
-    width: min(100% - (var(--mm-layout-gutter-mobile) * 2), var(--mm-layout-standard));
     padding-inline: var(--mm-layout-gutter-mobile);
-  }
-  .mm-container-wide {
-    width: min(100% - (var(--mm-layout-gutter-mobile) * 2), var(--mm-layout-wide));
-  }
-  .mm-container-fluid {
-    padding-inline: var(--mm-layout-gutter-mobile);
-  }
-}
-
-/* Prevent horizontal scroll on product roots */
-@layer base {
-  html {
-    overflow-x: clip;
   }
 }
 

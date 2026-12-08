@@ -15,14 +15,14 @@ export function WritingPageShell({ children, back }: { children: ReactNode; back
   return (
     <div className="min-h-screen bg-page">
       <header className="border-b border-royal/8 bg-white">
-        <div className="mm-header flex items-center justify-between gap-4 px-4 py-3">
+        <div className="mm-header flex items-center justify-between gap-4 py-3">
           <Link href="/" aria-label="MindMosaic home" className="rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-royal/20">
             <MindMosaicLogo size="md" />
           </Link>
           {back}
         </div>
       </header>
-      <LayoutShell variant="standard" className="px-4 py-8">{children}</LayoutShell>
+      <LayoutShell variant="standard" className="py-8">{children}</LayoutShell>
     </div>
   );
 }

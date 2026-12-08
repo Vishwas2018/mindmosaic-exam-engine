@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { LayoutShell } from "@/components/layout/LayoutShell";
 import { isSingaporeMathsSampleAllowedFor } from "@/features/flags/singapore-maths-sample";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import type { StudentContext } from "@/features/student/require-student";
@@ -53,9 +54,9 @@ export function StudentPortalShell({
           <StudentTopBar breadcrumbLabel={breadcrumbLabel} hasActiveSession={shellData.hasActiveSession} showVihaan={showVihaan}
           showSingapore={showSingapore} />
 
-          <main id="main-content" className="mx-auto w-full max-w-[1192px] space-y-7 px-4 pt-6 pb-24 sm:px-8 sm:pt-8 lg:pb-16">
+          <LayoutShell variant="standard" className="space-y-7 pt-6 pb-24 sm:pt-8 lg:pb-16">
             {children}
-          </main>
+          </LayoutShell>
         </div>
       </div>
       <StudentBottomNav active={active} showVihaan={showVihaan}
