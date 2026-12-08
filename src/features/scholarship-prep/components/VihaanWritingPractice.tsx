@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Edit } from "lucide-react";
 
-import type { Question } from "@/schemas/question.schema";
+import type { CandidateQuestion } from "@/features/exam-engine/types";
 import type { WritingHistoryItem } from "@/server/writing/queries";
 
 const WRITING_MODES = [
@@ -16,7 +16,7 @@ const WRITING_MODES = [
   "creative",
 ] as const;
 
-function modeForQuestion(question: Question): string {
+function modeForQuestion(question: CandidateQuestion): string {
   const known = ["narrative", "persuasive", "descriptive", "expository", "informative", "creative"];
   for (const tag of question.metadata.tags) {
     if (known.includes(tag)) return tag;
@@ -33,9 +33,9 @@ export function VihaanWritingPractice({
   writingHistory = [],
   onStartWritingPrompt,
 }: {
-  writingPrompts?: readonly Question[];
+  writingPrompts?: readonly CandidateQuestion[];
   writingHistory?: readonly WritingHistoryItem[];
-  onStartWritingPrompt?: (question: Question, minutes: number) => void;
+  onStartWritingPrompt?: (question: CandidateQuestion, minutes: number) => void;
 }) {
   const [selectedMode, setSelectedMode] = useState<string>("all");
 

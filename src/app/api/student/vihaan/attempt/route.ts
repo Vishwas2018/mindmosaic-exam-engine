@@ -2,8 +2,13 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { checkOrigin } from "@/features/auth/require-origin";
-import { buildExamResult } from "@/features/exam-engine/scoring";
+import { buildExamResult, type ExamResult } from "@/features/exam-engine/scoring";
 import type { ExamResponses } from "@/features/exam-engine/types";
+import { getVihaanSolutionsRecord } from "@/features/scholarship-prep/content/questions/vihaan-pilot-questions";
+import type {
+  VihaanAttemptReview,
+  VihaanAttemptScoredResponse,
+} from "@/features/scholarship-prep/lib/attempt-contract";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
@@ -38,6 +43,7 @@ const attemptRequestSchema = z.object({
   responses: z.record(z.string(), z.unknown()).default({}),
   startedAt: z.number().int().positive().optional(),
   submittedAt: z.number().int().positive().optional(),
+  submissionReason: z.enum(["user_submitted", "timer_expired"]).optional().default("user_submitted"),
 });
 
 function toSessionSubject(subject: string): string {
@@ -122,16 +128,30 @@ export async function POST(request: Request): Promise<NextResponse> {
       ? parsed.data.startedAt
       : submittedAt - 60_000;
 
-  let result;
+  let result: ExamResult;
   try {
     result = buildExamResult(selectedQuestions, parsed.data.responses as ExamResponses, {
       startedAt,
       submittedAt,
-      submissionReason: "user_submitted",
+      submissionReason: parsed.data.submissionReason,
     });
   } catch {
     return NextResponse.json({ error: "invalid_responses" }, { status: 400 });
   }
+
+  /*
+   * The browser holds no answer keys, explanations or worked solutions while a session is open (the
+   * pages send answer-free questions). Review material for exactly the submitted questions is returned
+   * only here, after scoring, and also when saving fails so the student still sees their results.
+   */
+  const review: VihaanAttemptReview = {
+    questions: selectedQuestions,
+    solutionsById: getVihaanSolutionsRecord(selectedQuestions),
+  };
+  const scored = (
+    body: Omit<VihaanAttemptScoredResponse, "result" | "review">,
+    status = 200,
+  ) => NextResponse.json({ ...body, result, review } satisfies VihaanAttemptScoredResponse, { status });
 
   const sessionConfig = {
     examStyle: "scholarship_style" as const,
@@ -166,10 +186,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (sessionError?.code === "MM002") {
       return NextResponse.json({ error: "students_only" }, { status: 403 });
     }
-    return NextResponse.json(
-      { persisted: false, error: sessionError?.message ?? "session_create_failed" },
-      { status: 500 },
-    );
+    return scored({ persisted: false, error: sessionError?.message ?? "session_create_failed" }, 500);
   }
 
   const { attemptId, error: attemptError } = await recordLegacyExamAttempt({
@@ -180,10 +197,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   });
 
   if (attemptError || !attemptId) {
-    return NextResponse.json(
-      { persisted: false, sessionId, error: attemptError?.message ?? "attempt_record_failed" },
-      { status: 500 },
-    );
+    return scored({ persisted: false, sessionId, error: attemptError?.message ?? "attempt_record_failed" }, 500);
   }
 
   // Persist non-empty writing responses into writing_attempts so linked parents
@@ -211,11 +225,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
   }
 
-  return NextResponse.json({
+  return scored({
     persisted: true,
     sessionId,
     attemptId,
     writingAttemptIds,
-    result,
   });
 }

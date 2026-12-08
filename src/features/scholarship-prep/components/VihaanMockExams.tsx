@@ -115,9 +115,9 @@ export function VihaanMockExams({
         )}
 
         <p className="text-sm text-mm-muted">
-          Four 30-minute objective sections plus a 15-minute written expression task drawn only
-          from the {reservedCount}-question quarantined mock bank. Practise individual timed sections
-          or sit the full 161-question timed paper.
+          {reservedCount === 0
+            ? "When unseen papers are ready: four 30-minute objective sections plus a 15-minute written expression task, sat section by section or as the full 161-question timed paper."
+            : `Four 30-minute objective sections plus a 15-minute written expression task drawn only from the ${reservedCount}-question quarantined mock bank. Practise individual timed sections or sit the full 161-question timed paper.`}
         </p>
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-mm-tint/30 p-4">
@@ -151,8 +151,9 @@ export function VihaanMockExams({
               <div>
                 <h3 className="text-sm font-bold text-ink">{section.title}</h3>
                 <p className="mt-1 text-xs text-mm-muted">
-                  {section.questions} reserved unseen {section.questions === 1 ? "task" : "questions"} ·{" "}
-                  {section.minutes}-minute timer
+                  {reservedCount === 0
+                    ? `${section.questions} ${section.questions === 1 ? "task" : "questions"} · ${section.minutes}-minute timer · not available yet`
+                    : `${section.questions} reserved unseen ${section.questions === 1 ? "task" : "questions"} · ${section.minutes}-minute timer`}
                 </p>
               </div>
               <button

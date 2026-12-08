@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { toCandidateQuestions } from "@/features/exam-engine/types";
 import { VihaanDashboard } from "@/features/scholarship-prep/components/VihaanDashboard";
-import { getVihaanSolutionsRecord } from "@/features/scholarship-prep/content/questions/vihaan-pilot-questions";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import { StudentPortalShell } from "@/features/student/components/StudentPortalShell";
 import { fetchStudentPortalShellData } from "@/features/student/components/student-portal-shell-data";
 import { requireStudent } from "@/features/student/require-student";
 import { createClient } from "@/lib/supabase/server";
 import {
-  getVihaanApprovedBank,
   getVihaanMockPool,
   getVihaanPracticePool,
   loadVihaanParentOutcomes,
@@ -39,10 +38,10 @@ export default async function VihaanScholarshipPrepPage({
   const resolvedParams = searchParams ? await searchParams : {};
   const includeSyntheticE2e = resolvedParams.e2e === "1";
 
-  const practiceQuestions = getVihaanPracticePool(student.userId);
-  const mockQuestions = getVihaanMockPool(student.userId);
-  const allApproved = getVihaanApprovedBank(student.userId);
-  const solutionsById = getVihaanSolutionsRecord(allApproved);
+  // Answer-free questions only: answer keys, explanations and worked solutions reach the browser
+  // solely in the submit response, for the questions actually attempted.
+  const practiceQuestions = toCandidateQuestions(getVihaanPracticePool(student.userId));
+  const mockQuestions = toCandidateQuestions(getVihaanMockPool(student.userId));
   const supabase = await createClient();
   const outcomes = await loadVihaanParentOutcomes(supabase, student.userId, 200, {
     includeSyntheticE2e,
@@ -68,7 +67,6 @@ export default async function VihaanScholarshipPrepPage({
         shellData={shellData}
         questions={practiceQuestions}
         mockQuestions={mockQuestions}
-        solutionsById={solutionsById}
         outcomes={outcomes}
         writingHistory={writingHistory}
         isSyntheticE2e={includeSyntheticE2e}

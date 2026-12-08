@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 import { assertLocalSupabaseEnvironment } from "./e2e/fixtures/environment-guard";
 import { e2eEnv } from "./e2e/fixtures/env";
+import { VIHAAN_E2E_ALLOWLIST } from "./e2e/fixtures/vihaan-identities";
 
 /*
  * Fails fast, before spending a build/start cycle, if `.env.e2e.local`
@@ -60,6 +61,12 @@ export default defineConfig({
       // preview gate (src/features/writing/preview-gate.ts): there is no
       // approved writing task yet, and this suite runs a production build.
       WRITING_PREVIEW_ENABLED: "1",
+      /*
+       * Vihaan Scholarship Prep allows the local backend without an opt-in, but access still needs the
+       * account allowlist. Only the fixed-id fixtures in e2e/fixtures/vihaan-identities.ts are on it, so
+       * every other fixture stays refused (e2e/auth/vihaan-scholarship-prep.spec.ts checks that too).
+       */
+      VISHAAN_SCHOLARSHIP_PREP_ALLOWED_USER_IDS: VIHAAN_E2E_ALLOWLIST,
       /*
        * No Singapore Maths variable needed: this suite runs off-Vercel
        * against the local Supabase instance above, which is the isolated

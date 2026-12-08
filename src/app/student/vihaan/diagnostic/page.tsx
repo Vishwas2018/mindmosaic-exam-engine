@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { toCandidateQuestions } from "@/features/exam-engine/types";
 import { VihaanDiagnosticExamRunner } from "@/features/scholarship-prep/components/DiagnosticExamRunner";
-import { getVihaanSolutionsRecord } from "@/features/scholarship-prep/content/questions/vihaan-pilot-questions";
+import { vihaanSnapshotStorageKey } from "@/features/scholarship-prep/lib/session-snapshot";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import { StudentPortalShell } from "@/features/student/components/StudentPortalShell";
 import { fetchStudentPortalShellData } from "@/features/student/components/student-portal-shell-data";
@@ -32,8 +33,8 @@ export default async function DiagnosticPage({
   const resolvedParams = searchParams ? await searchParams : {};
   const isSyntheticE2e = resolvedParams.e2e === "1";
 
-  const approvedQuestions = getVihaanDiagnosticQuestions(student.userId);
-  const solutionsById = getVihaanSolutionsRecord(approvedQuestions);
+  // Answer-free questions only; the submit response carries the review material.
+  const approvedQuestions = toCandidateQuestions(getVihaanDiagnosticQuestions(student.userId));
 
   return (
     <StudentPortalShell
@@ -45,9 +46,10 @@ export default async function DiagnosticPage({
       <VihaanDiagnosticExamRunner
         questions={approvedQuestions}
         subject="mixed"
-        solutionsById={solutionsById}
+        attemptMode="diagnostic"
+        sessionKey="vihaan-diagnostic"
+        storageKey={vihaanSnapshotStorageKey(student.userId, "diagnostic")}
         isSyntheticE2e={isSyntheticE2e}
-        persistToServer
       />
     </StudentPortalShell>
   );

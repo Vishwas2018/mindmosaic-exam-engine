@@ -2,7 +2,8 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { buildExamResult } from "@/features/exam-engine/scoring";
+import { buildExamResult, type SubmissionReason } from "@/features/exam-engine/scoring";
+import { toCandidateQuestions, type ExamResponses } from "@/features/exam-engine/types";
 import { useExamStore } from "@/features/exam-engine/state";
 import { VihaanDiagnosticExamRunner } from "@/features/scholarship-prep/components/DiagnosticExamRunner";
 import { VihaanDashboard } from "@/features/scholarship-prep/components/VihaanDashboard";
@@ -50,6 +51,46 @@ function asPublishedFixture(questions: readonly Question[]): Question[] {
     ...question,
     status: "published" as const,
   }));
+}
+
+/**
+ * Stands in for POST /api/student/vihaan/attempt: scores with the real buildExamResult over the full
+ * authored questions (which only the server holds) and returns the review material, exactly as the
+ * route does. Captures each request body so tests can assert what the browser sent.
+ */
+function mockAttemptServer(
+  authored: readonly Question[],
+  options: { persisted?: boolean; status?: number } = {},
+) {
+  const bodies: Record<string, unknown>[] = [];
+  const byId = new Map(authored.map((q) => [q.id, q]));
+  const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+    const body = JSON.parse(String(init?.body)) as {
+      questionIds: string[];
+      responses: ExamResponses;
+      startedAt: number;
+      submittedAt: number;
+      submissionReason?: SubmissionReason;
+    };
+    bodies.push(body as unknown as Record<string, unknown>);
+    const selected = body.questionIds.map((id) => byId.get(id)!);
+    const result = buildExamResult(selected, body.responses, {
+      startedAt: body.startedAt,
+      submittedAt: body.submittedAt,
+      submissionReason: body.submissionReason ?? "user_submitted",
+    });
+    const persisted = options.persisted ?? true;
+    return new Response(
+      JSON.stringify({
+        persisted,
+        ...(persisted ? { sessionId: "sess-1", attemptId: "att-1" } : { error: "Exam writes are not configured." }),
+        result,
+        review: { questions: selected, solutionsById: getVihaanSolutionsRecord(selected) },
+      }),
+      { status: options.status ?? (persisted ? 200 : 500), headers: { "Content-Type": "application/json" } },
+    );
+  });
+  return { spy, bodies };
 }
 
 describe("Reconciled canonical pilot bank + diagnostic + parent progress reporting", () => {
@@ -112,21 +153,25 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
     const user = userEvent.setup();
     const publishedFixture = asPublishedFixture([MATH_QUESTIONS[0]!, MATH_QUESTIONS[1]!]);
     const onComplete = vi.fn();
+    const server = mockAttemptServer(publishedFixture);
+
+    // The browser receives answer-free questions only; scoring happens on the (mocked) server.
+    const clientQuestions = toCandidateQuestions(publishedFixture);
+    expect(clientQuestions).toHaveLength(2);
+    expect(clientQuestions.every((q) => !("answerKey" in q) && !("explanation" in q))).toBe(true);
 
     render(
       <VihaanDiagnosticExamRunner
-        questions={publishedFixture}
+        questions={clientQuestions}
         subject="numeracy"
         onComplete={onComplete}
       />,
     );
 
     expect(screen.queryByTestId("diagnostic-empty-state")).not.toBeInTheDocument();
-    expect(useExamStore.getState().status).toBe("in_progress");
-
-    const clientQuestions = useExamStore.getState().questions;
-    expect(clientQuestions).toHaveLength(2);
-    expect(clientQuestions.every((q) => !("answerKey" in q))).toBe(true);
+    await screen.findByText(/club has 84 badges/i);
+    // Nothing answer-revealing is on screen before submission.
+    expect(screen.queryByText(/One quarter of 84 is 21, leaving 63/i)).not.toBeInTheDocument();
 
     const answerStep = async (questionId: string) => {
       if (questionId === "vihaan-p01-m01") {
@@ -146,15 +191,20 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
     await answerStep(clientQuestions[1]!.id);
     await user.click(screen.getByRole("button", { name: "Submit Exam" }));
 
-    const results = screen.getByTestId("diagnostic-results");
+    const results = await screen.findByTestId("diagnostic-results");
     expect(results).toBeInTheDocument();
     expect(within(results).getByText("Diagnostic Results")).toBeInTheDocument();
     expect(within(results).getByText("50% accuracy")).toBeInTheDocument();
     expect(within(results).getAllByText("Correct")).toHaveLength(2);
     expect(within(results).getByText("Incorrect")).toBeInTheDocument();
+    // The explanation and the worked solution both arrive with the server's review, after submission.
+    const explanationMatches = within(results).getAllByText(/One quarter of 84 is 21, leaving 63/i);
     expect(
-      within(results).getByText(/One quarter of 84 is 21, leaving 63/i),
-    ).toBeInTheDocument();
+      explanationMatches.some((el) => !el.closest('[data-testid^="vihaan-worked-solution-"]')),
+    ).toBe(true);
+    expect(within(results).getByTestId("vihaan-worked-solution-vihaan-p01-m01")).toHaveTextContent(
+      /One quarter of 84 is 21/i,
+    );
 
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(onComplete).toHaveBeenCalledWith(
@@ -164,6 +214,8 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
         accuracy: 50,
       }),
     );
+    expect(server.bodies).toHaveLength(1);
+    expect(JSON.stringify(server.bodies[0])).not.toMatch(/answerKey|explanation/);
   });
 
   it("renders honest empty state on VihaanParentDashboard when zero outcomes exist", () => {
@@ -313,24 +365,10 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
 
   it("renders worked solutions, 1–5 writing rubric, and persistence status after submission", async () => {
     const user = userEvent.setup();
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(JSON.stringify({ persisted: true, sessionId: "sess-1", attemptId: "att-1" }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
-    );
-
     const mixedFixture = asPublishedFixture([MATH_QUESTIONS[0]!, WE_QUESTIONS[0]!]);
-    const solutionsById = getVihaanSolutionsRecord(mixedFixture);
+    const { spy: fetchSpy } = mockAttemptServer(mixedFixture);
 
-    render(
-      <VihaanDiagnosticExamRunner
-        questions={mixedFixture}
-        subject="mixed"
-        solutionsById={solutionsById}
-        persistToServer
-      />,
-    );
+    render(<VihaanDiagnosticExamRunner questions={toCandidateQuestions(mixedFixture)} subject="mixed" />);
 
     const answerCurrentQuestion = async () => {
       const textbox = screen.queryByRole("textbox");
@@ -385,8 +423,7 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
           interests: [],
           weeklyGoalMinutes: 360,
         }}
-        questions={verified.questions}
-        solutionsById={getVihaanSolutionsRecord(verified.questions)}
+        questions={toCandidateQuestions(verified.questions)}
         outcomes={[]}
       />,
     );
@@ -558,9 +595,8 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
           interests: [],
           weeklyGoalMinutes: 360,
         }}
-        questions={practicePool}
-        mockQuestions={mockPool}
-        solutionsById={getVihaanSolutionsRecord(fullBank)}
+        questions={toCandidateQuestions(practicePool)}
+        mockQuestions={toCandidateQuestions(mockPool)}
         outcomes={[]}
         writingHistory={[]}
       />,
@@ -576,6 +612,8 @@ describe("Reconciled canonical pilot bank + diagnostic + parent progress reporti
     // No unseen mock paper exists while the exposed set is practice-only: every mock start is disabled.
     expect(screen.getByTestId("mock-start-full")).toBeDisabled();
     expect(screen.getByTestId("mock-start-numeracy")).toBeDisabled();
+    // With no unseen pool the copy must not claim reserved or "0-question" papers exist.
+    expect(screen.getByTestId("vihaan-mock-exams")).not.toHaveTextContent(/0-question|reserved unseen/i);
     void user;
   }, 20_000);
 });

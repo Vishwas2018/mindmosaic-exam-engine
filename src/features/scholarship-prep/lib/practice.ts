@@ -1,6 +1,12 @@
 import type { Question } from "@/schemas/question.schema";
 
 /**
+ * The fields practice selection reads. Both full authored questions (server) and answer-free
+ * candidate questions (browser) satisfy it, so selection never needs an answer key.
+ */
+export type PracticeSelectable = Pick<Question, "id" | "status" | "examStyle" | "metadata" | "stimulus">;
+
+/**
  * Persisted DEV E2E verification sittings from PR #133 verification.
  * Excluded from Vihaan's genuine student/parent progress metrics without
  * deleting audit/database records.
@@ -73,11 +79,11 @@ function shuffleWithRandom<T>(items: T[], random: () => number): T[] {
 /** Pure planning only. Callers must supply the canonical server-gated bank.
  * This does not admit content, create sessions, accept client scores or persist attempts.
  */
-export function selectPractice(
-  approvedBank: readonly Question[],
+export function selectPractice<Q extends PracticeSelectable>(
+  approvedBank: readonly Q[],
   count: number,
   options: { subject?: string; weakTopics?: readonly string[]; random?: () => number } = {},
-): Question[] {
+): Q[] {
   if (!Number.isInteger(count) || count < 1) return [];
   const pool = approvedBank.filter(
     (q) =>
@@ -93,16 +99,16 @@ export function selectPractice(
 }
 
 /**
- * Adaptive practice selector across the 334 non-mock items:
- * 1) Strictly excludes the 166 reserved mock-exam items.
+ * Adaptive practice selector across the practice pool:
+ * 1) Strictly excludes reserved mock-exam items (none while EXPOSED_MOCK_ITEMS_PRACTICE_ONLY).
  * 2) Prioritizes unseen questions first, then previously incorrect questions,
  *    and previously correct questions last (minimal repetition).
  * 3) Calibrates difficulty mix (`easy` / `medium` / `challenging`) using
  *    rolling subject accuracy (< 60% Foundation, 60–80% Standard, > 80% Stretch).
  * 4) Keeps shared Reading Comprehension passages grouped together when selecting.
  */
-export function selectAdaptivePractice(
-  approvedBank: readonly Question[],
+export function selectAdaptivePractice<Q extends PracticeSelectable>(
+  approvedBank: readonly Q[],
   count: number,
   options: {
     subject?: string;
@@ -112,7 +118,7 @@ export function selectAdaptivePractice(
     excludeIds?: ReadonlySet<string>;
     random?: () => number;
   } = {},
-): Question[] {
+): Q[] {
   if (!Number.isInteger(count) || count < 1) return [];
   const random = options.random ?? Math.random;
   const canonicalFilter = options.subject ? canonicalizeSubject(options.subject) : undefined;
@@ -167,7 +173,7 @@ export function selectAdaptivePractice(
     (q) => lastStatusById.has(q.id) && lastStatusById.get(q.id) !== "incorrect",
   );
 
-  const sortTier = (tier: Question[]): Question[] => {
+  const sortTier = (tier: Q[]): Q[] => {
     const shuffled = shuffleWithRandom(tier, random);
     shuffled.sort(
       (a, b) =>
@@ -184,9 +190,9 @@ export function selectAdaptivePractice(
 
   // For shared reading passages, pull sibling questions from the same passage together when possible.
   if (canonicalFilter === "reading") {
-    const picked: Question[] = [];
+    const picked: Q[] = [];
     const seenIds = new Set<string>();
-    const byPassage = new Map<string, Question[]>();
+    const byPassage = new Map<string, Q[]>();
     for (const q of unique) {
       const title = q.stimulus?.title ?? q.id;
       const list = byPassage.get(title) ?? [];
@@ -224,11 +230,11 @@ export type MockExamSectionKey =
 /**
  * Selects questions strictly from the 166 reserved unseen Mock Examination pool.
  */
-export function selectMockExamQuestions(
-  approvedBank: readonly Question[],
+export function selectMockExamQuestions<Q extends PracticeSelectable>(
+  approvedBank: readonly Q[],
   section: MockExamSectionKey,
   outcomes: readonly RecordedOutcome[] = [],
-): Question[] {
+): Q[] {
   const reserved = approvedBank
     .filter(
       (q) =>
@@ -238,10 +244,10 @@ export function selectMockExamQuestions(
     )
     .sort((a, b) => a.id.localeCompare(b.id));
 
-  const pickSection = (subject: string, limit: number): Question[] =>
+  const pickSection = (subject: string, limit: number): Q[] =>
     reserved.filter((q) => q.metadata.subject === subject).slice(0, limit);
 
-  const pickWritingPrompt = (): Question[] => {
+  const pickWritingPrompt = (): Q[] => {
     const seenIds = new Set(outcomes.map((o) => o.questionId));
     const writingPool = reserved.filter((q) => q.metadata.subject === "writing");
     const unseen = writingPool.find((q) => !seenIds.has(q.id));

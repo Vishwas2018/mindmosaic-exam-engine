@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 import type { StudentContext } from "@/features/student/require-student";
 import type { StudentPortalShellData } from "@/features/student/components/student-portal-shell-data";
-import type { Question } from "@/schemas/question.schema";
+import type { CandidateQuestion } from "@/features/exam-engine/types";
 import type { WritingHistoryItem } from "@/server/writing/queries";
 import { type VihaanConceptLesson } from "../content/concept-lessons";
 import {
@@ -14,8 +14,15 @@ import {
   selectMockExamQuestions,
   type MockExamSectionKey,
   type RecordedOutcome,
-  type VihaanSolutionDetail,
 } from "../lib/practice";
+import {
+  clearVihaanSnapshot,
+  countAnsweredInSnapshot,
+  readVihaanSnapshot,
+  snapshotRemainingSeconds,
+  vihaanSnapshotStorageKey,
+  type VihaanSessionSnapshot,
+} from "../lib/session-snapshot";
 import { buildStudyPlan, recommendNextFocus, type StudyPlanDay } from "../lib/study-plan";
 import { VihaanDiagnosticExamRunner } from "./DiagnosticExamRunner";
 import { VihaanConceptLearning } from "./VihaanConceptLearning";
@@ -38,28 +45,89 @@ interface ActiveSessionConfig {
   readonly subject: string;
   readonly attemptMode: "practice" | "sectional" | "mock" | "writing";
   readonly durationMinutes?: number;
-  readonly questions: readonly Question[];
+  readonly questions: readonly CandidateQuestion[];
 }
+
+/* Stable empty defaults: a fresh `[]` per render would re-run every memo and effect keyed on these. */
+const NO_QUESTIONS: readonly CandidateQuestion[] = [];
+const NO_OUTCOMES: readonly RecordedOutcome[] = [];
+const NO_WRITING_HISTORY: readonly WritingHistoryItem[] = [];
+
+type DashboardAttemptMode = ActiveSessionConfig["attemptMode"];
+const DASHBOARD_ATTEMPT_MODES: ReadonlySet<string> = new Set<DashboardAttemptMode>([
+  "practice",
+  "sectional",
+  "mock",
+  "writing",
+]);
 
 export function VihaanDashboard({
   student,
-  questions = [],
-  mockQuestions = [],
-  solutionsById = {},
-  outcomes = [],
-  writingHistory = [],
+  questions = NO_QUESTIONS,
+  mockQuestions = NO_QUESTIONS,
+  outcomes = NO_OUTCOMES,
+  writingHistory = NO_WRITING_HISTORY,
   isSyntheticE2e = false,
 }: {
   student: StudentContext;
   shellData?: StudentPortalShellData;
-  questions?: readonly Question[];
-  mockQuestions?: readonly Question[];
-  solutionsById?: Readonly<Record<string, VihaanSolutionDetail>>;
+  /** Answer-free practice questions; scoring and review material come from the server on submit. */
+  questions?: readonly CandidateQuestion[];
+  mockQuestions?: readonly CandidateQuestion[];
   outcomes?: readonly RecordedOutcome[];
   writingHistory?: readonly WritingHistoryItem[];
   isSyntheticE2e?: boolean;
 }) {
   const [activeSession, setActiveSession] = useState<ActiveSessionConfig | null>(null);
+  const storageKey = vihaanSnapshotStorageKey(student.userId, "dashboard");
+  const [savedSession, setSavedSession] = useState<{
+    readonly snapshot: VihaanSessionSnapshot;
+    readonly questions: readonly CandidateQuestion[];
+  } | null>(null);
+
+  /*
+   * An unfinished session autosaved in this browser (refresh, closed tab, "Save & exit") is offered for
+   * resume. It is only offered when every one of its questions is still in the bank this page served.
+   */
+  const refreshSavedSession = useCallback(() => {
+    const snapshot = readVihaanSnapshot(storageKey);
+    if (!snapshot || !DASHBOARD_ATTEMPT_MODES.has(snapshot.attemptMode)) {
+      setSavedSession(null);
+      return;
+    }
+    const byId = new Map([...questions, ...mockQuestions].map((q) => [q.id, q]));
+    const resolved = snapshot.questionIds.map((id) => byId.get(id));
+    if (resolved.some((q) => q === undefined)) {
+      clearVihaanSnapshot(storageKey);
+      setSavedSession(null);
+      return;
+    }
+    setSavedSession({ snapshot, questions: resolved as CandidateQuestion[] });
+  }, [storageKey, questions, mockQuestions]);
+
+  useEffect(() => {
+    // Browser storage is only readable after mount; the server render never shows the prompt.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    refreshSavedSession();
+  }, [refreshSavedSession]);
+
+  function resumeSavedSession() {
+    if (!savedSession) return;
+    const { snapshot } = savedSession;
+    setActiveSession({
+      key: snapshot.sessionKey,
+      title: snapshot.title,
+      subject: snapshot.subject,
+      attemptMode: snapshot.attemptMode as DashboardAttemptMode,
+      durationMinutes: snapshot.durationMinutes,
+      questions: savedSession.questions,
+    });
+  }
+
+  function discardSavedSession() {
+    clearVihaanSnapshot(storageKey);
+    setSavedSession(null);
+  }
   const summary = useMemo(() => buildVihaanParentSummary(outcomes), [outcomes]);
   const plan = useMemo(
     () => buildStudyPlan(summary.weakSubjects, summary.weakTopics),
@@ -222,7 +290,7 @@ export function VihaanDashboard({
     });
   }
 
-  function handleStartWritingPrompt(prompt: Question, minutes: number) {
+  function handleStartWritingPrompt(prompt: CandidateQuestion, minutes: number) {
     setActiveSession({
       key: nextSessionKey(`writing-${prompt.id}`),
       title: "Timed Writing Practice",
@@ -244,9 +312,12 @@ export function VihaanDashboard({
           attemptMode={activeSession.attemptMode}
           durationMinutes={activeSession.durationMinutes}
           isSyntheticE2e={isSyntheticE2e}
-          solutionsById={solutionsById}
-          persistToServer
-          onExit={() => setActiveSession(null)}
+          sessionKey={activeSession.key}
+          storageKey={storageKey}
+          onExit={() => {
+            setActiveSession(null);
+            refreshSavedSession();
+          }}
         />
       </div>
     );
@@ -270,6 +341,51 @@ export function VihaanDashboard({
           </span>
         )}
       </div>
+
+      {savedSession && (
+        <section
+          data-testid="vihaan-resume-banner"
+          aria-labelledby="vihaan-resume-heading"
+          className="rounded-2xl border border-primary/30 bg-mm-tint/40 p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="vihaan-resume-heading" className="text-base font-bold text-ink">
+                Unfinished session: {savedSession.snapshot.title}
+              </h2>
+              <p className="mt-1 text-sm text-mm-muted">
+                {countAnsweredInSnapshot(savedSession.snapshot)} of{" "}
+                {savedSession.snapshot.questionIds.length} answered
+                {(() => {
+                  const left = snapshotRemainingSeconds(savedSession.snapshot);
+                  if (left === null) return ".";
+                  if (left === 0) return ". Time is up: resuming submits your saved answers.";
+                  return `, about ${Math.max(1, Math.round(left / 60))} min left on the timer (it kept running).`;
+                })()}{" "}
+                Starting a different session replaces it.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-testid="vihaan-resume-session"
+                onClick={resumeSavedSession}
+                className="rounded-btn border border-primary bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:opacity-95"
+              >
+                Resume
+              </button>
+              <button
+                type="button"
+                data-testid="vihaan-discard-session"
+                onClick={discardSavedSession}
+                className="rounded-btn border border-mm-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-mm-page"
+              >
+                Discard
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="rounded-2xl border border-mm-line bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

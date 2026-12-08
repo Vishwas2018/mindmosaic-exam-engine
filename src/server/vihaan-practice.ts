@@ -62,9 +62,11 @@ export function getVihaanApprovedBank(
 }
 
 /**
- * Returns the verified published questions (334 less any withdrawn) eligible for daily adaptive
- * practice, concept drills, diagnostic, writing practice, and timed sectional
- * drills. Includes the 166 publicly exposed former mock items (practice-only, see EXPOSED_MOCK_ITEMS_PRACTICE_ONLY).
+ * Returns the verified published questions eligible for daily adaptive practice, concept drills,
+ * writing practice and timed sectional drills: the whole served bank (500 less any withdrawn) while
+ * EXPOSED_MOCK_ITEMS_PRACTICE_ONLY keeps the 166 publicly exposed former mock items in practice.
+ * Full authored questions: callers must strip them with toCandidateQuestions before sending them to
+ * a browser.
  */
 export function getVihaanPracticePool(
   userId?: string | null,
@@ -104,7 +106,7 @@ export function getVihaanDiagnosticQuestions(
 
 /**
  * Planning seam: returns `[]` unless an allowlisted `userId` with an active
- * DEV environment flag is passed. Excludes all 166 reserved mock-exam items.
+ * DEV environment flag is passed. Excludes reserved mock-exam items (none while they are practice-only).
  */
 export function getVihaanPracticePlan(
   count: number,
