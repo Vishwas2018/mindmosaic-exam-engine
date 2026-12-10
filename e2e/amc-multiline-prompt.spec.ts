@@ -7,12 +7,10 @@ import { expect, test } from "@playwright/test";
  * clues ran together into one paragraph with inline bullets (before:
  * `white-space: normal`, a single line of innerText).
  *
- * The fix keeps line breaks for `amc_style` only. The test uses clearly
- * synthetic demonstration text on /showcase, never a real or unpublished
- * question. 63 NAPLAN-style and ICAS-style prompts in the served banks
- * already contain line breaks and display collapsed today; the control card
- * pins that this change leaves them exactly as they were, so any later
- * decision to change them is made deliberately and reviewed on its own.
+ * The fix first applied to `amc_style` only. It now applies to every exam
+ * style: 63 NAPLAN-style and ICAS-style prompts were also running together.
+ * The test uses clearly synthetic demonstration text on /showcase, never a
+ * real or unpublished question.
  */
 const viewports = [
   { name: "desktop", size: { width: 1280, height: 800 } },
@@ -57,11 +55,12 @@ for (const { name, size } of viewports) {
       expect(box!.x + box!.width).toBeLessThanOrEqual(size.width);
     });
 
-    test("leaves naplan_style prompts exactly as they were", async ({ page }) => {
+    test("keeps each line on its own line for naplan_style too", async ({ page }) => {
       const legend = page.getByTestId("prompt-layout-naplan_style").locator("fieldset legend");
       await expect(legend).toContainText("Demonstration only");
-      await expect(legend).toHaveCSS("white-space", "normal");
-      expect(await legend.innerText()).not.toContain("\n");
+      await expect(legend).toHaveCSS("white-space", "pre-line");
+      const lines = (await legend.innerText()).split("\n").map((line) => line.trim()).filter(Boolean);
+      expect(lines.filter((line) => line.startsWith("•"))).toEqual(DEMO_LINES);
     });
   });
 }
