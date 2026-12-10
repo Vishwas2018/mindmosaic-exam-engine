@@ -1,7 +1,7 @@
 "use client";
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
-import { toDomId } from "./renderer-utils";
+import { toDomId, promptLayoutClass } from "./renderer-utils";
 
 export function StructuredResponseRenderer({
   question,
@@ -34,7 +34,7 @@ export function StructuredResponseRenderer({
 
   return (
     <fieldset className="space-y-5" disabled={disabled}>
-      <legend className="text-lg font-semibold text-ink">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-ink ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       {question.instructions ? (
         <p className="text-sm text-muted">{question.instructions}</p>
       ) : null}

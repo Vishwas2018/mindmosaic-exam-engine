@@ -3,6 +3,7 @@ import "./lib/allow-server-only.mts";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { CONTENT_HOLDS } from "@/features/content-governance/content-holds";
 import { AMC_EXCLUDED_FROM_REVIEW, loadAmcReviewTargets } from "./lib/amc-review-sources.mjs";
 import { publishedExamBank } from "@/content/questions/practice-bank";
 import {
@@ -70,6 +71,10 @@ if (command === "queue") {
     throw new Error("Reviewer full name must be explicitly supplied (in packet or via --reviewer).");
   }
 
+  if (Object.hasOwn(CONTENT_HOLDS, packet.questionId)) {
+    throw new Error(`${packet.questionId} is on hold (${CONTENT_HOLDS[packet.questionId]}); revise it before approval.`);
+  }
+
   const result = await validateSingleApproval({
     row: {
       questionId: packet.questionId,
@@ -121,7 +126,7 @@ if (command === "queue") {
     reviewerFullName: reviewer.trim(),
     questionBank: [...publishedExamBank, ...draftTargets.filter((target) => !authoredIds.has(target.question.id)).map((target) => target.question)],
     writingPrompts: await loadWritingDraftSubjects(),
-    excludedReviewIds: new Set(Object.keys(AMC_EXCLUDED_FROM_REVIEW)),
+    excludedReviewIds: new Set([...Object.keys(AMC_EXCLUDED_FROM_REVIEW), ...Object.keys(CONTENT_HOLDS)]),
     reviewSourceResolver: async (question) => {
       const target = draftTargets.find((entry) => entry.question.id === question.id);
       if (!target) return getSourceManifestForQuestion(question);

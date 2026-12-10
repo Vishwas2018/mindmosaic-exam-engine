@@ -1488,13 +1488,13 @@ export const grade3IcasScience = defineQuestions([
     examStyle: "icas_style",
     status: "published",
     origin: "original_seed",
-    prompt: "Some children notice that a park full of litter has far fewer birds than a clean park nearby. They say that dropping litter in a park can harm the animals that live there. Is this a sensible conclusion from what they saw?",
+    prompt: "Some children notice that a park full of litter has far fewer birds than a clean park nearby. They say, 'The litter must be the reason.' Does looking at just two parks prove that they are right?",
     visuals: [],
     answerKey: {
       kind: "boolean",
-      value: true,
+      value: false,
     },
-    explanation: "The children compared two parks and saw fewer birds where there was more litter. That is a sensible reason to think litter can harm the animals, because rubbish can poison or trap them or drive them away. It is a fair conclusion drawn from what they observed.",
+    explanation: "Litter could be the reason, but two parks are not enough to prove it. The clean park might also have more trees, more food or fewer dogs. To find out, the children could compare many parks, or clean up one park and count the birds again.",
     metadata: {
       subject: "science",
       strand: "Earth & Beyond",

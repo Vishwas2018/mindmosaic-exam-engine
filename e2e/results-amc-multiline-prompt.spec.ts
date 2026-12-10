@@ -16,7 +16,7 @@ import { expectNoHorizontalOverflow, startExamSession } from "./helpers/screen-h
  * The guest session route is mocked and serves only the synthetic demonstration
  * questions from the showcase prompt-layout fixtures, which carry the same text
  * under `amc_style` and `naplan_style`. No real or unpublished question is
- * involved. The NAPLAN card is the control: it must stay exactly as before.
+ * involved. Both must keep their authored line breaks.
  */
 const [amcQuestion, naplanQuestion] = showcasePromptLayoutQuestions;
 
@@ -77,15 +77,15 @@ for (const { name, size } of viewports) {
       await expectNoHorizontalOverflow(page);
     });
 
-    test("leaves the naplan_style prompt with the same text exactly as before", async ({ page }) => {
+    test("shows the naplan_style prompt on separate lines too", async ({ page }) => {
       test.setTimeout(90_000);
       await reachResults(page, naplanQuestion, "naplan_style", "numeracy");
 
       /* Ten copies of one question are drawn; any one shows the behaviour. */
       const prompt = page.locator('[data-testid^="review-prompt-"]').first();
       await expect(prompt).toContainText("Demonstration only");
-      await expect(prompt).toHaveCSS("white-space", "normal");
-      expect(await prompt.innerText()).not.toContain("\n");
+      await expect(prompt).toHaveCSS("white-space", "pre-line");
+      expect(await prompt.innerText()).toContain("\n");
     });
 
     test("has no serious or critical accessibility violations", async ({ page }) => {

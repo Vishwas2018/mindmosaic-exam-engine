@@ -4,7 +4,7 @@ import { ClipboardCheck } from "lucide-react";
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { countWords, toDomId } from "./renderer-utils";
+import { countWords, toDomId, promptLayoutClass } from "./renderer-utils";
 
 export function EssayRenderer({
   question,
@@ -30,7 +30,7 @@ export function EssayRenderer({
 
   return (
     <div className="space-y-4">
-      <label htmlFor={inputId} className="block text-lg font-semibold text-slate-900">
+      <label htmlFor={inputId} className={`block text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>
         {question.prompt}
       </label>
       {question.instructions ? (

@@ -81,7 +81,7 @@ export const grade5IcasEnglish = defineQuestions([
     instructions: "Think about what 'commence' means, then write a synonym.",
     answerKey: {
       kind: "text",
-      acceptableAnswers: ["begin", "start"],
+      acceptableAnswers: ["begin", "start", "initiate", "launch", "open"],
       caseSensitive: false,
       trimWhitespace: true,
     },

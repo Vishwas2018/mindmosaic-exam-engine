@@ -1020,7 +1020,7 @@ export const grade3IcasSpelling = defineQuestions([
     examStyle: "icas_style",
     status: "published",
     origin: "original_seed",
-    prompt: "Which spelling is correct? After they finished lunch, ___ went outside to play.",
+    prompt: "Which spelling is correct? My cousins said ___ would meet us at the park.",
     options: [
       { id: "opt-thay", text: "thay" },
       { id: "opt-thei", text: "thei" },

@@ -2,7 +2,7 @@
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { OPTION_LETTERS, optionLetterClasses, toDomId } from "./renderer-utils";
+import { OPTION_LETTERS, optionLetterClasses, toDomId, promptLayoutClass } from "./renderer-utils";
 
 export function MultipleSelectRenderer({
   question,
@@ -28,7 +28,7 @@ export function MultipleSelectRenderer({
 
   return (
     <fieldset className="space-y-4" disabled={disabled} aria-describedby={instructionsId}>
-      <legend className="text-lg font-semibold text-ink">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-ink ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       <p className="text-sm text-muted">Select all correct answers.</p>
       {question.instructions ? (
         <p id={instructionsId} className="text-sm text-muted">

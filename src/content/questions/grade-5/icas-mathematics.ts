@@ -1708,7 +1708,7 @@ export const grade5IcasMathematics = defineQuestions([
     examStyle: "icas_style",
     status: "published",
     origin: "original_seed",
-    prompt: "Place each statement with the number it uniquely describes.",
+    prompt: "Place one statement on each number so that all four statements are true.",
     interaction: {
       type: "drag_drop",
       items: [
@@ -1733,7 +1733,7 @@ export const grade5IcasMathematics = defineQuestions([
         "item-4": "zone-4",
       },
     },
-    explanation: "Thirteen is prime, 18 is a multiple of 6, 25 is 5², and 49 has factors 1, 7 and 49.",
+    explanation: "Thirteen is the only prime number and 18 is the only multiple of 6. Both 25 and 49 have exactly three factors, but only 25 equals 5 squared, so 25 takes that statement. That leaves 49, whose factors are 1, 7 and 49.",
     metadata: {
       subject: "numeracy",
       strand: "Number & Arithmetic",

@@ -2,6 +2,7 @@ import "server-only";
 
 import { questionBank } from "@/content/questions/question-bank";
 import { publishedExamBank } from "@/content/questions/practice-bank";
+import { CONTENT_HOLDS } from "@/features/content-governance/content-holds";
 import {
   PROGRAMME_PUBLICATION_MODES,
   selectServedQuestions,
@@ -68,6 +69,11 @@ export function isPublicationGateEnforced(): boolean {
  */
 export const WITHDRAWN_QUESTION_IDS: ReadonlySet<string> = new Set(["man-544d2533ffb571a742b0c691"]);
 
+/** Withdrawn after approval, or held before it (content-holds.ts): neither is ever allocated by an enforced build. */
+function isWithheld(questionId: string): boolean {
+  return WITHDRAWN_QUESTION_IDS.has(questionId) || Object.hasOwn(CONTENT_HOLDS, questionId);
+}
+
 function servedBank(): readonly AuthoringQuestion[] {
   if (servedBankCache) return servedBankCache;
   const report = getPublicationEligibility();
@@ -100,10 +106,10 @@ const allocatableCache = new Map<ExamBankId, readonly AuthoringQuestion[]>();
  */
 export function getExamBank(bankId: ExamBankId): readonly AuthoringQuestion[] {
   const bank = resolutionBank(bankId);
-  if (!isPublicationGateEnforced() || !bank.some((question) => WITHDRAWN_QUESTION_IDS.has(question.id))) return bank;
+  if (!isPublicationGateEnforced() || !bank.some((question) => isWithheld(question.id))) return bank;
   let cached = allocatableCache.get(bankId);
   if (!cached) {
-    cached = Object.freeze(bank.filter((question) => !WITHDRAWN_QUESTION_IDS.has(question.id)));
+    cached = Object.freeze(bank.filter((question) => !isWithheld(question.id)));
     allocatableCache.set(bankId, cached);
   }
   return cached;

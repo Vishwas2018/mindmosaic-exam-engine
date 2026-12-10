@@ -5,7 +5,7 @@ import type { DragEvent } from "react";
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { toDomId } from "./renderer-utils";
+import { toDomId, promptLayoutClass } from "./renderer-utils";
 
 /*
  * A custom MIME type, rather than "text/plain", so a drop handler can
@@ -104,7 +104,7 @@ export function DragDropRenderer({
 
   return (
     <fieldset className="space-y-5" disabled={disabled} aria-describedby={instructionsId}>
-      <legend className="text-lg font-semibold text-slate-900">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       <p className="text-sm text-slate-600">
         Drag each item into a zone, or use the “Place in” menu for each item.
       </p>

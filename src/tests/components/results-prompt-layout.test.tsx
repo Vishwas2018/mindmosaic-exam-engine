@@ -69,11 +69,10 @@ describe("results page: question prompt line breaks", () => {
     expect(prompt.textContent).toContain("\n");
   });
 
-  it("leaves a naplan_style prompt with the same text exactly as before", () => {
+  it("keeps them for a naplan_style prompt too", () => {
     renderResults();
     const prompt = screen.getByTestId(`review-prompt-${naplanQuestion.id}`);
-    expect(prompt).not.toHaveClass("whitespace-pre-line");
-    expect(prompt.className).toBe("mt-4 text-base font-semibold leading-7 text-plum-dark");
+    expect(prompt).toHaveClass("whitespace-pre-line");
     expect(prompt.textContent).toBe(naplanQuestion.prompt);
   });
 

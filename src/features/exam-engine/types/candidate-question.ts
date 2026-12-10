@@ -1,3 +1,5 @@
+import { presentOptionOrder } from "./option-order";
+
 import type { AnswerKind, MediaAsset, Question } from "@/schemas/question.schema";
 
 export type CandidateMediaAsset = Pick<
@@ -92,7 +94,7 @@ export function toCandidateQuestion(
   question: AuthoringQuestion,
   options?: { confidenceMode?: boolean },
 ): CandidateQuestion {
-  const { answerKey, explanation, media, ...rest } = question;
+  const { answerKey, explanation, media, ...rest } = presentOptionOrder(question);
   const manual = answerKey.kind === "manual" ? answerKey : undefined;
   return {
     ...rest,
