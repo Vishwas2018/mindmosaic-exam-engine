@@ -7,6 +7,10 @@
  * build. Factory-published items have sealed manifests, so the correction is a
  * governed revision (`questions:revise`), after which the entry here is deleted.
  * A signed item is never listed here; withdraw one in `exam-bank.ts` instead.
+ *
+ * Disposition, 2026-12-11: all 134 are retired in place. The seven curated batches
+ * replace the 102 reading and language items with new original questions, and the
+ * numeracy papers fill without the other 32, so no revision is planned.
  */
 export const CONTENT_HOLDS: Readonly<Record<string, string>> = Object.freeze({
   // More than one defensible answer, or a correct answer is marked wrong.

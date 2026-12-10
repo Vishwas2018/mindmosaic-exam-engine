@@ -1,0 +1,2496 @@
+{
+  "batchMeta": {
+    "batch": "naplan-y5-language-b01",
+    "programme": "naplan-y5-language",
+    "generatedBy": "codex",
+    "generatedAt": "2026-12-11",
+    "reviewStatus": "ready_for_final_review",
+    "auditedBy": "claude",
+    "auditVerdict": "pass",
+    "auditNotes": "",
+    "provenanceNote": ""
+  },
+  "questions": [
+    {
+      "id": "naplan-y5-language-b01-001",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nTwo snails left shiny trails across the WOODDEN step.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "wooden"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Start with ‘wood’, which has two o’s and one d. Add ‘en’ to describe what the step is made of.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Vowel pairs",
+        "skill": "Spell the vowel pair in a familiar word",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "vowel pairs"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-002",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nI put a folded towel BEHIN the door to stop it banging.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "behind"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Say ‘be-hind’ slowly and listen to the end of the second part. It finishes with the d sound, so write ‘behind’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Word endings",
+        "skill": "Check the final consonant in a familiar word",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "word endings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-003",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe kitten tried to SKRATCH the ribbon off the parcel.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "scratch"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The starting sounds are s, k and r. In ‘scratch’, those sounds are written ‘scr’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Consonant blends",
+        "skill": "Spell a word beginning with a three-letter blend",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "consonant blends"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-004",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe scout rang a bell to WARNN us about the rising water.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "warn"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Think of ‘warning’ and take away ‘ing’. The base word ‘warn’ ends with one n.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Final consonants",
+        "skill": "Remove an extra consonant at the end of a word",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "final consonants"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-005",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nA GOST made from a sheet swung above the stage.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "ghost"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "In ‘ghost’, the h follows the g even though you cannot hear it. Picture ‘gh’ together at the start.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Silent letters",
+        "skill": "Recall a silent letter in a familiar word",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "silent letters"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-006",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nA loose FLOORBORD creaked under the rug.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "floorboard"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Split the word into ‘floor’ and ‘board’. Keep the ‘oa’ in ‘board’ when you put the two parts together.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Compound words",
+        "skill": "Combine two familiar words with their spellings intact",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "compound words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-007",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nWe set the wet clay tiles outside in the SUNSHYNE.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "sunshine"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Put ‘sun’ and ‘shine’ together. ‘Shine’ has the same ‘i’ and final ‘e’ pattern as ‘line’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Compound words",
+        "skill": "Preserve the vowel pattern in a compound word",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "compound words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-008",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe oval was too muddy, so we went STREIGHT to the hall.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "straight"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The long a sound in ‘straight’ is written ‘aigh’. Fit that whole group between ‘str’ and ‘t’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Vowel patterns",
+        "skill": "Recall the letter pattern for the long a sound",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "vowel patterns"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-009",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nI had a CHANSE to ring the bell at the end of the show.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "chance"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The last sound in ‘chance’ is written ‘ce’. Look for that same ending in ‘dance’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Soft c",
+        "skill": "Use c before e to spell the s sound",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "soft c"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-010",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe paper boat FLIPED over as soon as it touched the water.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "flipped"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "‘Flip’ ends in a short vowel sound followed by one p. Double the p before adding ‘ed’ to get ‘flipped’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Adding endings",
+        "skill": "Double a final consonant before adding ed",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "adding endings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-011",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe guide showed us a DIFRANCE between the two sets of animal tracks.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "difference"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Begin with ‘differ’, which has two f’s. Add ‘ence’ to spell the quiet ending in ‘difference’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Word families",
+        "skill": "Build a word using its base and a less obvious ending",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "spelling",
+          "word families"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-012",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nMy brother held his BRETH as he tried to thread the needle.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "breath"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "‘Breath’ rhymes with ‘death’ and uses the same ‘ea’. When you say the word, those two letters make the short e sound.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Vowel teams",
+        "skill": "Spell a word with ea making the short e sound",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "vowel teams"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-013",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nAll the runners had to wait UNTILL the whistle blew.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "until"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Break ‘until’ into ‘un’ and ‘til’. It ends with one l, even though ‘till’ on its own has two.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Common word endings",
+        "skill": "Distinguish a final single l from a double l",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "common word endings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-014",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nDad was CAREFULL not to smudge the wet ink.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "careful"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Add ‘ful’ to ‘care’. The ending means ‘full of’, but it has only one l when you add it to the word.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Suffixes",
+        "skill": "Spell the suffix ful when it is added to a word",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "suffixes"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-015",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nAsha counted all the books to make sure NON were missing.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "none"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The sentence means ‘not one’. Write ‘none’ with a final e, even though it rhymes with ‘sun’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Common vowel patterns",
+        "skill": "Choose the spelling that means not one",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "common vowel patterns"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-016",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe council asked local people to vote on the PROPOZAL for a new bike path.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "proposal"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Start with ‘propose’, which uses an s for the z sound. Drop the final e before adding ‘al’ to form ‘proposal’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Word families",
+        "skill": "Keep the same letter for the z sound in related words",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "spelling",
+          "word families"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-017",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nWe could hear a faint WISPER from the back of the tent.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "whisper"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The first sound in ‘whisper’ may sound just like w. The spelling starts with ‘wh’, as in ‘when’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Consonant patterns",
+        "skill": "Recall the wh spelling at the start of a word",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "consonant patterns"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-018",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe BLOOMZ on our lemon tree smelled sweet.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "blooms"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The sentence is about more than one flower. Start with ‘bloom’ and add s, even though the ending sounds like z.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Plural endings",
+        "skill": "Spell a plural ending that sounds like z",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "spelling",
+          "plural endings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-019",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nOnly one person could fit through the NAROW gap between the stacks of boxes.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "narrow"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Picture the ‘rr’ in ‘narrow’. The same ‘rrow’ spelling is at the end of ‘arrow’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Double consonants",
+        "skill": "Recall the double consonant in a familiar adjective",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "double consonants"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-020",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nLuca felt NERVUS before the class performed its play.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "nervous"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Begin with ‘nerv’, then write ‘ous’. The o is hard to hear, but it belongs in the ending of ‘nervous’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Adjective endings",
+        "skill": "Spell the unstressed ending ous",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "adjective endings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-021",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nIn the kayak race, I FINNALY passed the floating marker.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "finally"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Start with ‘final’, which has one n and ends in l. Add ‘ly’ so the two l’s sit together in ‘finally’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Suffixes and base words",
+        "skill": "Keep the base word intact when adding ly",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "spelling",
+          "suffixes and base words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-022",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nAfter we put the stools away, the room looked much TIDYER.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "tidier"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "To compare with ‘tidy’, swap its y for i before adding ‘er’. That gives ‘tidier’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Comparative endings",
+        "skill": "Change final y to i before adding er",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "comparative endings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-023",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nKim read the CAPSHUN below the photo of the old ferry.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "caption"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Break the word into ‘cap’ and ‘tion’. The ‘tion’ ending sounds like ‘shun’, just as it does in ‘action’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Sound patterns",
+        "skill": "Recognise tion as a spelling of the shun sound",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "sound patterns"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-024",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nThe mechanic MEZURED the gap with a ruler.",
+      "options": [],
+      "visuals": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "Correct spelling: ",
+          ""
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Corrected word"
+          }
+        ]
+      },
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "measured"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Start with ‘measure’. It has ‘ea’ for the short e sound and uses s for the soft sound in the middle. The word already ends in e, so add just d.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Word families",
+        "skill": "Preserve the unusual sound spelling when forming a past tense",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "spelling",
+          "word families"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-025",
+      "type": "short_answer",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Type the correct spelling of the word in capitals.\n\nWe watched the water DISSAPEAR down a crack in the rock.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "text",
+        "acceptableAnswers": [
+          "disappear"
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "The word starts with ‘dis’, meaning the action is reversed. Add ‘appear’ with its two p’s to get ‘disappear’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Spelling",
+        "topic": "Prefixes and base words",
+        "skill": "Keep double p when adding the prefix dis",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "spelling",
+          "prefixes and base words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-026",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word tells what the crab did?\n\nThe tiny crab shuffled sideways into a crack.",
+      "options": [
+        {
+          "id": "a",
+          "text": "sideways"
+        },
+        {
+          "id": "b",
+          "text": "shuffled"
+        },
+        {
+          "id": "c",
+          "text": "tiny"
+        },
+        {
+          "id": "d",
+          "text": "crack"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Ask what the crab did. ‘Shuffled’ names its action, while ‘sideways’ tells the direction of that action.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Action words",
+        "skill": "Identify the word that names an action",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "grammar",
+          "action words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-027",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\n\nThe two sprinklers _____ on the oval now.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is"
+        },
+        {
+          "id": "b",
+          "text": "am"
+        },
+        {
+          "id": "c",
+          "text": "be"
+        },
+        {
+          "id": "d",
+          "text": "are"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Count what the sentence is about. There are two sprinklers, so use ‘are’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Verb agreement",
+        "skill": "Match a verb to a plural subject",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "grammar",
+          "verb agreement"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-028",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\n\nYesterday, the largest wave _____ the remains of our sandcastle into the sea.",
+      "options": [
+        {
+          "id": "a",
+          "text": "swept"
+        },
+        {
+          "id": "b",
+          "text": "sweep"
+        },
+        {
+          "id": "c",
+          "text": "sweeps"
+        },
+        {
+          "id": "d",
+          "text": "sweeping"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "‘Yesterday’ places the action in the past. The past form of ‘sweep’ is ‘swept’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Irregular past tense",
+        "skill": "Choose the past tense of an irregular verb",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "irregular past tense"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-029",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word tells how the parcel was lowered?\n\nThe crew carefully lowered the heavy parcel onto the deck.",
+      "options": [
+        {
+          "id": "a",
+          "text": "lowered"
+        },
+        {
+          "id": "b",
+          "text": "heavy"
+        },
+        {
+          "id": "c",
+          "text": "carefully"
+        },
+        {
+          "id": "d",
+          "text": "deck"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Find the action ‘lowered’ and ask how it was done. ‘Carefully’ answers that question, while ‘heavy’ tells you about the parcel.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Words that describe actions",
+        "skill": "Identify an adverb that describes how something happens",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "words that describe actions"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-030",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word describes the gloves?\n\nSoft gloves protected Mina’s fingers from the cold.",
+      "options": [
+        {
+          "id": "a",
+          "text": "gloves"
+        },
+        {
+          "id": "b",
+          "text": "Soft"
+        },
+        {
+          "id": "c",
+          "text": "protected"
+        },
+        {
+          "id": "d",
+          "text": "cold"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Ask what the gloves were like. ‘Soft’ tells you how they felt.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Describing words",
+        "skill": "Identify an adjective that describes a thing",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "grammar",
+          "describing words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-031",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word joins the ideas to show why the map was hard to read?\n\nThe map was hard to read _____ the ink had smudged.",
+      "options": [
+        {
+          "id": "a",
+          "text": "because"
+        },
+        {
+          "id": "b",
+          "text": "although"
+        },
+        {
+          "id": "c",
+          "text": "unless"
+        },
+        {
+          "id": "d",
+          "text": "before"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "The smudged ink is the reason the map was hard to read. ‘Because’ introduces that reason.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Joining ideas",
+        "skill": "Select a word that introduces a cause",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "joining ideas"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-032",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\n\nThe row of yellow lockers _____ a good place to hang the banner.",
+      "options": [
+        {
+          "id": "a",
+          "text": "are"
+        },
+        {
+          "id": "b",
+          "text": "am"
+        },
+        {
+          "id": "c",
+          "text": "be"
+        },
+        {
+          "id": "d",
+          "text": "is"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Take out ‘of yellow lockers’ and read the sentence again. It is about one row, so use ‘is’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Verb agreement",
+        "skill": "Match a verb to the main noun in a longer subject",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "grammar",
+          "verb agreement"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-033",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the second sentence without repeating ‘the tadpoles’?\n\nNoah watched the tadpoles. _____ darted under a leaf.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It"
+        },
+        {
+          "id": "b",
+          "text": "We"
+        },
+        {
+          "id": "c",
+          "text": "They"
+        },
+        {
+          "id": "d",
+          "text": "He"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "The second sentence is about the tadpoles. ‘They’ stands for more than one tadpole.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Pronouns",
+        "skill": "Replace a plural noun with the appropriate pronoun",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "pronouns"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-034",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\n\nRory stood _____ the two goalposts, with one post on either side.",
+      "options": [
+        {
+          "id": "a",
+          "text": "between"
+        },
+        {
+          "id": "b",
+          "text": "across"
+        },
+        {
+          "id": "c",
+          "text": "onto"
+        },
+        {
+          "id": "d",
+          "text": "towards"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "With one post on either side, Rory is in the space that separates them. Use ‘between’ for that position.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Position words",
+        "skill": "Choose the position word that fits two landmarks",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "grammar",
+          "position words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-035",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which pair of words makes a complete sentence when added after the comma?\n\nWhile the soup was heating, _____",
+      "options": [
+        {
+          "id": "a",
+          "text": "beside Jai."
+        },
+        {
+          "id": "b",
+          "text": "with care."
+        },
+        {
+          "id": "c",
+          "text": "very slowly."
+        },
+        {
+          "id": "d",
+          "text": "Jai waited."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "‘While the soup was heating’ tells you when something else happened. Add ‘Jai waited’ to say who did something and what they did.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Complete sentences",
+        "skill": "Finish a sentence that begins with a time clue",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "complete sentences"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-036",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which sentence makes it clear that Zuri wore the striped scarf?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wearing a striped scarf, Zuri’s aunt waved to her."
+        },
+        {
+          "id": "b",
+          "text": "Wearing a striped scarf, Zuri waved to her aunt."
+        },
+        {
+          "id": "c",
+          "text": "Zuri held a striped scarf as she waved to her aunt."
+        },
+        {
+          "id": "d",
+          "text": "Zuri waved to her aunt from beside a striped scarf."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "After ‘Wearing a striped scarf’, look for the person named straight after the comma. That person is wearing the scarf.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Describing the right person",
+        "skill": "Link an opening description to the person it describes",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "grammar",
+          "describing the right person"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-037",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\n\nThe umpire gave the score sheets to Hana and _____.",
+      "options": [
+        {
+          "id": "a",
+          "text": "I"
+        },
+        {
+          "id": "b",
+          "text": "my"
+        },
+        {
+          "id": "c",
+          "text": "me"
+        },
+        {
+          "id": "d",
+          "text": "mine"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Try the sentence without ‘Hana and’. You would say ‘gave the score sheets to me’, so keep ‘me’ when Hana is added back.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Pronouns after to",
+        "skill": "Choose the form of a pronoun after a position or direction word",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "pronouns after to"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-038",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which group of words tells when the screen went dark?\n\nAs the last note faded, the screen went dark at the back of the hall.",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the back of the hall"
+        },
+        {
+          "id": "b",
+          "text": "the screen went dark"
+        },
+        {
+          "id": "c",
+          "text": "As the last note faded"
+        },
+        {
+          "id": "d",
+          "text": "the back of the hall"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Ask what was happening at the moment the screen went dark. The opening words ‘As the last note faded’ give that time clue.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Time clues",
+        "skill": "Find the part of a sentence that tells when something happened",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "time clues"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-039",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\n\nThere were three _____ on the string.",
+      "options": [
+        {
+          "id": "a",
+          "text": "beads"
+        },
+        {
+          "id": "b",
+          "text": "bead"
+        },
+        {
+          "id": "c",
+          "text": "beading"
+        },
+        {
+          "id": "d",
+          "text": "beaded"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "‘Three’ tells you there is more than one bead. Add s to ‘bead’ to name them together.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Plural nouns",
+        "skill": "Choose the plural form of a regular noun",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "grammar",
+          "plural nouns"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-040",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The gates opened after the whistles went quiet. Which words complete the sentence with the same order of events?\n\nThe whistles _____ by the time the gates opened.",
+      "options": [
+        {
+          "id": "a",
+          "text": "were starting"
+        },
+        {
+          "id": "b",
+          "text": "had stopped"
+        },
+        {
+          "id": "c",
+          "text": "were sounding"
+        },
+        {
+          "id": "d",
+          "text": "have stopped"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Use ‘had stopped’ to show that the sound was already over when the gates opened. Both events are in the past, and the stopping happened first.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Order of past actions",
+        "skill": "Choose a verb form that shows one past action happened earlier",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "grammar",
+          "order of past actions"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-041",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which words complete the sentence?\n\nThe borrowed mat is wider _____ mat.",
+      "options": [
+        {
+          "id": "a",
+          "text": "then our"
+        },
+        {
+          "id": "b",
+          "text": "as our"
+        },
+        {
+          "id": "c",
+          "text": "of our"
+        },
+        {
+          "id": "d",
+          "text": "than our"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "‘Wider’ compares one mat with another. After ‘wider’, use ‘than’ to introduce the mat you are comparing it with.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Comparisons",
+        "skill": "Use than after a comparative adjective",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "comparisons"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-042",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Tahlia had three patches. She sewed two of them onto a bag. Which sentence makes it clear that only the two she sewed on were round?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the patches she sewed onto the bag were round."
+        },
+        {
+          "id": "b",
+          "text": "All three patches were round, and she sewed on two."
+        },
+        {
+          "id": "c",
+          "text": "The only round patch was the one she did not sew on."
+        },
+        {
+          "id": "d",
+          "text": "One of the two patches she sewed onto the bag was round."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Follow the words after ‘only’ to see which patches are being described. ‘The patches she sewed onto the bag’ limits ‘round’ to those two patches.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Limiting a description",
+        "skill": "Work out which things a description applies to",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "grammar",
+          "limiting a description"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-043",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word joins the ideas to show what Eli did because the corner was dark?\n\nThe corner was dark, _____ Eli switched on a lamp.",
+      "options": [
+        {
+          "id": "a",
+          "text": "or"
+        },
+        {
+          "id": "b",
+          "text": "but"
+        },
+        {
+          "id": "c",
+          "text": "so"
+        },
+        {
+          "id": "d",
+          "text": "until"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Switching on the lamp is what Eli did because the corner was dark. ‘So’ links the situation to his response.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Joining ideas",
+        "skill": "Choose a joining word that shows a result",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "grammar",
+          "joining ideas"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-044",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which sentence keeps the same meaning as this one?\n\nA gust of wind tipped the bucket over.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bucket tipped over after the gust had passed."
+        },
+        {
+          "id": "b",
+          "text": "The bucket was tipped over by a gust of wind."
+        },
+        {
+          "id": "c",
+          "text": "A gust blew as the bucket was being tipped over."
+        },
+        {
+          "id": "d",
+          "text": "The bucket tipped over before a gust of wind came."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Check what tipped the bucket over. ‘By a gust of wind’ still gives the cause when the sentence starts with the bucket.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Grammar",
+        "topic": "Who or what caused an action",
+        "skill": "Recognise the same action when the sentence begins with what it happened to",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "grammar",
+          "who or what caused an action"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-045",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which mark belongs at the very end of this direct question?\n\nHow many shells did you find under the jetty",
+      "options": [
+        {
+          "id": "a",
+          "text": "A full stop (.)"
+        },
+        {
+          "id": "b",
+          "text": "An exclamation mark (!)"
+        },
+        {
+          "id": "c",
+          "text": "A comma (,)"
+        },
+        {
+          "id": "d",
+          "text": "A question mark (?)"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Read the sentence as if you were saying it to someone. It asks for an answer, so finish it with a question mark.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "End marks",
+        "skill": "Use a question mark to end a direct question",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "punctuation",
+          "end marks"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-046",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which sentence uses capital letters correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In April, we took the train to Bendigo."
+        },
+        {
+          "id": "b",
+          "text": "In april, we took the train to Bendigo."
+        },
+        {
+          "id": "c",
+          "text": "In April, we took the Train to Bendigo."
+        },
+        {
+          "id": "d",
+          "text": "In April, we took the train to bendigo."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Month names and place names start with capital letters, so use a capital for ‘April’ and for ‘Bendigo’. ‘Train’ is an everyday name for a thing, so it stays lower-case here.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Capital letters",
+        "skill": "Capitalise the name of a month and a place",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "punctuation",
+          "capital letters"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-047",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which sentence uses commas correctly to separate the three foods?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For the picnic we packed, pears rolls and cheese."
+        },
+        {
+          "id": "b",
+          "text": "For the picnic we packed pears, rolls and cheese."
+        },
+        {
+          "id": "c",
+          "text": "For the picnic we packed pears rolls, and cheese."
+        },
+        {
+          "id": "d",
+          "text": "For the picnic we packed pears, rolls and, cheese."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Find the three foods first. The comma separates ‘pears’ from ‘rolls’, and ‘and’ introduces the last food in the list.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Commas in lists",
+        "skill": "Place a comma at the boundary between list items",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "punctuation",
+          "commas in lists"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-048",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Only one possum left footprints on the dusty railing. Which sentence uses an apostrophe correctly to show whose footprints they were?",
+      "options": [
+        {
+          "id": "a",
+          "text": "We spotted the possums’ footprints on the railing."
+        },
+        {
+          "id": "b",
+          "text": "We spotted the possums footprints on the railing."
+        },
+        {
+          "id": "c",
+          "text": "We spotted the possum’s footprints on the railing."
+        },
+        {
+          "id": "d",
+          "text": "We spotted the possum’s footprint’s on the railing."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Find the owner first. There is one possum, so add an apostrophe and s to ‘possum’. The word ‘footprints’ just means more than one footprint, so it needs no apostrophe.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Apostrophes for belonging",
+        "skill": "Place the apostrophe for one owner without marking an ordinary plural",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "punctuation",
+          "apostrophes for belonging"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-049",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which option splits this text into two complete sentences in the right place?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rope snapped as we hauled. It in we grabbed the spare."
+        },
+        {
+          "id": "b",
+          "text": "The rope snapped as we. Hauled it in we grabbed the spare."
+        },
+        {
+          "id": "c",
+          "text": "The rope snapped as we hauled it in we grabbed. The spare."
+        },
+        {
+          "id": "d",
+          "text": "The rope snapped as we hauled it in. We grabbed the spare."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Keep ‘as we hauled it in’ together with ‘The rope snapped’ because it tells when the rope snapped. The next complete idea begins with ‘We grabbed’.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Sentence boundaries",
+        "skill": "Find where one complete sentence ends and another begins",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "punctuation",
+          "sentence boundaries"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-050",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Otis warned someone about a puddle. Which sentence correctly marks his exact words?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Mind the puddle, Otis said.”"
+        },
+        {
+          "id": "b",
+          "text": "“Mind the puddle,” Otis said."
+        },
+        {
+          "id": "c",
+          "text": "“Mind the” puddle, Otis said."
+        },
+        {
+          "id": "d",
+          "text": "Mind the “puddle,” Otis said."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Put the opening speech mark before ‘Mind’ and the closing one after the comma that follows ‘puddle’. ‘Otis said’ tells us who spoke, so leave those words outside the speech marks.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Speech marks",
+        "skill": "Use speech marks to enclose exactly the words spoken",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "punctuation",
+          "speech marks"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-051",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which sentence uses an apostrophe correctly to shorten ‘could not’?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I couldn’t tie the knot with cold hands."
+        },
+        {
+          "id": "b",
+          "text": "I could’nt tie the knot with cold hands."
+        },
+        {
+          "id": "c",
+          "text": "I couldnt’ tie the knot with cold hands."
+        },
+        {
+          "id": "d",
+          "text": "I cou’ldnt tie the knot with cold hands."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Say ‘could not’ and compare it with the short form. The o in ‘not’ has been left out, so the apostrophe goes between the n and the t.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Apostrophes in short forms",
+        "skill": "Place an apostrophe where a letter has been left out",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "punctuation",
+          "apostrophes in short forms"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-language-b01-052",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Several dancers shared a bag of tap shoes. Which label correctly shows that the bag belongs to all the dancers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dancer’s bag"
+        },
+        {
+          "id": "b",
+          "text": "The dancers bag"
+        },
+        {
+          "id": "c",
+          "text": "The dancers’ bag"
+        },
+        {
+          "id": "d",
+          "text": "The dancers’s bag"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Start with ‘dancers’, because there is more than one owner. Since the plural already ends in s, put the apostrophe after that s.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Punctuation",
+        "topic": "Apostrophes for plural owners",
+        "skill": "Place an apostrophe after the s of a plural owner",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 70,
+        "tags": [
+          "punctuation",
+          "apostrophes for plural owners"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "batchSelfReport": {
+    "programme": "naplan-y5-language",
+    "batch": "b01",
+    "targetQuestionCount": 52,
+    "timeMinutes": 45,
+    "count": 52,
+    "singleOptionCount": 27,
+    "positionDistribution": {
+      "A": 7,
+      "B": 7,
+      "C": 7,
+      "D": 6
+    },
+    "keyLengthExtremeCount": 6,
+    "visualQuestionCount": 0,
+    "difficultyDistribution": {
+      "easy": 17,
+      "medium": 23,
+      "challenging": 12
+    },
+    "typeDistribution": {
+      "fill_blank": 12,
+      "short_answer": 13,
+      "multiple_choice": 27,
+      "multiple_select": 0,
+      "dropdown": 0,
+      "drag_drop": 0,
+      "ordering": 0
+    },
+    "equalOptionIssues": 0,
+    "unresolvedProblems": [],
+    "readBackVerified": true,
+    "machineGates": {
+      "schema": "pass",
+      "duplicates": "pass",
+      "answerPositionBalance": "pass"
+    },
+    "generatorModel": "codex",
+    "auditorModel": "claude",
+    "auditVerdict": "pass",
+    "reconcileRounds": 0
+  }
+}

@@ -1,0 +1,2809 @@
+{
+  "batchMeta": {
+    "batch": "icas-y5-science-b06",
+    "programme": "icas-y5-science",
+    "generatedBy": "codex",
+    "generatedAt": "2026-12-11",
+    "reviewStatus": "ready_for_final_review",
+    "auditedBy": "claude",
+    "auditVerdict": "pass",
+    "auditNotes": "",
+    "provenanceNote": ""
+  },
+  "questions": [
+    {
+      "id": "icas-y5-science-b06-001",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "At sunrise, the Sun comes into view over the ocean at a beach. Which movement brings the Sun into view each day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Moon travels around Earth"
+        },
+        {
+          "id": "b",
+          "text": "Earth travels around the Sun"
+        },
+        {
+          "id": "c",
+          "text": "Earth spins on its axis"
+        },
+        {
+          "id": "d",
+          "text": "The Sun spins on its axis"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Earth spins once in about a day. As the beach turns towards the Sun, the Sun comes into view above the horizon.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Day and night",
+        "skill": "Connect sunrise with Earth’s spin",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "day and night"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-002",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "During one low tide, Pia counted pied oystercatchers in two parts of a bay. How many more did she count on the sandflat than on the rocky shore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 birds"
+        },
+        {
+          "id": "b",
+          "text": "18 birds"
+        },
+        {
+          "id": "c",
+          "text": "24 birds"
+        },
+        {
+          "id": "d",
+          "text": "6 birds"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-002-1",
+          "type": "bar_chart",
+          "title": "Pied oystercatchers at low tide",
+          "altText": "Bar chart of pied oystercatcher counts: rocky shore 6, sandflat 18, mudflat 14.",
+          "data": {
+            "xAxisLabel": "Place",
+            "yAxisLabel": "Number of birds",
+            "labels": [
+              "Rocky shore",
+              "Sandflat",
+              "Mudflat"
+            ],
+            "values": [
+              6,
+              18,
+              14
+            ],
+            "maxValue": 20
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Read the two bars for the named places. Subtract the rocky shore count from the sandflat count: 18 − 6 = 12.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Interpreting",
+        "topic": "Shorebird counts",
+        "skill": "Compare two counts against a tally",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "shorebird counts"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-003",
+      "type": "matching",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Ari has some ice cubes, some water at room temperature and some air in a sealed balloon. Match each material to how it takes up space.",
+      "options": [],
+      "interaction": {
+        "type": "matching",
+        "sources": [
+          {
+            "id": "a",
+            "text": "Ice cubes"
+          },
+          {
+            "id": "b",
+            "text": "Water at room temperature"
+          },
+          {
+            "id": "c",
+            "text": "Air in the balloon"
+          }
+        ],
+        "targets": [
+          {
+            "id": "t-a",
+            "text": "Spreads to fill the whole container"
+          },
+          {
+            "id": "t-b",
+            "text": "Keeps its own shape"
+          },
+          {
+            "id": "t-c",
+            "text": "Takes the shape of the bottom of the container"
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "matching",
+        "pairs": [
+          {
+            "sourceId": "a",
+            "targetId": "t-b"
+          },
+          {
+            "sourceId": "b",
+            "targetId": "t-c"
+          },
+          {
+            "sourceId": "c",
+            "targetId": "t-a"
+          }
+        ]
+      },
+      "explanation": "A solid keeps its own shape. A liquid spreads to fit the bottom of its container, while a gas spreads throughout the space it has.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Natural & Processed Materials",
+        "topic": "States of matter",
+        "skill": "Use observable behaviour to identify states",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "states of matter"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-004",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "An echidna has strong front feet with long claws. Which task do these claws help the echidna do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lap up water"
+        },
+        {
+          "id": "b",
+          "text": "Smell nearby food"
+        },
+        {
+          "id": "c",
+          "text": "Grind up its food"
+        },
+        {
+          "id": "d",
+          "text": "Dig into the ground"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "The claws push into the soil and scrape it aside. This can help an echidna reach ants and other small animals it eats.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Life & Living",
+        "topic": "Animal features",
+        "skill": "Link a body feature to its use",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "animal features"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-005",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A pole stayed in the same spot all day. How did its shadow change from 10 am to noon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It became 50 cm longer"
+        },
+        {
+          "id": "b",
+          "text": "It became 50 cm shorter"
+        },
+        {
+          "id": "c",
+          "text": "It became 40 cm shorter"
+        },
+        {
+          "id": "d",
+          "text": "It stayed the same length"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-005-1",
+          "type": "line_graph",
+          "title": "A pole’s shadow",
+          "altText": "Line graph of shadow length: 8 am, 160 cm; 10 am, 90 cm; noon, 40 cm; 2 pm, 80 cm; 4 pm, 150 cm.",
+          "data": {
+            "xAxisLabel": "Time of day (24-hour clock)",
+            "yAxisLabel": "Shadow length (cm)",
+            "points": [
+              {
+                "x": 8,
+                "y": 160
+              },
+              {
+                "x": 10,
+                "y": 90
+              },
+              {
+                "x": 12,
+                "y": 40
+              },
+              {
+                "x": 14,
+                "y": 80
+              },
+              {
+                "x": 16,
+                "y": 150
+              }
+            ]
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Find the shadow length at each of the two times. It went from 90 cm at 10 am to 40 cm at noon, so it became shorter.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Shadows",
+        "skill": "Read how a shadow changes between two times",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "shadows"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-006",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A battery, a lamp and a closed switch are joined in one loop with wires. Which two actions would make the lamp go out? Think about each action on its own.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the switch"
+        },
+        {
+          "id": "b",
+          "text": "Turn the lamp so it points sideways, keeping both wires connected"
+        },
+        {
+          "id": "c",
+          "text": "Move the loop to a darker part of the room, keeping it connected"
+        },
+        {
+          "id": "d",
+          "text": "Disconnect one wire from the battery"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "a",
+          "d"
+        ]
+      },
+      "explanation": "The lamp needs a complete loop for electricity to flow. Opening the switch or pulling a wire free at one end makes a break in that loop.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Electrical circuits",
+        "skill": "Identify two ways to open a simple circuit",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "electrical circuits"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-007",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Noor needs a thin covering to keep splashed water off a paper name tag. Which sheet would stop liquid water passing through it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A sheet of blotting paper"
+        },
+        {
+          "id": "b",
+          "text": "A sheet of clear plastic"
+        },
+        {
+          "id": "c",
+          "text": "A sheet of paper towel"
+        },
+        {
+          "id": "d",
+          "text": "A sheet of newspaper"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Think about whether water can soak into or pass through each sheet. An unbroken plastic sheet keeps splashes on its surface.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Natural & Processed Materials",
+        "topic": "Waterproof materials",
+        "skill": "Use a material property to choose a covering",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "waterproof materials"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-008",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A class wants to compare how warm the water is at two spots in a creek. Which tool should they take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A spring scale"
+        },
+        {
+          "id": "b",
+          "text": "A tape measure"
+        },
+        {
+          "id": "c",
+          "text": "A measuring jug"
+        },
+        {
+          "id": "d",
+          "text": "A thermometer"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Choose a tool that gives the same kind of reading at both spots. A thermometer measures temperature, so its readings tell the class which spot was warmer.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Investigating",
+        "topic": "Measuring temperature",
+        "skill": "Choose a tool that measures the quantity being compared",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "measuring temperature"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-009",
+      "type": "true_false",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "True or false? The Moon can look bright at night because sunlight bounces off its surface.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "boolean",
+        "value": true
+      },
+      "explanation": "The Sun gives out light. Some sunlight hits the Moon and bounces towards Earth, where we can see it.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Moonlight",
+        "skill": "Distinguish reflected light from light made by an object",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "moonlight"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-010",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Four dry cloth squares of the same size were dipped into water and allowed to drip for the same time. Each was weighed before and after dipping. Which square soaked up the largest amount of water?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Square K"
+        },
+        {
+          "id": "b",
+          "text": "Square L"
+        },
+        {
+          "id": "c",
+          "text": "Square M"
+        },
+        {
+          "id": "d",
+          "text": "Square N"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-010-1",
+          "type": "table",
+          "title": "Cloth square measurements",
+          "altText": "Dry and wet masses in grams: K 12 and 22; L 9 and 23; M 16 and 26; N 11 and 19.",
+          "data": {
+            "headers": [
+              "Square",
+              "Dry mass (g)",
+              "Wet mass (g)"
+            ],
+            "rows": [
+              [
+                "K",
+                12,
+                22
+              ],
+              [
+                "L",
+                9,
+                23
+              ],
+              [
+                "M",
+                16,
+                26
+              ],
+              [
+                "N",
+                11,
+                19
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Compare how much heavier each square became. Square L gained 14 grams, more than any other square, so it held the most water.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Natural & Processed Materials",
+        "topic": "Water absorption",
+        "skill": "Compare how much water four cloth samples take up",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "water absorption"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-011",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Leni plucks a stretched rubber band. It makes a sound, and the sound stops when she gently touches the band. What did her touch stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The band warming up"
+        },
+        {
+          "id": "b",
+          "text": "The band changing colour"
+        },
+        {
+          "id": "c",
+          "text": "The band moving back and forth"
+        },
+        {
+          "id": "d",
+          "text": "The band carrying an electric current"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Watch a plucked band move back and forth. Touching it stops that movement, which is the vibration making the sound.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Sound",
+        "skill": "Connect a sound with movement at its source",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "sound"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-012",
+      "type": "number_entry",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A rain gauge was emptied after each reading. How much rain did it collect altogether on Tuesday and Wednesday?",
+      "options": [],
+      "instructions": "Write just the number of millimetres, without the unit.",
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-012-1",
+          "type": "table",
+          "title": "Rain gauge readings",
+          "altText": "Rain collected: Monday 9 mm, Tuesday 7 mm, Wednesday 13 mm, Thursday 3 mm.",
+          "data": {
+            "headers": [
+              "Day",
+              "Rain collected (mm)"
+            ],
+            "rows": [
+              [
+                "Monday",
+                9
+              ],
+              [
+                "Tuesday",
+                7
+              ],
+              [
+                "Wednesday",
+                13
+              ],
+              [
+                "Thursday",
+                3
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "number",
+        "value": 20,
+        "tolerance": 0,
+        "unit": "millimetres"
+      },
+      "explanation": "The gauge was emptied each day, so the readings show separate amounts. Add 7 and 13 to get 20 millimetres.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Rainfall",
+        "skill": "Combine rainfall readings from two days",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "rainfall"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-013",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The seeds of a native daisy are carried away by the wind. Which feature would help a seed stay in the air for longer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A thick, round shell"
+        },
+        {
+          "id": "b",
+          "text": "A large, fleshy coat"
+        },
+        {
+          "id": "c",
+          "text": "A broad, sticky base"
+        },
+        {
+          "id": "d",
+          "text": "A tuft of fine hairs"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Fine hairs catch the moving air and slow the seed’s fall. That gives the wind more time to carry the seed away from the plant.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Life & Living",
+        "topic": "Seed dispersal",
+        "skill": "Recognise a seed feature that helps it travel in air",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "seed dispersal"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-014",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The water in a bowl is cooling. Tully wants to use it while it is below 45 °C but still above 30 °C. At which recorded time could Tully use the water?",
+      "options": [
+        {
+          "id": "a",
+          "text": "After 6 minutes"
+        },
+        {
+          "id": "b",
+          "text": "After 2 minutes"
+        },
+        {
+          "id": "c",
+          "text": "After 8 minutes"
+        },
+        {
+          "id": "d",
+          "text": "After 10 minutes"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-014-1",
+          "type": "line_graph",
+          "title": "Water temperature during cooling",
+          "altText": "Line graph of water temperature: 0 min, 76 °C; 2 min, 59 °C; 4 min, 48 °C; 6 min, 39 °C; 8 min, 30 °C; 10 min, 26 °C.",
+          "data": {
+            "xAxisLabel": "Time (minutes)",
+            "yAxisLabel": "Water temperature (°C)",
+            "points": [
+              {
+                "x": 0,
+                "y": 76
+              },
+              {
+                "x": 2,
+                "y": 59
+              },
+              {
+                "x": 4,
+                "y": 48
+              },
+              {
+                "x": 6,
+                "y": 39
+              },
+              {
+                "x": 8,
+                "y": 30
+              },
+              {
+                "x": 10,
+                "y": 26
+              }
+            ]
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Check both limits against each reading. At 6 minutes the water is 39 °C, which is inside the range between 30 °C and 45 °C.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Interpreting",
+        "topic": "Cooling water",
+        "skill": "Use a graph to find a time inside a temperature range",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "cooling water"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-015",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A motion camera took photos at a banksia bush in two equal periods. The photos show visits by animals feeding on the flowers. Which animal made more visits before sunset than after sunset, and made more than 10 visits in all?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sugar glider"
+        },
+        {
+          "id": "b",
+          "text": "Flying fox"
+        },
+        {
+          "id": "c",
+          "text": "Honeyeater"
+        },
+        {
+          "id": "d",
+          "text": "Butterfly"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-015-1",
+          "type": "table",
+          "title": "Visits to banksia flowers",
+          "altText": "Visits before and after sunset: sugar glider 3 and 12; flying fox 2 and 11; honeyeater 9 and 3; butterfly 7 and 0.",
+          "data": {
+            "headers": [
+              "Animal",
+              "Before sunset",
+              "After sunset"
+            ],
+            "rows": [
+              [
+                "Sugar glider",
+                3,
+                12
+              ],
+              [
+                "Flying fox",
+                2,
+                11
+              ],
+              [
+                "Honeyeater",
+                9,
+                3
+              ],
+              [
+                "Butterfly",
+                7,
+                0
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "First keep the animals with a higher number before sunset. Of those, only the honeyeater has more than 10 visits in total: 9 + 3 = 12.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Life & Living",
+        "topic": "Animal feeding times",
+        "skill": "Combine animal observations to compare feeding activity",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "animal feeding times"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-016",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Josie rolled the same toy car from rest on each ramp and measured how far it travelled along the floor after leaving the ramp. The ramps were the same length. Which two pairs of ramps let her test how the ramp covering affects that distance, without also changing the starting height?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ramps A and B"
+        },
+        {
+          "id": "b",
+          "text": "Ramps B and D"
+        },
+        {
+          "id": "c",
+          "text": "Ramps C and D"
+        },
+        {
+          "id": "d",
+          "text": "Ramps A and C"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-016-1",
+          "type": "table",
+          "title": "Ramp setups",
+          "altText": "Ramp setups: A felt at 20 cm, B felt at 35 cm, C smooth card at 20 cm, D smooth card at 35 cm.",
+          "data": {
+            "headers": [
+              "Ramp",
+              "Covering",
+              "Starting height (cm)"
+            ],
+            "rows": [
+              [
+                "A",
+                "Felt",
+                20
+              ],
+              [
+                "B",
+                "Felt",
+                35
+              ],
+              [
+                "C",
+                "Smooth card",
+                20
+              ],
+              [
+                "D",
+                "Smooth card",
+                35
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "b",
+          "d"
+        ]
+      },
+      "explanation": "Look for two ramps with the same starting height and different coverings. A and C share one height, while B and D share another.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Investigating",
+        "topic": "Ramp tests",
+        "skill": "Find comparisons that change only the ramp surface",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "ramp tests"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-017",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The table gives sunrise and sunset times for four places on a summer day. Both times are on the local clock for each place. Which place had the longest time between sunrise and sunset?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Darwin"
+        },
+        {
+          "id": "b",
+          "text": "Brisbane"
+        },
+        {
+          "id": "c",
+          "text": "Sydney"
+        },
+        {
+          "id": "d",
+          "text": "Hobart"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-017-1",
+          "type": "table",
+          "title": "Sunrise and sunset",
+          "altText": "Sunrise and sunset: Darwin 6:00 am and 7:00 pm; Brisbane 5:00 am and 6:30 pm; Sydney 5:30 am and 8:00 pm; Hobart 5:30 am and 8:30 pm.",
+          "data": {
+            "headers": [
+              "Place",
+              "Sunrise",
+              "Sunset"
+            ],
+            "rows": [
+              [
+                "Darwin",
+                "6:00 am",
+                "7:00 pm"
+              ],
+              [
+                "Brisbane",
+                "5:00 am",
+                "6:30 pm"
+              ],
+              [
+                "Sydney",
+                "5:30 am",
+                "8:00 pm"
+              ],
+              [
+                "Hobart",
+                "5:30 am",
+                "8:30 pm"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Find the time from sunrise to sunset for each place. Hobart has 15 hours of daylight, the longest of the four.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Daylight duration",
+        "skill": "Compare elapsed daylight at different locations",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "daylight duration"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-018",
+      "type": "ordering",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Dried salt is mixed with sand in a dish. You want to collect the salt on its own in a clean dish. Put the four steps in order, starting with the dry mixture.",
+      "options": [],
+      "interaction": {
+        "type": "ordering",
+        "items": [
+          {
+            "id": "a",
+            "text": "Pour the filtered liquid into the clean dish"
+          },
+          {
+            "id": "b",
+            "text": "Stir the dry mixture into water until the salt dissolves"
+          },
+          {
+            "id": "c",
+            "text": "Leave the clean dish of liquid where the water can evaporate"
+          },
+          {
+            "id": "d",
+            "text": "Pour the wet mixture through a paper filter and catch the liquid"
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "ordering",
+        "optionIds": [
+          "b",
+          "d",
+          "a",
+          "c"
+        ]
+      },
+      "explanation": "Water dissolves the salt so it can pass through a paper filter, leaving the sand behind. Put the filtered liquid in the clean dish and let the water evaporate to leave the salt.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Natural & Processed Materials",
+        "topic": "Separating mixtures",
+        "skill": "Order steps for recovering dissolved salt from a mixture",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "separating mixtures"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-019",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Four equal cups of water were placed in a cool room with different wraps. Some water was warmer at the start. The class wants the wrap from the cup that lost the least heat, using the smallest temperature drop as its clue. Which wrap was it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wool felt"
+        },
+        {
+          "id": "b",
+          "text": "Cotton cloth"
+        },
+        {
+          "id": "c",
+          "text": "Foil sheet"
+        },
+        {
+          "id": "d",
+          "text": "Paper sleeve"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-019-1",
+          "type": "table",
+          "title": "Cup temperatures",
+          "altText": "Start and 15-minute temperatures in °C: wool felt 62 and 57; cotton cloth 69 and 61; foil sheet 66 and 54; paper sleeve 64 and 55.",
+          "data": {
+            "headers": [
+              "Wrap",
+              "Start (°C)",
+              "After 15 minutes (°C)"
+            ],
+            "rows": [
+              [
+                "Wool felt",
+                62,
+                57
+              ],
+              [
+                "Cotton cloth",
+                69,
+                61
+              ],
+              [
+                "Foil sheet",
+                66,
+                54
+              ],
+              [
+                "Paper sleeve",
+                64,
+                55
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Subtract the final temperature from the starting temperature for each cup. The wool felt cup cooled by 5 °C, less than the other cups.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Heat transfer",
+        "skill": "Compare temperatures across trials with different starting readings",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "heat transfer"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-020",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Three groups of silverbeet seedlings were grown for four weeks. Only the amount of water given to each group differed. Which conclusion do these results support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The largest amount gave the tallest seedlings on average"
+        },
+        {
+          "id": "b",
+          "text": "The middle amount gave the tallest seedlings on average"
+        },
+        {
+          "id": "c",
+          "text": "The smallest amount gave the tallest seedlings on average"
+        },
+        {
+          "id": "d",
+          "text": "The three amounts gave the same average seedling height"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-020-1",
+          "type": "table",
+          "title": "Silverbeet after four weeks",
+          "altText": "Daily water and average final height: 10 mL gave 6 cm; 20 mL gave 11 cm; 40 mL gave 8 cm.",
+          "data": {
+            "headers": [
+              "Water per seedling each day (mL)",
+              "Average final height (cm)"
+            ],
+            "rows": [
+              [
+                10,
+                6
+              ],
+              [
+                20,
+                11
+              ],
+              [
+                40,
+                8
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Compare the final heights for the amounts actually tested. The middle amount gave the greatest average height, but there are no results for amounts between the ones tested.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Predicting & Concluding",
+        "topic": "Watering seedlings",
+        "skill": "Distinguish what a trial supports from a claim it cannot test",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "watering seedlings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-021",
+      "type": "matching",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Match each change to the plant job it would most directly make harder.",
+      "options": [],
+      "interaction": {
+        "type": "matching",
+        "sources": [
+          {
+            "id": "a",
+            "text": "Most roots are cut off when a plant is pulled out"
+          },
+          {
+            "id": "b",
+            "text": "Most leaves are covered in thick dust"
+          },
+          {
+            "id": "c",
+            "text": "The main stem breaks and the plant flops down"
+          }
+        ],
+        "targets": [
+          {
+            "id": "t-a",
+            "text": "Holding the leaves up off the ground"
+          },
+          {
+            "id": "t-b",
+            "text": "Catching sunlight over a wide area"
+          },
+          {
+            "id": "t-c",
+            "text": "Taking in water from the soil"
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "matching",
+        "pairs": [
+          {
+            "sourceId": "a",
+            "targetId": "t-c"
+          },
+          {
+            "sourceId": "b",
+            "targetId": "t-b"
+          },
+          {
+            "sourceId": "c",
+            "targetId": "t-a"
+          }
+        ]
+      },
+      "explanation": "Roots take water in from the soil, leaves catch light to help make food, and the stem holds leaves up. Match each change to the job usually done by the damaged part.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Life & Living",
+        "topic": "Plant parts",
+        "skill": "Connect damaged plant parts with tasks they normally do",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "plant parts"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-022",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Two bar magnets hang from threads so they can swing freely. With their north ends facing, the magnets swing apart. Uma turns just one magnet end for end and holds both magnets still, then lets them swing. The ends are still close together. What will the magnets do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both swing away from each other"
+        },
+        {
+          "id": "b",
+          "text": "Both stay in the same position"
+        },
+        {
+          "id": "c",
+          "text": "Both swing towards each other"
+        },
+        {
+          "id": "d",
+          "text": "Both swing in the same direction"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Turning one magnet puts a south end next to a north end. Unlike poles pull towards each other, so the magnets first swing together.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Magnets",
+        "skill": "Predict how suspended magnets move when poles are changed",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "magnets"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-023",
+      "type": "number_entry",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A class tests a rubber-band-powered cart five times. A run counts as successful only if the cart travels at least 80 cm and stays between the two guide lines the whole way. How many runs are successful?",
+      "options": [],
+      "instructions": "Write just the number of runs, without the unit.",
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-023-1",
+          "type": "table",
+          "title": "Cart test results",
+          "altText": "Run results, distance and whether the cart stayed between the lines: 1, 80 cm yes; 2, 94 cm no; 3, 76 cm yes; 4, 88 cm yes; 5, 85 cm no.",
+          "data": {
+            "headers": [
+              "Run",
+              "Distance (cm)",
+              "Stayed between lines"
+            ],
+            "rows": [
+              [
+                1,
+                80,
+                "Yes"
+              ],
+              [
+                2,
+                94,
+                "No"
+              ],
+              [
+                3,
+                76,
+                "Yes"
+              ],
+              [
+                4,
+                88,
+                "Yes"
+              ],
+              [
+                5,
+                85,
+                "No"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "number",
+        "value": 2,
+        "tolerance": 0,
+        "unit": "runs"
+      },
+      "explanation": "Check both conditions in each row. Runs 1 and 4 reach at least 80 cm and stay between the lines, so there are 2 successful runs.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Investigating",
+        "topic": "Repeat measurements",
+        "skill": "Count trials that meet a test requirement",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "repeat measurements"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-024",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "On a rocky shore, a green marker sits just below a red marker. At low tide both markers are above the water. The tide rises until both are underwater. What happens as the tide rises?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the red marker goes underwater"
+        },
+        {
+          "id": "b",
+          "text": "The red marker goes underwater first"
+        },
+        {
+          "id": "c",
+          "text": "The markers go underwater together"
+        },
+        {
+          "id": "d",
+          "text": "The green marker goes underwater first"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Follow the rising water from the lower part of the shore upwards. It reaches the lower green marker before it reaches the higher red marker.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Tides",
+        "skill": "Use changes in water level to compare exposure on a shore",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "tides"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-025",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Matilda shines a torch straight at four sheets, one at a time. Each sheet is wider than the beam, and she looks for light on a white screen behind it. Which two sheets will let some torchlight pass through to the screen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clear plastic"
+        },
+        {
+          "id": "b",
+          "text": "Aluminium foil"
+        },
+        {
+          "id": "c",
+          "text": "Thin white tracing paper"
+        },
+        {
+          "id": "d",
+          "text": "Thick black card"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "a",
+          "c"
+        ]
+      },
+      "explanation": "Clear plastic lets light pass through easily, and thin white tracing paper lets some through and spreads it out. The foil and thick card block light from reaching the screen through the sheet.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Light passing through materials",
+        "skill": "Identify materials that let some light through",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "light passing through materials"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-026",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "To compare the cloudiness of four water samples, Sid lowered the same black-and-white disc in each one. He recorded the depth at which the disc first disappeared from view. All samples were tested under the same lighting. Which sample was clearest in this test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sample R"
+        },
+        {
+          "id": "b",
+          "text": "Sample Q"
+        },
+        {
+          "id": "c",
+          "text": "Sample P"
+        },
+        {
+          "id": "d",
+          "text": "Sample S"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-026-1",
+          "type": "bar_chart",
+          "title": "Disc visibility test",
+          "altText": "Bar chart of depths when the disc vanished: P 16 cm, Q 10 cm, R 24 cm, S 18 cm.",
+          "data": {
+            "xAxisLabel": "Water sample",
+            "yAxisLabel": "Depth when disc vanished (cm)",
+            "labels": [
+              "P",
+              "Q",
+              "R",
+              "S"
+            ],
+            "values": [
+              16,
+              10,
+              24,
+              18
+            ],
+            "maxValue": 30
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "In clearer water you can see the disc through a thicker layer of water. It stayed visible down to a greater depth in sample R than in any of the other samples.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Interpreting",
+        "topic": "Water clarity",
+        "skill": "Interpret a clarity test by comparing a measured distance",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "water clarity"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-027",
+      "type": "true_false",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A sealed bag contains two materials that are mixed without opening the bag. They form a gas and the bag puffs up. True or false? The gas makes the contents of the sealed bag gain mass.",
+      "options": [],
+      "visuals": [],
+      "answerKey": {
+        "kind": "boolean",
+        "value": false
+      },
+      "explanation": "The gas is made from some of the materials already inside. Since nothing comes in or goes out, the contents still have the same mass overall.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Natural & Processed Materials",
+        "topic": "Gases and mass",
+        "skill": "Account for gas produced inside a closed container",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "gases and mass"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-028",
+      "type": "ordering",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A chip breaks from a rock beside a fast stream. The stream carries it downstream into a still pond. Put the events in order, from the chip breaking off to the chip resting on the pond bottom.",
+      "options": [],
+      "interaction": {
+        "type": "ordering",
+        "items": [
+          {
+            "id": "a",
+            "text": "The chip reaches the still pond"
+          },
+          {
+            "id": "b",
+            "text": "The chip settles on the pond bottom"
+          },
+          {
+            "id": "c",
+            "text": "The chip breaks off the rock"
+          },
+          {
+            "id": "d",
+            "text": "The fast water carries the loose chip downstream"
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "ordering",
+        "optionIds": [
+          "c",
+          "d",
+          "a",
+          "b"
+        ]
+      },
+      "explanation": "The chip has to break free before the stream can carry it. When it reaches still water, the flow no longer keeps it moving and it settles.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Stream sediments",
+        "skill": "Trace sediment from rock to a deposit in still water",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "stream sediments"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-029",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A class left two dishes of water side by side under the same conditions for one afternoon. At the start of the test, dish P held 120 mL and dish Q held 160 mL. No water was spilled or added. The table shows the width of each dish and how much water it held at 3 pm. What do the results show about evaporation during the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More water evaporated from dish P"
+        },
+        {
+          "id": "b",
+          "text": "More water evaporated from dish Q"
+        },
+        {
+          "id": "c",
+          "text": "Both dishes lost the same amount of water"
+        },
+        {
+          "id": "d",
+          "text": "Neither dish lost any water"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-029-1",
+          "type": "table",
+          "title": "Dish measurements",
+          "altText": "Dish P was 12 cm wide and held 100 mL at 3 pm. Dish Q was 24 cm wide and held 110 mL at 3 pm.",
+          "data": {
+            "headers": [
+              "Dish",
+              "Width (cm)",
+              "Water at 3 pm (mL)"
+            ],
+            "rows": [
+              [
+                "P",
+                12,
+                100
+              ],
+              [
+                "Q",
+                24,
+                110
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Dish P lost 120 mL minus 100 mL, which is 20 mL. Dish Q lost 160 mL minus 110 mL, which is 50 mL. More water evaporated from the wider dish Q. It still had more water at 3 pm because it started with more.",
+      "rationales": {
+        "a": "Dish P had less water left at 3 pm, but it started with less and lost only 20 mL.",
+        "b": "Dish Q lost 50 mL, which is more than the 20 mL dish P lost.",
+        "c": "The amounts lost were different. Dish P lost 20 mL and dish Q lost 50 mL.",
+        "d": "Both dishes held less water at 3 pm than they did at the start."
+      },
+      "hint": "For each dish, subtract the amount left at 3 pm from the amount it held at the start. Then compare the two amounts lost.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Investigating",
+        "topic": "Measuring evaporation",
+        "skill": "Compare loss from two dishes with different starting volumes",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "measuring evaporation"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-030",
+      "type": "matching",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Match each task to the soil sample that would work best, using the dry and wet observations.",
+      "options": [],
+      "interaction": {
+        "type": "matching",
+        "sources": [
+          {
+            "id": "a",
+            "text": "Pack wet soil into a small mould so it holds its shape when tipped out"
+          },
+          {
+            "id": "b",
+            "text": "Rub a dry sample to find the roughest grains, then rinse the loose grains away with water"
+          },
+          {
+            "id": "c",
+            "text": "Roll a ball from wet soil that can then be crumbled easily"
+          }
+        ],
+        "targets": [
+          {
+            "id": "t-a",
+            "text": "Sample R"
+          },
+          {
+            "id": "t-b",
+            "text": "Sample S"
+          },
+          {
+            "id": "t-c",
+            "text": "Sample T"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-030-1",
+          "type": "table",
+          "title": "Soil sample observations",
+          "altText": "Dry and wet observations: R gritty and loose grains; S silky and a soft ball that breaks easily; T fine and powdery and a firm, sticky lump.",
+          "data": {
+            "headers": [
+              "Sample",
+              "Dry feel",
+              "After adding water"
+            ],
+            "rows": [
+              [
+                "R",
+                "Gritty",
+                "Loose grains"
+              ],
+              [
+                "S",
+                "Silky",
+                "Soft ball that breaks easily"
+              ],
+              [
+                "T",
+                "Fine and powdery",
+                "Firm, sticky lump"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "matching",
+        "pairs": [
+          {
+            "sourceId": "a",
+            "targetId": "t-c"
+          },
+          {
+            "sourceId": "b",
+            "targetId": "t-a"
+          },
+          {
+            "sourceId": "c",
+            "targetId": "t-b"
+          }
+        ]
+      },
+      "explanation": "Sticky soil is most likely to hold the mould’s shape, so choose T for that task. R has loose, gritty grains, and S forms a ball that breaks easily.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Interpreting",
+        "topic": "Soil behaviour",
+        "skill": "Infer what a soil sample can be used for from its observed texture",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "soil behaviour"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-031",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "On a small island, caterpillars eat saltbush leaves and a group of lizards feeds only on those caterpillars. A storm strips most of the saltbush leaves, but the caterpillars and lizards survive the storm itself. If the leaves stay scarce, which change in animal numbers is most likely because of the loss of food?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer caterpillars and fewer lizards"
+        },
+        {
+          "id": "b",
+          "text": "Fewer caterpillars and more lizards"
+        },
+        {
+          "id": "c",
+          "text": "More caterpillars and fewer lizards"
+        },
+        {
+          "id": "d",
+          "text": "More caterpillars and more lizards"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "With less to eat, fewer caterpillars may survive. That would leave less food for the lizards, which might then also become fewer.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Life & Living",
+        "topic": "Food chains",
+        "skill": "Follow two feeding links after a change in food supply",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "food chains"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-032",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Four groups searched rock pools for sea snails at low tide. Some groups searched longer than others. Which two groups found the same number of snails per five minutes of searching, on average?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Groups W and X"
+        },
+        {
+          "id": "b",
+          "text": "Groups W and Y"
+        },
+        {
+          "id": "c",
+          "text": "Groups Y and Z"
+        },
+        {
+          "id": "d",
+          "text": "Groups X and Z"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-032-1",
+          "type": "table",
+          "title": "Rock pool searches",
+          "altText": "Group, search time and sea snails found: W, 10 min and 10; X, 15 min and 12; Y, 5 min and 6; Z, 20 min and 16.",
+          "data": {
+            "headers": [
+              "Group",
+              "Search time (min)",
+              "Snails found"
+            ],
+            "rows": [
+              [
+                "W",
+                10,
+                10
+              ],
+              [
+                "X",
+                15,
+                12
+              ],
+              [
+                "Y",
+                5,
+                6
+              ],
+              [
+                "Z",
+                20,
+                16
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Work out how many snails each group found per 5 minutes. Groups W, X, Y and Z found 5, 4, 6 and 4 per 5 minutes, respectively.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Investigating",
+        "topic": "Comparing wildlife counts",
+        "skill": "Compare counts over equal search times before drawing a conclusion",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "comparing wildlife counts"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-033",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Four identical cups with tight lids started dry on the outside. Each stood for five minutes in a clear box. The air in all the boxes was at the same room temperature, but some boxes held more water vapour than others. Which two statements are supported by the observations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In damp air, cooling the cup led to more drops forming"
+        },
+        {
+          "id": "b",
+          "text": "In dry air, the room-temperature cup collected more drops than the cold cup"
+        },
+        {
+          "id": "c",
+          "text": "Cold cups collected the same amount of water in both kinds of air"
+        },
+        {
+          "id": "d",
+          "text": "For a cold cup, damper air led to more drops forming"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-033-1",
+          "type": "table",
+          "title": "Outside of each cup after five minutes",
+          "altText": "J room temperature in damp air, no drops; K cold in damp air, many drops; L room temperature in dry air, no drops; M cold in dry air, a few drops.",
+          "data": {
+            "headers": [
+              "Cup",
+              "Cup temperature",
+              "Air in box",
+              "Outside of cup"
+            ],
+            "rows": [
+              [
+                "J",
+                "Room temperature",
+                "Damp",
+                "No drops"
+              ],
+              [
+                "K",
+                "Cold",
+                "Damp",
+                "Many drops"
+              ],
+              [
+                "L",
+                "Room temperature",
+                "Dry",
+                "No drops"
+              ],
+              [
+                "M",
+                "Cold",
+                "Dry",
+                "A few drops"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "a",
+          "d"
+        ]
+      },
+      "explanation": "Compare J with K to see the effect of cooling when the air is damp. Then compare K with M to see how changing the air’s water vapour affects drops on a cold cup.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Predicting & Concluding",
+        "topic": "Condensation",
+        "skill": "Separate the effects of air and temperature in a cup test",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "condensation"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-034",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Hana plans a model of the Sun and three objects that travel around it. She wants the Mars mark to be 1.5 times as far from the Sun as the Earth mark. The asteroid mark must be two times as far from the Sun as the Mars mark. Which plan follows both rules?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Row S"
+        },
+        {
+          "id": "b",
+          "text": "Row T"
+        },
+        {
+          "id": "c",
+          "text": "Row U"
+        },
+        {
+          "id": "d",
+          "text": "Row V"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-034-1",
+          "type": "table",
+          "title": "Distances used in model plans",
+          "altText": "Distances from the Sun for Earth, Mars and asteroid, in centimetres: S 8, 14, 28; T 12, 18, 32; U 10, 15, 30; V 9, 16, 30.",
+          "data": {
+            "headers": [
+              "Plan",
+              "Earth (cm)",
+              "Mars (cm)",
+              "Asteroid (cm)"
+            ],
+            "rows": [
+              [
+                "S",
+                8,
+                14,
+                28
+              ],
+              [
+                "T",
+                12,
+                18,
+                32
+              ],
+              [
+                "U",
+                10,
+                15,
+                30
+              ],
+              [
+                "V",
+                9,
+                16,
+                30
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "In plan U, half of Earth’s 10 cm is 5 cm, so the Mars mark at 15 cm fits the first rule. The asteroid mark at 30 cm is twice as far from the Sun as the Mars mark.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Earth & Beyond",
+        "topic": "Planet models",
+        "skill": "Choose a scale model that preserves relative distances",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "planet models"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-035",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "In a dark room, a small lamp shines past an upright toy bird onto a wall, making a clear shadow. Kaya can slide either the lamp or the bird along the line from the lamp to the wall, without changing their order. Which pair of moves would each make the shadow taller if tried separately from the starting positions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the bird towards the wall and move the lamp away from the bird"
+        },
+        {
+          "id": "b",
+          "text": "Move the bird away from the wall and move the lamp towards the bird"
+        },
+        {
+          "id": "c",
+          "text": "Move the bird towards the wall and move the lamp towards the bird"
+        },
+        {
+          "id": "d",
+          "text": "Move the bird away from the wall and move the lamp away from the bird"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Light spreads out as it travels away from the lamp. Moving the bird closer to the lamp makes it block a wider part of the light by the time the light reaches the wall, and moving the lamp closer to the bird does the same.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Energy & Change",
+        "topic": "Shadows and light",
+        "skill": "Apply the position of a light source to a hidden-object problem",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "shadows and light"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-036",
+      "type": "number_entry",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Ishaan poured water onto two trays of soil. One tray was covered with grass, and the other was bare. He collected all the water that ran off each tray. Assume no water evaporated. How many more millilitres of water stayed in the tray with grass than in the tray with bare soil?",
+      "options": [],
+      "instructions": "Write just the number of millilitres, without the unit.",
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-036-1",
+          "type": "table",
+          "title": "Soil tray water measurements",
+          "altText": "Grass tray: 300 mL poured and 120 mL collected as run-off. Bare tray: 260 mL poured and 190 mL collected as run-off.",
+          "data": {
+            "headers": [
+              "Tray",
+              "Water poured (mL)",
+              "Run-off collected (mL)"
+            ],
+            "rows": [
+              [
+                "Grass",
+                300,
+                120
+              ],
+              [
+                "Bare",
+                260,
+                190
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "number",
+        "value": 110,
+        "tolerance": 0,
+        "unit": "millilitres"
+      },
+      "explanation": "Subtract the amount that ran off from the amount poured onto each tray. The grass tray kept 180 mL and the bare tray kept 70 mL, so the difference was 110 mL.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Investigating",
+        "topic": "Soil runoff",
+        "skill": "Compare the water held back by two surfaces",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "soil runoff"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-037",
+      "type": "matching",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A field team uses a sieve that catches bits of leaf and a paper filter fine enough to catch clay. The filter clogs if leaves reach it, and the sieve does not catch clay. Match each water sample to the fewest treatment steps needed to remove the materials found in it.",
+      "options": [],
+      "interaction": {
+        "type": "matching",
+        "sources": [
+          {
+            "id": "a",
+            "text": "Sample H"
+          },
+          {
+            "id": "b",
+            "text": "Sample J"
+          },
+          {
+            "id": "c",
+            "text": "Sample K"
+          }
+        ],
+        "targets": [
+          {
+            "id": "t-a",
+            "text": "Filter only"
+          },
+          {
+            "id": "t-b",
+            "text": "Sieve followed by filter"
+          },
+          {
+            "id": "t-c",
+            "text": "Sieve only"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-037-1",
+          "type": "table",
+          "title": "Spot checks on water samples",
+          "altText": "H had leaf pieces and clay, J had clay but no leaf pieces, and K had leaf pieces but no clay.",
+          "data": {
+            "headers": [
+              "Sample",
+              "Leaf pieces found",
+              "Clay found"
+            ],
+            "rows": [
+              [
+                "H",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "J",
+                "No",
+                "Yes"
+              ],
+              [
+                "K",
+                "Yes",
+                "No"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "matching",
+        "pairs": [
+          {
+            "sourceId": "a",
+            "targetId": "t-b"
+          },
+          {
+            "sourceId": "b",
+            "targetId": "t-a"
+          },
+          {
+            "sourceId": "c",
+            "targetId": "t-c"
+          }
+        ]
+      },
+      "explanation": "Choose the sieve for leaves and the filter for clay. When both are present, take the leaves out first so they do not clog the filter.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Natural & Processed Materials",
+        "topic": "Purifying muddy water",
+        "skill": "Combine separate test results to select a treatment for each sample",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "purifying muddy water"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-038",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Frost can form when a surface is below 0 °C and there is enough water vapour in the air around it. A thermometer was left on each of four surfaces overnight. Each surface cooled by the amount shown between midnight and dawn. Which surface met both conditions for frost at dawn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the fence rail"
+        },
+        {
+          "id": "b",
+          "text": "On the shed roof"
+        },
+        {
+          "id": "c",
+          "text": "On the garden seat"
+        },
+        {
+          "id": "d",
+          "text": "On the stone step"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-038-1",
+          "type": "table",
+          "title": "Overnight surface readings",
+          "altText": "Midnight temperature, drop by dawn and whether there was enough vapour: fence rail 3 °C, 4 °C, yes; shed roof 1 °C, 6 °C, no; garden seat 4 °C, 3 °C, yes; stone step 5 °C, 5 °C, yes.",
+          "data": {
+            "headers": [
+              "Surface",
+              "Midnight (°C)",
+              "Drop by dawn (°C)",
+              "Enough vapour at dawn?"
+            ],
+            "rows": [
+              [
+                "Fence rail",
+                3,
+                4,
+                "Yes"
+              ],
+              [
+                "Shed roof",
+                1,
+                6,
+                "No"
+              ],
+              [
+                "Garden seat",
+                4,
+                3,
+                "Yes"
+              ],
+              [
+                "Stone step",
+                5,
+                5,
+                "Yes"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Subtract the drop from each midnight temperature to find the temperature at dawn. The fence rail reaches −1 °C and has enough water vapour, so it meets both conditions.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Predicting & Concluding",
+        "topic": "Frost and surfaces",
+        "skill": "Apply two conditions to predict where frost will form",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "frost and surfaces"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-039",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A wildlife group counted small birds visiting three feeders. They watched each feeder for the same time on the same day. The feeders were the same except for the seed and the distance from a hedge shown in the table. Which two claims can they make using pairs of feeders where only one of those things differs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With millet, the feeder near the hedge had more visits than the one farther away"
+        },
+        {
+          "id": "b",
+          "text": "With sunflower seed, the feeder near the hedge had more visits than the one farther away"
+        },
+        {
+          "id": "c",
+          "text": "Farther from the hedge, sunflower seed had more visits than millet"
+        },
+        {
+          "id": "d",
+          "text": "Near the hedge, sunflower seed had more visits than millet"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-039-1",
+          "type": "table",
+          "title": "Feeder visits",
+          "altText": "Feeder F: millet, 1 m from hedge, 18 visits. G: millet, 5 m, 6 visits. H: sunflower seed, 5 m, 15 visits.",
+          "data": {
+            "headers": [
+              "Feeder",
+              "Seed",
+              "Distance from hedge (m)",
+              "Visits"
+            ],
+            "rows": [
+              [
+                "F",
+                "Millet",
+                1,
+                18
+              ],
+              [
+                "G",
+                "Millet",
+                5,
+                6
+              ],
+              [
+                "H",
+                "Sunflower",
+                5,
+                15
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "a",
+          "c"
+        ]
+      },
+      "explanation": "Compare F with G to check distance while keeping the seed the same. Compare G with H to check the seed at the same distance from the hedge.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Predicting & Concluding",
+        "topic": "Bird visits",
+        "skill": "Separate what paired comparisons can show from an untested combination",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "bird visits"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-science-b06-040",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A ranger opens a gate once to let extra water flow into a creek. The extra water takes two hours to reach a measuring post downstream. At the post, the water starts to rise when the extra water arrives. During which one-hour period on the same day is the ranger likely to have opened the gate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8:00 am to 8:59 am"
+        },
+        {
+          "id": "b",
+          "text": "9:00 am to 9:59 am"
+        },
+        {
+          "id": "c",
+          "text": "10:00 am to 10:59 am"
+        },
+        {
+          "id": "d",
+          "text": "11:00 am to 11:59 am"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-science-b06-040-1",
+          "type": "line_graph",
+          "title": "Water level at the measuring post",
+          "altText": "Line graph of water level: 9 am, 24 cm; 10 am, 24 cm; 11 am, 24 cm; noon, 24 cm; 1 pm, 36 cm; 2 pm, 42 cm; 3 pm, 37 cm.",
+          "data": {
+            "xAxisLabel": "Time of day (24-hour clock)",
+            "yAxisLabel": "Water level (cm)",
+            "points": [
+              {
+                "x": 9,
+                "y": 24
+              },
+              {
+                "x": 10,
+                "y": 24
+              },
+              {
+                "x": 11,
+                "y": 24
+              },
+              {
+                "x": 12,
+                "y": 24
+              },
+              {
+                "x": 13,
+                "y": 36
+              },
+              {
+                "x": 14,
+                "y": 42
+              },
+              {
+                "x": 15,
+                "y": 37
+              }
+            ]
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "The level first rises after the noon reading and is already higher at 1 pm. Count back two hours from that part of the graph to get the opening hour, beginning at 10 am.",
+      "metadata": {
+        "subject": "science",
+        "strand": "Interpreting",
+        "topic": "Creek water levels",
+        "skill": "Use a delay to connect a water release with a change downstream",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 120,
+        "tags": [
+          "creek water levels"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "batchSelfReport": {
+    "programme": "icas-y5-science",
+    "batch": "b06",
+    "targetQuestionCount": 40,
+    "timeMinutes": 55,
+    "count": 40,
+    "singleOptionCount": 24,
+    "positionDistribution": {
+      "A": 6,
+      "B": 6,
+      "C": 6,
+      "D": 6
+    },
+    "keyLengthExtremeCount": 7,
+    "visualQuestionCount": 22,
+    "difficultyDistribution": {
+      "easy": 13,
+      "medium": 18,
+      "challenging": 9
+    },
+    "typeDistribution": {
+      "multiple_choice": 24,
+      "multiple_select": 5,
+      "true_false": 2,
+      "matching": 4,
+      "ordering": 2,
+      "number_entry": 3
+    },
+    "equalOptionIssues": 0,
+    "readBackVerified": true,
+    "unresolvedProblems": [],
+    "machineGates": {
+      "schema": "passed",
+      "duplicate": "passed",
+      "answerPositionBalance": "passed"
+    },
+    "generatorModel": "codex",
+    "auditorModel": "claude",
+    "auditVerdict": "pass",
+    "reconcileRounds": 1
+  }
+}

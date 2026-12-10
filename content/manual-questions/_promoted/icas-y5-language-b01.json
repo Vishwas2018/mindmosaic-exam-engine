@@ -1,0 +1,1108 @@
+{
+  "batchMeta": {
+    "batch": "icas-y5-language-b01",
+    "programme": "icas-y5-language",
+    "generatedBy": "codex",
+    "generatedAt": "2026-12-11",
+    "reviewStatus": "ready_for_final_review",
+    "auditedBy": "claude",
+    "auditVerdict": "pass",
+    "auditNotes": "",
+    "provenanceNote": ""
+  },
+  "questions": [
+    {
+      "id": "icas-y5-language-b01-001",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A pile of empty metal lunch tins tumbled down the steps with a clatter. What does 'clatter' describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a low hum that carries on"
+        },
+        {
+          "id": "b",
+          "text": "a single heavy thump"
+        },
+        {
+          "id": "c",
+          "text": "a string of sharp rattles"
+        },
+        {
+          "id": "d",
+          "text": "a high whistle that fades"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Picture the tins striking the steps and one another as they fall. A clatter is a series of hard sounds close together.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Sound words",
+        "skill": "Choose the meaning of a sound word in context",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "sound words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-002",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Jem put the seed tray under the awning ___ the rain was filling it with water.\nWhich word shows why Jem moved the tray?",
+      "options": [
+        {
+          "id": "a",
+          "text": "because"
+        },
+        {
+          "id": "b",
+          "text": "while"
+        },
+        {
+          "id": "c",
+          "text": "although"
+        },
+        {
+          "id": "d",
+          "text": "before"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Ask why Jem moved the tray. The rain was filling it, so 'because' joins the action to its reason.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Reasons in sentences",
+        "skill": "Choose a joining word that introduces a reason",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "reasons in sentences"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-003",
+      "type": "dropdown",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Choose the word that completes the sentence.\nLast night, a possum ___ across the roof.",
+      "options": [],
+      "interaction": {
+        "type": "dropdown",
+        "fields": [
+          {
+            "id": "field-1",
+            "label": "Missing word",
+            "options": [
+              {
+                "id": "a",
+                "text": "climbing"
+              },
+              {
+                "id": "b",
+                "text": "climbs"
+              },
+              {
+                "id": "c",
+                "text": "climbed"
+              },
+              {
+                "id": "d",
+                "text": "climb"
+              }
+            ]
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "dropdown",
+        "fields": [
+          {
+            "id": "field-1",
+            "correctOptionId": "c"
+          }
+        ]
+      },
+      "explanation": "'Last night' tells you the action is over. Use 'climbed' to show that it happened in the past.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Past actions",
+        "skill": "Choose a past-tense verb to match a time clue",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 35,
+        "tags": [
+          "past actions"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-004",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Fresh berries were scarce on the island in winter. Which word could replace 'scarce' to give the sentence the opposite meaning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ordinary"
+        },
+        {
+          "id": "b",
+          "text": "untouched"
+        },
+        {
+          "id": "c",
+          "text": "missing"
+        },
+        {
+          "id": "d",
+          "text": "plentiful"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "'Scarce' tells you there were very few berries. Look for a word that says there were plenty of them.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Opposites",
+        "skill": "Choose an antonym for a word about amount",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "opposites"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-005",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Change 'mouse' to show more than one. Write just the new word in the gap.",
+      "options": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "We saw one mouse near the hay. Then we saw three ",
+          "."
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Missing word"
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "mice"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "Some words change in the middle when there is more than one. The word for three of these animals is 'mice'.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Irregular plurals",
+        "skill": "Change a singular noun to its irregular plural",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 35,
+        "tags": [
+          "irregular plurals"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-006",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Four guides share one map. Which phrase shows that the map belongs to all four guides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the guide’s map"
+        },
+        {
+          "id": "b",
+          "text": "the guides’ map"
+        },
+        {
+          "id": "c",
+          "text": "the guides map"
+        },
+        {
+          "id": "d",
+          "text": "the guides’ maps"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Start with 'guides' because there are four of them. Put the apostrophe after the final s to show the one map belongs to the group.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Shared ownership",
+        "skill": "Use an apostrophe to show that several people share an item",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "shared ownership"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-007",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "‘Draw the curtain across the doorway,’ said the stage manager. In which sentence does 'draw' have the same meaning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Draw a chalk circle on the floor."
+        },
+        {
+          "id": "b",
+          "text": "Draw the rope towards you."
+        },
+        {
+          "id": "c",
+          "text": "Draw a lesson from your mistake."
+        },
+        {
+          "id": "d",
+          "text": "We can still draw the match."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "To draw the curtain is to pull it across the doorway. Try replacing 'draw' with 'pull' and look for another action that means the same thing.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Multiple meanings",
+        "skill": "Recognise the same meaning of a word in a new sentence",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 60,
+        "tags": [
+          "multiple meanings"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-008",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which two could stand on their own as complete sentences? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep your boots clear of the wet paint."
+        },
+        {
+          "id": "b",
+          "text": "When the gate swung wide open."
+        },
+        {
+          "id": "c",
+          "text": "The muddy tracks beside the creek."
+        },
+        {
+          "id": "d",
+          "text": "Two beetles crawled under the log."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "a",
+          "d"
+        ]
+      },
+      "explanation": "A command can stand alone because it tells the reader what to do. A statement can stand alone when it tells you what happened, as the sentence about the beetles does.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Complete sentences",
+        "skill": "Recognise a complete instruction and a complete statement",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "complete sentences"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-009",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A dog was wearing a striped scarf. The dog followed Tilly. Which sentence combines both facts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dog wore a striped scarf while Tilly followed it."
+        },
+        {
+          "id": "b",
+          "text": "Tilly, who wore a striped scarf, followed the dog."
+        },
+        {
+          "id": "c",
+          "text": "The dog followed Tilly, who was wearing a striped scarf."
+        },
+        {
+          "id": "d",
+          "text": "The dog wearing a striped scarf followed Tilly."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Check who follows whom, then find who is wearing the scarf. Putting 'wearing a striped scarf' straight after 'the dog' makes both facts clear.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Describing the right person or thing",
+        "skill": "Match a describing phrase to the noun it belongs with",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "describing the right person or thing"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-010",
+      "type": "dropdown",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The message needs to say that the lid can be taken off. Choose the word that completes it.\nThis jar has a ___ lid.",
+      "options": [],
+      "interaction": {
+        "type": "dropdown",
+        "fields": [
+          {
+            "id": "field-1",
+            "label": "Missing word",
+            "options": [
+              {
+                "id": "a",
+                "text": "removing"
+              },
+              {
+                "id": "b",
+                "text": "removal"
+              },
+              {
+                "id": "c",
+                "text": "removable"
+              },
+              {
+                "id": "d",
+                "text": "removed"
+              }
+            ]
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "dropdown",
+        "fields": [
+          {
+            "id": "field-1",
+            "correctOptionId": "c"
+          }
+        ]
+      },
+      "explanation": "The word before 'lid' needs to describe what kind of lid it is. The ending '-able' tells you it can be removed.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Word forms",
+        "skill": "Choose a word form that describes what can happen to an object",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 55,
+        "tags": [
+          "word forms"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-011",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The track was damp after a light shower. Which word could replace 'damp' to tell us there was much more water on the track?",
+      "options": [
+        {
+          "id": "a",
+          "text": "flooded"
+        },
+        {
+          "id": "b",
+          "text": "slippery"
+        },
+        {
+          "id": "c",
+          "text": "shaded"
+        },
+        {
+          "id": "d",
+          "text": "uneven"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "'Damp' means a little wet. A flooded track has water covering it, so that word gives a much stronger picture.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Strength of meaning",
+        "skill": "Choose a stronger description of how wet something is",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "strength of meaning"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-012",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "In which two sentences does 're-' at the start of the quoted word mean 'again'? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "We had to ‘retie’ the rope."
+        },
+        {
+          "id": "b",
+          "text": "Please ‘return’ the borrowed keys."
+        },
+        {
+          "id": "c",
+          "text": "The fox ‘retreated’ into the scrub."
+        },
+        {
+          "id": "d",
+          "text": "I’ll ‘repaint’ the gate next week."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "a",
+          "d"
+        ]
+      },
+      "explanation": "Try taking off 're-' and putting 'again' after the action. You can tie the rope again or paint the gate again.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Words beginning with re-",
+        "skill": "Identify when re- adds the meaning again",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "words beginning with re-"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-013",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The lights went out in the middle of choir practice. Which words complete this sentence?\nWhile the choir ___, the lights went out.",
+      "options": [
+        {
+          "id": "a",
+          "text": "will practise"
+        },
+        {
+          "id": "b",
+          "text": "is practising"
+        },
+        {
+          "id": "c",
+          "text": "was practising"
+        },
+        {
+          "id": "d",
+          "text": "will be practising"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "'Went out' puts the sentence in the past. 'Was practising' shows that the choir was in the middle of its practice when that happened.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "An action already under way",
+        "skill": "Choose a past verb form for an action in progress",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 55,
+        "tags": [
+          "an action already under way"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-014",
+      "type": "fill_blank",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Add letters to the end of 'careless' to make one word that tells how the brush was rinsed. Write the whole new word in the gap.",
+      "options": [],
+      "interaction": {
+        "type": "fill_blank",
+        "segments": [
+          "The brush was rinsed ",
+          ", leaving streaks of paint on the bristles."
+        ],
+        "blanks": [
+          {
+            "id": "blank-1",
+            "label": "Missing word"
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "fill_blank",
+        "blanks": [
+          {
+            "id": "blank-1",
+            "acceptedAnswers": [
+              "carelessly"
+            ]
+          }
+        ],
+        "caseSensitive": false,
+        "trimWhitespace": true
+      },
+      "explanation": "'Careless' can describe a person or an action. Add '-ly' to describe how someone did the rinsing.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Words that describe how",
+        "skill": "Add an ending to turn a describing word into a word about how",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 55,
+        "tags": [
+          "words that describe how"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-015",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which word completes the sentence?\nThe curator asked Noor and ___ to move the display stands.",
+      "options": [
+        {
+          "id": "a",
+          "text": "I"
+        },
+        {
+          "id": "b",
+          "text": "mine"
+        },
+        {
+          "id": "c",
+          "text": "myself"
+        },
+        {
+          "id": "d",
+          "text": "me"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Try reading the sentence without 'Noor and'. 'The curator asked me' sounds right, and adding Noor keeps the same word for yourself.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Pronouns after action words",
+        "skill": "Choose a pronoun when two people receive the same request",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 50,
+        "tags": [
+          "pronouns after action words"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-016",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The windmill still stood on the hill, but only one sail was left. ‘It’s a shadow of its former self,’ said Quinn. What does Quinn mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It looks bigger from a distance."
+        },
+        {
+          "id": "b",
+          "text": "It has lost much of what it once had."
+        },
+        {
+          "id": "c",
+          "text": "It has moved away from its old spot."
+        },
+        {
+          "id": "d",
+          "text": "It works better with fewer sails."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "'Former' points to how the windmill used to be. With only one sail left, the windmill is a much less impressive version of what it was.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Figurative phrases",
+        "skill": "Use details about a change to work out a figurative phrase",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 75,
+        "tags": [
+          "figurative phrases"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-017",
+      "type": "dropdown",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The oval can only be used while it is dry. The group must move into the hall the moment rain starts. Choose the words for both gaps so the sentences keep those rules.\nWe can use the oval ___ it stays dry. We’ll move into the hall ___ it starts raining.",
+      "options": [],
+      "interaction": {
+        "type": "dropdown",
+        "fields": [
+          {
+            "id": "field-1",
+            "label": "First gap",
+            "options": [
+              {
+                "id": "a",
+                "text": "even if"
+              },
+              {
+                "id": "b",
+                "text": "provided that"
+              },
+              {
+                "id": "c",
+                "text": "as though"
+              },
+              {
+                "id": "d",
+                "text": "unless"
+              }
+            ]
+          },
+          {
+            "id": "field-2",
+            "label": "Second gap",
+            "options": [
+              {
+                "id": "a",
+                "text": "before"
+              },
+              {
+                "id": "b",
+                "text": "in case"
+              },
+              {
+                "id": "c",
+                "text": "until"
+              },
+              {
+                "id": "d",
+                "text": "as soon as"
+              }
+            ]
+          }
+        ]
+      },
+      "visuals": [],
+      "answerKey": {
+        "kind": "dropdown",
+        "fields": [
+          {
+            "id": "field-1",
+            "correctOptionId": "b"
+          },
+          {
+            "id": "field-2",
+            "correctOptionId": "d"
+          }
+        ]
+      },
+      "explanation": "Use 'provided that' to make staying dry a rule for using the oval. Then use 'as soon as' to make it clear the group moves when the rain starts.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Conditions and timing",
+        "skill": "Choose joining words that express both a condition and immediate timing",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 95,
+        "tags": [
+          "conditions and timing"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-018",
+      "type": "multiple_select",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "After Sol has locked the shed, Dara will carry the key to the office. Which two sentences keep the same order of actions and the same jobs for Sol and Dara? Select two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dara will carry the key to the office, and then Sol will lock the shed."
+        },
+        {
+          "id": "b",
+          "text": "Before Dara carries the key to the office, Sol will lock the shed."
+        },
+        {
+          "id": "c",
+          "text": "Once Dara has locked the shed, Sol will carry the key to the office."
+        },
+        {
+          "id": "d",
+          "text": "Sol will lock the shed, and then Dara will carry the key to the office."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "multiple_options",
+        "optionIds": [
+          "b",
+          "d"
+        ]
+      },
+      "explanation": "First check the names against each job: Sol locks and Dara carries. Then check that the locking comes first, even when the carrying is mentioned earlier in the sentence.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Order of actions",
+        "skill": "Recognise two rewrites that preserve both timing and roles",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [
+          "order of actions"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-019",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Leni had a spare buckle in her bag, but she couldn’t spare a minute to fit it before the race. What does 'spare' mean the first time and the second time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "broken buckle / set a time"
+        },
+        {
+          "id": "b",
+          "text": "loose buckle / take a break"
+        },
+        {
+          "id": "c",
+          "text": "extra buckle / make time available"
+        },
+        {
+          "id": "d",
+          "text": "shared buckle / save time for later"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "The first 'spare' describes a backup buckle she could use. The second is about finding time for the job, even just one minute.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Vocabulary",
+        "topic": "Meaning across a sentence",
+        "skill": "Distinguish two meanings of the same word in one context",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 80,
+        "tags": [
+          "meaning across a sentence"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-language-b01-020",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Sami lent striped towels to the visitors. He did not lend them any other kind of towel. Which sentence uses 'only' to make that clear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sami lent the visitors only striped towels."
+        },
+        {
+          "id": "b",
+          "text": "Only Sami lent the visitors striped towels."
+        },
+        {
+          "id": "c",
+          "text": "Sami lent only the visitors striped towels."
+        },
+        {
+          "id": "d",
+          "text": "Sami lent the visitors striped towels only on Monday."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Read the words immediately after 'only' to see what it limits. Putting it next to 'striped towels' rules out other kinds of towels.",
+      "metadata": {
+        "subject": "language_conventions",
+        "strand": "Syntax",
+        "topic": "Placement of only",
+        "skill": "Place only so that it limits the kind of item in a sentence",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "placement of only"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "batchSelfReport": {
+    "programme": "icas-y5-language",
+    "batch": "b01",
+    "targetQuestionCount": 20,
+    "timeMinutes": 50,
+    "count": 20,
+    "singleOptionCount": 12,
+    "positionDistribution": {
+      "A": 3,
+      "B": 3,
+      "C": 3,
+      "D": 3
+    },
+    "keyLengthExtremeCount": 3,
+    "visualQuestionCount": 0,
+    "difficultyDistribution": {
+      "easy": 6,
+      "medium": 9,
+      "challenging": 5
+    },
+    "typeDistribution": {
+      "multiple_choice": 12,
+      "multiple_select": 3,
+      "dropdown": 3,
+      "fill_blank": 2
+    },
+    "strandDistribution": {
+      "Syntax": 11,
+      "Vocabulary": 9
+    },
+    "equalOptionIssues": 0,
+    "readBackVerified": true,
+    "unresolvedProblems": [],
+    "machineGates": {
+      "schema": "pass",
+      "duplicate": "pass",
+      "answerPositionBalance": "pass"
+    },
+    "generatorModel": "codex",
+    "auditorModel": "claude",
+    "auditVerdict": "pass",
+    "reconcileRounds": 0
+  }
+}

@@ -1,5 +1,6 @@
 import "./lib/allow-server-only.mts";
 
+import { barModelPilotFixtures } from "@/content/visual-fixtures/bar-model";
 import { publishedExamBank } from "@/content/questions/practice-bank";
 import { programmeIdForQuestion, publicationGateMode } from "@/features/content-governance/gate-config";
 import { CLASSROOM_ONLY_CURRICULUM_CODES } from "@/features/curriculum/lessons/classroom-only";
@@ -97,6 +98,14 @@ const patterns = Object.values(eligible).map((pattern) => ({
   launchTargetDistinctPapers: distinctPaperTarget(pattern.patternId),
 }));
 
+/* Programmes whose questions are not in publishedExamBank, so the counts above cannot show them. */
+const outsidePublishedBank = ([3, 5] as const).map((year) => ({
+  programmeId: `singapore-y${year}-bar-model`,
+  drafts: barModelPilotFixtures.filter((fixture) => fixture.yearLevel === year).length,
+  approved: 0,
+  availability: "local sample only (src/features/flags/singapore-maths-sample.ts); no route into the published bank",
+}));
+
 const releaseGate = process.argv.includes("--release-gate");
 const includeAmc = process.argv.includes("--include-amc");
 const jsonOnly = process.argv.includes("--json-only");
@@ -134,6 +143,8 @@ if (!jsonOnly) {
     })),
   );
   console.log("\nDenominator: eligible authored questions in publishedExamBank for each programme.");
+  console.log("Not in the published bank:");
+  console.table(outsidePublishedBank);
   console.log(`Total authored questions: ${publishedExamBank.length} across ${programmeRows.length} programme(s).\n`);
 }
 
@@ -145,6 +156,7 @@ const payload = {
   denominator: "eligible authored questions in publishedExamBank",
   programmes: programmeRows,
   publicationByProgramme,
+  outsidePublishedBank,
   patterns,
   level3,
   releaseGate: {

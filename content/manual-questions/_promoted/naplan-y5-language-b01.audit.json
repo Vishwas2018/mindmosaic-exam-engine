@@ -1,0 +1,221 @@
+{
+  "batch": "naplan-y5-language-b01",
+  "auditorModel": "claude",
+  "audited": 52,
+  "perQuestionResolve": [
+    {
+      "id": "naplan-y5-language-b01-001",
+      "auditorAnswer": "wooden"
+    },
+    {
+      "id": "naplan-y5-language-b01-002",
+      "auditorAnswer": "behind"
+    },
+    {
+      "id": "naplan-y5-language-b01-003",
+      "auditorAnswer": "scratch"
+    },
+    {
+      "id": "naplan-y5-language-b01-004",
+      "auditorAnswer": "warn"
+    },
+    {
+      "id": "naplan-y5-language-b01-005",
+      "auditorAnswer": "ghost"
+    },
+    {
+      "id": "naplan-y5-language-b01-006",
+      "auditorAnswer": "floorboard"
+    },
+    {
+      "id": "naplan-y5-language-b01-007",
+      "auditorAnswer": "sunshine"
+    },
+    {
+      "id": "naplan-y5-language-b01-008",
+      "auditorAnswer": "straight"
+    },
+    {
+      "id": "naplan-y5-language-b01-009",
+      "auditorAnswer": "chance"
+    },
+    {
+      "id": "naplan-y5-language-b01-010",
+      "auditorAnswer": "flipped"
+    },
+    {
+      "id": "naplan-y5-language-b01-011",
+      "auditorAnswer": "difference"
+    },
+    {
+      "id": "naplan-y5-language-b01-012",
+      "auditorAnswer": "breath"
+    },
+    {
+      "id": "naplan-y5-language-b01-013",
+      "auditorAnswer": "until"
+    },
+    {
+      "id": "naplan-y5-language-b01-014",
+      "auditorAnswer": "careful"
+    },
+    {
+      "id": "naplan-y5-language-b01-015",
+      "auditorAnswer": "none"
+    },
+    {
+      "id": "naplan-y5-language-b01-016",
+      "auditorAnswer": "proposal"
+    },
+    {
+      "id": "naplan-y5-language-b01-017",
+      "auditorAnswer": "whisper"
+    },
+    {
+      "id": "naplan-y5-language-b01-018",
+      "auditorAnswer": "blooms"
+    },
+    {
+      "id": "naplan-y5-language-b01-019",
+      "auditorAnswer": "narrow"
+    },
+    {
+      "id": "naplan-y5-language-b01-020",
+      "auditorAnswer": "nervous"
+    },
+    {
+      "id": "naplan-y5-language-b01-021",
+      "auditorAnswer": "finally"
+    },
+    {
+      "id": "naplan-y5-language-b01-022",
+      "auditorAnswer": "tidier"
+    },
+    {
+      "id": "naplan-y5-language-b01-023",
+      "auditorAnswer": "caption"
+    },
+    {
+      "id": "naplan-y5-language-b01-024",
+      "auditorAnswer": "measured"
+    },
+    {
+      "id": "naplan-y5-language-b01-025",
+      "auditorAnswer": "disappear"
+    },
+    {
+      "id": "naplan-y5-language-b01-026",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-027",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y5-language-b01-028",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-029",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y5-language-b01-030",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-031",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-032",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y5-language-b01-033",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y5-language-b01-034",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-035",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y5-language-b01-036",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-037",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y5-language-b01-038",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y5-language-b01-039",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-040",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-041",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y5-language-b01-042",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-043",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y5-language-b01-044",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-045",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y5-language-b01-046",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-047",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-048",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y5-language-b01-049",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y5-language-b01-050",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y5-language-b01-051",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y5-language-b01-052",
+      "auditorAnswer": "c"
+    }
+  ],
+  "disagreements": [],
+  "ambiguous": [],
+  "equalOptions": [],
+  "keyExplanationMismatch": [],
+  "leakyVisuals": [],
+  "verdict": "pass"
+}

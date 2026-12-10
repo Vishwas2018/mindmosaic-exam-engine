@@ -2,6 +2,7 @@ import type { Question } from "@/schemas/question.schema";
 
 import { validateQuestionBank } from "@/features/exam-engine/validation";
 
+import { curatedQuestions } from "./curated";
 import { grade3IcasDigitalTechnologies } from "./grade-3/icas-digital-technologies";
 import { grade3IcasEnglish } from "./grade-3/icas-english";
 import { grade3IcasMathematics } from "./grade-3/icas-mathematics";
@@ -42,6 +43,7 @@ export const questionBank: readonly Question[] = Object.freeze(
     ...grade5IcasEnglish,
     ...grade5IcasDigitalTechnologies,
     ...grade5IcasSpelling,
+    ...curatedQuestions,
   ]),
 );
 

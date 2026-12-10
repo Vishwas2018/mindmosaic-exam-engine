@@ -27,17 +27,20 @@ export interface ComingSoonProgramme {
   /** One factual paragraph describing the real, external programme/competition. */
   about: string;
   focusAreas: readonly ProgrammeFocusArea[];
+  /** Where shorter practice is already open, if any; the track itself is still not a full programme. */
+  practiceHref?: string;
 }
 
 /**
- * The five programme tracks with no live content in this codebase today —
- * see the repo architecture audit. Each gets the same honest "Coming Soon"
+ * The five programme tracks that are not full programmes yet — see the repo
+ * architecture audit. AMC-style has shorter practice modules (practiceHref). Each gets the same honest "Coming Soon"
  * treatment: no fabricated authoring-progress percentages, no stock photos,
  * no promise of a working practice session.
  */
 export const COMING_SOON_PROGRAMMES: readonly ComingSoonProgramme[] = [
   {
     slug: "australian-maths-competition",
+    practiceHref: "/exams",
     cardTitle: "AMC (Australian Mathematics Competition)",
     fullTitle: "AMC (Australian Mathematics Competition)",
     scopeLabel: "Years 3–6 · Upper & Middle Primary",

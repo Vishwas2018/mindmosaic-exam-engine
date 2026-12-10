@@ -14,16 +14,16 @@ const summary = summariseQuestionBank(questionBank);
    batch (40), which followed the digital technologies and spelling
    batches; mirrors the pin in scripts/validate-question-bank.mts. */
 const EXPECTED_TYPE_COUNTS: Record<string, number> = {
-  multiple_choice: 473,
-  multiple_select: 50,
-  number_entry: 87,
-  fill_blank: 39,
-  dropdown: 41,
-  true_false: 55,
-  matching: 44,
-  ordering: 50,
-  short_answer: 24,
-  reading_comprehension: 117,
+  multiple_choice: 585,
+  multiple_select: 58,
+  number_entry: 90,
+  fill_blank: 65,
+  dropdown: 44,
+  true_false: 57,
+  matching: 48,
+  ordering: 52,
+  short_answer: 50,
+  reading_comprehension: 203,
   essay: 4,
   label_diagram: 6,
   hotspot: 5,
@@ -51,9 +51,10 @@ describe("production bank distribution", () => {
     /* 100 at Phase 3; 885 after the overnight Grade 3 ingest added 568
        reviewed questions; 965 once the Grade 5 ICAS digital technologies
        (35) and spelling (45) batches were promoted; 1,005 once the Grade 5
-       ICAS numeracy batch (40) followed. Exact, so content cannot change
+       ICAS numeracy batch (40) followed; 1,277 once the seven 2026-12-11
+       curated batches (272) were promoted. Exact, so content cannot change
        size unnoticed. */
-    expect(questionBank).toHaveLength(1005);
+    expect(questionBank).toHaveLength(1277);
     for (const question of questionBank) {
       expect(question.status).toBe("published");
       expect(question.origin).toBe("original_seed");
@@ -76,17 +77,17 @@ describe("production bank distribution", () => {
        Year 5, and ICAS outweighs NAPLAN — which is the intended direction
        of travel for the ICAS expansion. The 2026-08-10 Grade 5 promotion
        moved Year 5 53 -> 133 and ICAS 607 -> 687, and the 2026-08-11
-       numeracy promotion moved them to 173 and 727, narrowing the Year 3/5
-       gap further. Bounds stay exact so a programme's worth of content
+       numeracy promotion moved them to 173 and 727. The 2026-12-11 curated
+       batches (272 questions) moved them to 354 and 817. Bounds stay exact so a programme's worth of content
        cannot disappear unnoticed. */
-    expect(summary.byYearLevel["year-3"]).toBeGreaterThanOrEqual(832);
-    expect(summary.byYearLevel["year-3"]).toBeLessThanOrEqual(832);
-    expect(summary.byYearLevel["year-5"]).toBeGreaterThanOrEqual(173);
-    expect(summary.byYearLevel["year-5"]).toBeLessThanOrEqual(173);
-    expect(summary.byExamStyle.naplan_style).toBeGreaterThanOrEqual(278);
-    expect(summary.byExamStyle.naplan_style).toBeLessThanOrEqual(278);
-    expect(summary.byExamStyle.icas_style).toBeGreaterThanOrEqual(727);
-    expect(summary.byExamStyle.icas_style).toBeLessThanOrEqual(727);
+    expect(summary.byYearLevel["year-3"]).toBeGreaterThanOrEqual(923);
+    expect(summary.byYearLevel["year-3"]).toBeLessThanOrEqual(923);
+    expect(summary.byYearLevel["year-5"]).toBeGreaterThanOrEqual(354);
+    expect(summary.byYearLevel["year-5"]).toBeLessThanOrEqual(354);
+    expect(summary.byExamStyle.naplan_style).toBeGreaterThanOrEqual(460);
+    expect(summary.byExamStyle.naplan_style).toBeLessThanOrEqual(460);
+    expect(summary.byExamStyle.icas_style).toBeGreaterThanOrEqual(817);
+    expect(summary.byExamStyle.icas_style).toBeLessThanOrEqual(817);
   });
 
   it("has globally unique question IDs", () => {

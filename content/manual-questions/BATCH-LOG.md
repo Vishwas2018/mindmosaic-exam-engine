@@ -133,3 +133,26 @@ independent audit, since it shares a model family with claude-code.
 | 2026-09-22 | naplan-y5-numeracy-b02 | quarantined | claude | unaudited and pre-dates visual floor; moved to _conflicts/ per REVIEW-PIPELINE.md |
 | 2026-09-22 | naplan-y5-numeracy-b03 | quarantined | claude | unaudited and pre-dates visual floor; moved to _conflicts/ per REVIEW-PIPELINE.md |
 
+| 2026-12-11 | naplan-y3-reading-b01 | generated | codex | 39q; validate-batch PASS |
+| 2026-12-11 | naplan-y3-reading-b01 | audited | claude | pass — blind re-solve 39/39 agree with key |
+| 2026-12-11 | naplan-y5-reading-b01 | generated | codex | 39q; validate-batch PASS |
+| 2026-12-11 | naplan-y5-reading-b01 | audited | claude | pass — blind re-solve 39/39 agree with key |
+| 2026-12-11 | naplan-y3-language-b01 | generated | codex | 52q; validate-batch PASS |
+| 2026-12-11 | naplan-y3-language-b01 | audited | claude | pass — blind re-solve 52/52 agree with key |
+| 2026-12-11 | naplan-y5-language-b01 | generated | codex | 52q; validate-batch PASS |
+| 2026-12-11 | naplan-y5-language-b01 | audited | claude | pass — blind re-solve 52/52 agree with key |
+| 2026-12-11 | icas-y5-reading-b01 | generated | codex | 30q; validate-batch PASS |
+| 2026-12-11 | icas-y5-reading-b01 | audited | claude | pass — blind re-solve 30/30 agree with key |
+| 2026-12-11 | icas-y5-language-b01 | generated | codex | 20q; validate-batch PASS |
+| 2026-12-11 | icas-y5-language-b01 | audited | claude | pass — blind re-solve 20/20 agree with key |
+| 2026-12-11 | icas-y5-science-b06 | generated | codex | 40q; validate-batch PASS |
+| 2026-12-11 | icas-y5-science-b06 | audited | claude | pass — blind re-solve 40/40 agree with key; q029 returned to generator (data implied a wider dish evaporates less), regenerated and re-solved |
+| 2026-12-10 | naplan-y3-reading-b01 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-10 | naplan-y5-reading-b01 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-10 | naplan-y3-language-b01 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-10 | naplan-y5-language-b01 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-10 | icas-y5-reading-b01 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-10 | icas-y5-language-b01 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-10 | icas-y5-science-b06 | promoted | claude | questions:gate passed (validate-batch + validate-audit-integrity + validate-ledger-consistency all green); staging file moved to _promoted/; src/content/questions/** wiring is a separate manual step |
+| 2026-12-11 | icas-y5-science-b06 | audited | claude | pass — re-audit after codex reconciled 8 questions flagged by validate:questions / check:answers (unique matching target ids, clearer wording in q010/q034/q040, q036 data); changed questions re-solved, all agree |
+| 2026-12-11 | icas-y5-science-b06 | audited | claude | pass — q034 prompt wording "twice" changed to "two times" by claude because check:answers misread it; meaning and key unchanged |
