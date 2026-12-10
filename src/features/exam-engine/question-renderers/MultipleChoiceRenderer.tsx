@@ -26,7 +26,7 @@ export function MultipleChoiceRenderer({
       disabled={disabled}
       aria-describedby={instructionsId}
     >
-      <legend className={`text-lg font-semibold text-ink ${promptLayoutClass(question.examStyle)}`.trim()}>
+      <legend className={`text-lg font-semibold text-ink ${promptLayoutClass(question.prompt)}`.trim()}>
         {question.prompt}
       </legend>
 

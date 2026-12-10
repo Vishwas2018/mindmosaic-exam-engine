@@ -9,6 +9,7 @@ import tailwindcss from "@tailwindcss/postcss";
 
 import { publishedExamBank } from "@/content/questions/practice-bank";
 import { getSourceManifestForQuestion } from "@/features/content-governance/approval-verification";
+import { CONTENT_HOLDS } from "@/features/content-governance/content-holds";
 import { programmeIdForQuestion } from "@/features/content-governance/gate-config";
 import { canonicalQuestionHash } from "@/features/content-governance/publication-integrity";
 import { getWorkspaceRoot } from "@/features/question-factory/config";
@@ -17,6 +18,7 @@ import { FsFactoryRepository } from "@/features/question-factory/storage";
 import { parseCandidateQuestion } from "@/features/question-factory/validation";
 import { ExamQuestion } from "@/features/exam-engine/components/ExamQuestion";
 import { toCandidateQuestion } from "@/features/exam-engine/types/candidate-question";
+import { getPublicationEligibility } from "@/server/publication-evidence";
 import type { Question } from "@/schemas/question.schema";
 import { evaluateQuestionCorrectness } from "./check-question-correctness.mjs";
 import { loadWritingDraftSubjects } from "./lib/writing-draft-tasks";
@@ -35,6 +37,7 @@ function parseCliArgs(args: readonly string[]): {
   programme?: string;
   skill?: string;
   limit: number;
+  offset: number;
   candidateIds?: string[];
   outDir: string;
   csvPath?: string;
@@ -47,6 +50,7 @@ function parseCliArgs(args: readonly string[]): {
   let outDir = "content/question-factory/reports/human-approval";
   let skill: string | undefined;
   let limit = 25;
+  let offset = 0;
   let csvPath: string | undefined;
   let htmlPath: string | undefined;
 
@@ -58,6 +62,8 @@ function parseCliArgs(args: readonly string[]): {
       skill = args[++i];
     } else if (arg === "--limit" && args[i + 1]) {
       limit = Number(args[++i]);
+    } else if (arg === "--offset" && args[i + 1]) {
+      offset = Number(args[++i]);
     } else if (arg === "--candidate-ids" && args[i + 1]) {
       candidateIds = args[++i].split(",").map((s) => s.trim()).filter(Boolean);
     } else if (arg === "--out-dir" && args[i + 1]) {
@@ -77,10 +83,11 @@ function parseCliArgs(args: readonly string[]): {
     throw new Error("--writing builds a sheet of writing prompts; it cannot be combined with --programme, --skill or --candidate-ids.");
   }
   if (!programme && !writing) {
-    throw new Error("Usage: content:review-sheet -- --programme <id> [--skill <skillId>] [--limit 25] | --writing [--limit 25]");
+    throw new Error("Usage: content:review-sheet -- --programme <id> [--skill <skillId>] [--limit 25] [--offset 0] | --writing [--limit 25]");
   }
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 25) throw new Error("--limit must be an integer from 1 to 25.");
-  return { programme, skill, limit, candidateIds, outDir, csvPath, htmlPath, writing };
+  if (!Number.isSafeInteger(offset) || offset < 0) throw new Error("--offset must be a non-negative integer.");
+  return { programme, skill, limit, offset, candidateIds, outDir, csvPath, htmlPath, writing };
 }
 
 function escapeCsvCell(val: string | number | null | undefined): string {
@@ -184,7 +191,12 @@ async function main(): Promise<void> {
     questions = questions.filter((q) => programmeIdForQuestion(q) === options.programme);
   }
   if (options.skill) questions = questions.filter((q) => q.metadata.skill === options.skill);
-  questions = questions.slice(0, options.limit);
+  if (!options.candidateIds?.length) {
+    // Already signed, or held back for a known defect: neither belongs in front of a reviewer.
+    const signed = getPublicationEligibility().approvals;
+    questions = questions.filter((q) => !signed.has(q.id) && !Object.hasOwn(CONTENT_HOLDS, q.id));
+  }
+  questions = questions.slice(options.offset, options.offset + options.limit);
 
   if (questions.length === 0) {
     console.log("No questions matched the review criteria.");
@@ -432,6 +444,14 @@ async function main(): Promise<void> {
     }
     .checklist-table th { background: var(--color-tag-bg); }
     code { font-family: monospace; background: var(--mm-surface-quiet); padding: 0.1rem 0.3rem; border-radius: 0.25rem; overflow-wrap: anywhere; }
+    .decision { margin-top: 1.25rem; padding: 1rem; border: 2px solid var(--color-primary); border-radius: 0.75rem; }
+    .decision legend { font-weight: 700; padding: 0 0.5rem; }
+    .decision-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .decision label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+    .decision input[type="checkbox"], .decision input[type="radio"] { width: 1.25rem; height: 1.25rem; }
+    .decision-notes input { border: 1px solid var(--color-border); border-radius: 0.375rem; padding: 0.4rem; min-width: 12rem; }
+    .save-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1rem; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 0.75rem; }
+    .save-bar button { min-height: 2.75rem; padding: 0 1.25rem; border-radius: 0.5rem; background: var(--color-primary); color: #fff; font-weight: 700; }
     @media (max-width: 640px) {
       header, .question-card { padding: 1rem; }
       .student-view-box { padding: 0.75rem; }
@@ -468,7 +488,7 @@ async function main(): Promise<void> {
         <strong>Review Instructions:</strong>
         <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
           <li>Review each question against the three criteria: <strong>Correctness</strong>, <strong>Originality</strong>, and <strong>Age-appropriateness</strong>.</li>
-          <li>In the companion CSV (<code>${escapeHtml(path.basename(finalCsvPath))}</code>), record your decision (<code>approve</code>, <code>reject</code>, or <code>revise</code>).</li>
+          <li>Choose <code>approve</code>, <code>revise</code> or <code>reject</code> under each question. Nothing is chosen for you. Then press <strong>Download my decisions</strong> at the bottom. (You can fill in the companion CSV <code>${escapeHtml(path.basename(finalCsvPath))}</code> by hand instead.)</li>
           <li>For an approval, all three checks must be marked <code>yes</code>. Blank decision means not reviewed.</li>
           <li>${options.candidateIds?.length
             ? `Publish these staged candidates using <code>npm run questions:publish -- --candidate-ids ${escapeHtml(options.candidateIds.join(","))} --sheet &lt;path&gt; --reviewer "&lt;Your Full Name&gt;"</code>.`
@@ -564,12 +584,76 @@ async function main(): Promise<void> {
             </tbody>
           </table>
         </div>
+
+        <fieldset class="decision" data-question="${escapeHtml(item.question.id)}" data-hash="${escapeHtml(item.contentHash)}" data-revision="${item.revision}" data-manifest="${escapeHtml(item.sourceManifestHash ?? "")}">
+          <legend>Your decision</legend>
+          <div class="decision-row">
+            <label><input type="checkbox" data-check="correctness" /> The answer is correct</label>
+            <label><input type="checkbox" data-check="originality" /> It is original</label>
+            <label><input type="checkbox" data-check="ageAppropriateness" /> It suits Year ${item.question.yearLevel}</label>
+          </div>
+          <div class="decision-row">
+            <label><input type="radio" name="d-${idx}" value="approve" /> Approve</label>
+            <label><input type="radio" name="d-${idx}" value="revise" /> Revise</label>
+            <label><input type="radio" name="d-${idx}" value="reject" /> Reject</label>
+          </div>
+          <label class="decision-notes">Notes <input type="text" data-notes /></label>
+        </fieldset>
       </article>
       `,
         )
         .join("\n")}
     </main>
+    <div class="save-bar">
+      <span id="progress" role="status"></span>
+      <button type="button" id="save">Download my decisions</button>
+    </div>
   </div>
+  <script>
+    (function () {
+      var fields = Array.prototype.slice.call(document.querySelectorAll(".decision"));
+      var checks = ["correctness", "originality", "ageAppropriateness"];
+      var storeKey = "mm-review:" + ${JSON.stringify(sheetId)};
+      function read(field) {
+        var picked = field.querySelector("input[type=radio]:checked");
+        var row = { decision: picked ? picked.value : "", notes: field.querySelector("[data-notes]").value.replace(/[\\r\\n]+/g, " ") };
+        checks.forEach(function (c) { row[c] = field.querySelector("[data-check=" + c + "]").checked; });
+        return row;
+      }
+      function incomplete(row) { return row.decision === "approve" && !checks.every(function (c) { return row[c]; }); }
+      function cell(v) { v = String(v); return /[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+      function update() {
+        var rows = fields.map(read);
+        var bad = rows.filter(incomplete).length;
+        document.getElementById("progress").textContent =
+          rows.filter(function (r) { return r.decision; }).length + " of " + rows.length + " decided" +
+          (bad ? ". " + bad + " approved without all three boxes ticked" : "");
+        document.getElementById("save").disabled = bad > 0;
+        try { localStorage.setItem(storeKey, JSON.stringify(rows)); } catch (e) {}
+      }
+      try {
+        (JSON.parse(localStorage.getItem(storeKey)) || []).forEach(function (row, i) {
+          checks.forEach(function (c) { fields[i].querySelector("[data-check=" + c + "]").checked = row[c]; });
+          fields[i].querySelector("[data-notes]").value = row.notes;
+          if (row.decision) fields[i].querySelector("input[value=" + row.decision + "]").checked = true;
+        });
+      } catch (e) {}
+      document.addEventListener("change", update);
+      document.addEventListener("input", update);
+      document.getElementById("save").addEventListener("click", function () {
+        var lines = ["questionId,contentHash,revision,sourceManifestHash,correctness,originality,ageAppropriateness,decision,notes"];
+        fields.forEach(function (field) {
+          var row = read(field), d = field.dataset;
+          lines.push([d.question, d.hash, d.revision, d.manifest].concat(checks.map(function (c) { return row[c] ? "yes" : ""; }), [row.decision, row.notes]).map(cell).join(","));
+        });
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([lines.join("\\r\\n") + "\\r\\n"], { type: "text/csv" }));
+        link.download = ${JSON.stringify(`reviewed-${csvFileName}`)};
+        link.click();
+      });
+      update();
+    })();
+  </script>
 </body>
 </html>`;
 

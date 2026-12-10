@@ -101,8 +101,8 @@ describe("MultipleChoiceRenderer", () => {
       expect(layoutLegend("showcase-demo-amc-multiline")).toHaveClass("whitespace-pre-line");
     });
 
-    it("does not change how any other exam style displays its prompt", () => {
-      expect(layoutLegend("showcase-demo-naplan-multiline")).not.toHaveClass("whitespace-pre-line");
+    it("keeps them for every exam style, and leaves one-line prompts alone", () => {
+      expect(layoutLegend("showcase-demo-naplan-multiline")).toHaveClass("whitespace-pre-line");
       expect(render(<MultipleChoiceRenderer question={q} />).container.querySelector("legend")).not.toHaveClass(
         "whitespace-pre-line",
       );

@@ -2,6 +2,8 @@
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
+import { promptLayoutClass } from "./renderer-utils";
+
 export function HotTextRenderer({
   question,
   answer,
@@ -40,7 +42,7 @@ export function HotTextRenderer({
 
   return (
     <fieldset className="space-y-4" disabled={disabled}>
-      <legend className="text-lg font-semibold text-ink">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-ink ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       <p className="text-sm text-muted">
         Select{" "}
         {interaction.selectionMode === "single"

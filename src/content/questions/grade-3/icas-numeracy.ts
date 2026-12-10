@@ -3407,7 +3407,7 @@ export const grade3IcasNumeracy = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "A flat shape is made of 6 identical squares arranged in a plus (cross) shape. If you fold the squares up along their edges, which solid will they make?",
+    "prompt": "A flat shape is made of 6 identical squares. Four squares are joined in a straight row, and one more square is joined to each side of the second square to make a cross. If you fold the squares up along their edges, which solid will they make?",
     "options": [
       {
         "id": "pyramid",
@@ -3876,7 +3876,7 @@ export const grade3IcasNumeracy = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "The table shows prices at the school canteen. Leo buys one sandwich, one juice and one cookie. He pays with a $10 note. How much change should he get?",
+    "prompt": "The table shows prices at the school canteen. Leo buys one sandwich, one juice and one biscuit. He pays with a $10 note. How much change should he get?",
     "options": [
       {
         "id": "five-dollars",
@@ -3899,7 +3899,7 @@ export const grade3IcasNumeracy = defineQuestions([
       {
         "id": "visual-icas-y3-numeracy-e2-003-1",
         "type": "table",
-        "altText": "A canteen price list with two columns: Item and Price. Sandwich $4, Juice $2, Cookie $1.",
+        "altText": "A canteen price list with two columns: Item and Price. Sandwich $4, Juice $2, Biscuit $1.",
         "data": {
           "headers": [
             "Item",
@@ -3915,7 +3915,7 @@ export const grade3IcasNumeracy = defineQuestions([
               "$2"
             ],
             [
-              "Cookie",
+              "Biscuit",
               "$1"
             ]
           ]

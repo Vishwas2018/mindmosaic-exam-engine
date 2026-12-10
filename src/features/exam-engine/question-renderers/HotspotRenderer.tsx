@@ -4,7 +4,7 @@ import type { KeyboardEvent } from "react";
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { toDomId } from "./renderer-utils";
+import { toDomId, promptLayoutClass } from "./renderer-utils";
 
 const SELECTED_FILL = "color-mix(in srgb, var(--purple) 32%, transparent)";
 const IDLE_FILL = "color-mix(in srgb, var(--purple) 6%, transparent)";
@@ -50,7 +50,7 @@ export function HotspotRenderer({
 
   return (
     <fieldset className="space-y-4" disabled={disabled} aria-describedby={instructionsId}>
-      <legend className="text-lg font-semibold text-slate-900">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       <p className="text-sm text-slate-600">
         Select the correct region or regions on the diagram.
       </p>

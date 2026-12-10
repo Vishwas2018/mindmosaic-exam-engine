@@ -2,7 +2,7 @@
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { toDomId } from "./renderer-utils";
+import { toDomId, promptLayoutClass } from "./renderer-utils";
 
 export function ShortAnswerRenderer({
   question,
@@ -17,7 +17,7 @@ export function ShortAnswerRenderer({
 
   return (
     <div className="space-y-4">
-      <label htmlFor={inputId} className="block text-lg font-semibold text-slate-900">
+      <label htmlFor={inputId} className={`block text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>
         {question.prompt}
       </label>
       {question.instructions ? (

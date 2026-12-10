@@ -740,7 +740,7 @@ export default function ResultsPage() {
 
                       <p
                         data-testid={`review-prompt-${question.id}`}
-                        className={`mt-4 text-base font-semibold leading-7 text-plum-dark ${promptLayoutClass(question.examStyle)}`.trim()}
+                        className={`mt-4 text-base font-semibold leading-7 text-plum-dark ${promptLayoutClass(question.prompt)}`.trim()}
                       >
                         {question.prompt}
                       </p>
