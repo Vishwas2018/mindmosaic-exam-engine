@@ -65,14 +65,14 @@ describe("seededShuffle golden vector", () => {
  */
 describe("production bank version guard", () => {
   it("matches the bank shape the selection golden vector was captured against", () => {
-    expect(questionBank.length).toBe(1277);
+    expect(questionBank.length).toBe(1284);
     // Regenerated with scripts/regen-determinism-golden-vectors.mts after the
     // Grade-5 ICAS numeracy promotion, which followed the digital technologies
     // and spelling ones. The selection vector below is unchanged across all
     // three, and across the 2026-12-11 curated batches: none is Year 3 NAPLAN numeracy, so none can enter a Year 3 NAPLAN numeracy
     // selection.
     expect(hashSeed(questionBank.map((question) => question.id).join("|"))).toBe(
-      2748104479,
+      2436804770,
     );
   });
 });

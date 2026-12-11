@@ -78,7 +78,7 @@ describe("Programmes", () => {
     render(<Programmes />);
     await userEvent.click(within(tablist()).getByRole("tab", { name: /NAPLAN-style/ }));
     expect(
-      screen.getByText(/Years 3 and 5 \(Reading, Language Conventions and Years 7 and 9 to be confirmed\)/),
+      screen.getByText(/Years 3 and 5 \(Writing and Years 7 and 9 to be confirmed\)/),
     ).toBeInTheDocument();
   });
 
@@ -128,17 +128,17 @@ describe("Programmes", () => {
   describe("a programme that is still in development", () => {
     it("says so in the tab instead of showing a category or coverage", async () => {
       render(<Programmes />);
-      const icasTab = within(tablist()).getByRole("tab", { name: /ICAS-style/ });
-      expect(icasTab).toHaveTextContent("In development");
-      expect(icasTab).toHaveTextContent(/Planned: Years 3–5/);
-      expect(icasTab).not.toHaveTextContent("Assessments");
+      const tab = within(tablist()).getByRole("tab", { name: /Selective school entry-style/ });
+      expect(tab).toHaveTextContent("In development");
+      expect(tab).toHaveTextContent(/Planned: Years 5–9/);
+      expect(tab).not.toHaveTextContent("Assessments");
     });
 
     it("says it is unavailable at every year in its planned scope", async () => {
       render(<Programmes />);
-      await userEvent.click(within(tablist()).getByRole("tab", { name: /ICAS-style/ }));
+      await userEvent.click(within(tablist()).getByRole("tab", { name: /Singapore Maths/ }));
 
-      /* Year 5 is the default and sits inside ICAS-style's planned 3-5. */
+      /* Years 3 and 5 both sit inside its planned 1-8. */
       expect(screen.getByText(/In development — not available yet/)).toBeInTheDocument();
 
       await userEvent.click(screen.getByRole("button", { name: "Year 3" }));

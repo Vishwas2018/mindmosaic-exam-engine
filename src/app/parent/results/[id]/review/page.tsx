@@ -13,7 +13,9 @@ import {
 import { isParentPreviewEnabled } from "@/features/parent-dashboard/preview-mode";
 import { isSupabaseConfigured, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
+import { skillLabel } from "@/features/parent-dashboard/skill-label";
 import { fetchSittingRowsWithIdentity } from "@/server/assessment/read-dispatch";
+import { loadSittingReview } from "@/server/assessment/sitting-review";
 import type { ExamResult } from "@/features/exam-engine/scoring/exam-report";
 
 export const metadata: Metadata = {
@@ -128,33 +130,18 @@ export default async function AnswerReviewPage({ params }: AnswerReviewPageProps
 
   const title = (row.session?.config as { title?: string } | null)?.title ?? "Practice Sitting";
 
-  // Map question details to preview review items
-  const questions: PreviewAnswerReviewItem[] = (examResult.questionDetails ?? []).map((qd, idx) => {
-    let status: "correct" | "incorrect" | "unanswered" | "pending" = "correct";
-    if (qd.pendingManualReview || qd.requiresManualMarking) {
-      status = "pending";
-    } else if (!qd.attempted) {
-      status = "unanswered";
-    } else if (qd.awardedMarks === 0) {
-      status = "incorrect";
-    }
-
-    return {
-      questionNumber: idx + 1,
-      strand: "Question",
-      questionText: `Question ${idx + 1}`,
-      studentAnswer: qd.attempted ? "Submitted answer" : "Nothing — this one was left blank",
-      expectedAnswer: qd.requiresManualMarking
-        ? "Pending teacher rubric review"
-        : "Standard answer key",
-      status,
-      marksEarned: qd.awardedMarks ?? 0,
-      marksAvailable: qd.availableMarks ?? 1,
-      explanation: qd.attempted
-        ? undefined
-        : "Not answered rather than answered wrongly.",
-    };
-  });
+  const review = await loadSittingReview(supabase, sitting.sessionId);
+  const questions: PreviewAnswerReviewItem[] = (review?.items ?? []).map((item) => ({
+    questionNumber: item.number,
+    strand: item.topic ? skillLabel(item.topic) : "Question",
+    questionText: item.prompt,
+    studentAnswer: item.answered ?? "Nothing — this one was left blank",
+    expectedAnswer: item.correctAnswer ?? "Not available",
+    status: item.status,
+    marksEarned: item.earned,
+    marksAvailable: item.available,
+    explanation: item.explanation ?? undefined,
+  }));
 
   return (
     <ParentShell active="/parent/children">
@@ -165,7 +152,7 @@ export default async function AnswerReviewPage({ params }: AnswerReviewPageProps
           displayName: (profile?.display_name as string) ?? "Child",
         }}
         resultId={id}
-        questions={questions.length > 0 ? questions : PREVIEW_ANSWER_REVIEW_READING}
+        questions={questions}
         isLocalPreview={false}
       />
     </ParentShell>

@@ -26,7 +26,7 @@ describe("withdrawn approved questions", { timeout: 30_000 }, () => {
     }
     expect(getGuestExamBank("published").some((q) => q.id === id)).toBe(false);
     // Everything else approved is still served.
-    expect(getExamBank("published").length).toBe(report.approvals.size - WITHDRAWN_QUESTION_IDS.size);
+    expect(getExamBank("published").length).toBe(report.approvals.size + report.automated.size - WITHDRAWN_QUESTION_IDS.size);
     vi.unstubAllEnvs();
   });
 

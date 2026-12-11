@@ -97,27 +97,27 @@ describe("AMC-style has one catalogue entry and modules are not full papers (MT-
     expect(PROGRAMS.some((program) => program.scope?.examStyle === "amc_style")).toBe(true);
   });
 
-  it("offers each year one AMC listing on the paper picker: the module, with the full paper withheld", () => {
+  it("offers each year an AMC module and its full-length paper, with nothing withheld", () => {
     const readiness = getPatternReadiness();
     const amcPatterns = EXAM_PATTERNS.filter((pattern) => pattern.examStyle === "amc_style");
     const { shown, withheldFull } = listPatternsForPicker(amcPatterns, readiness);
 
     for (const year of [3, 5]) {
       const forYear = shown.filter((pattern) => pattern.yearLevel === year);
-      expect(forYear, `Year ${year}`).toHaveLength(1);
-      expect(forYear[0]!.presentation).toBe("practice_module");
-      expect(withheldFull.filter((paper) => paper.pattern.yearLevel === year)).toHaveLength(1);
+      expect(forYear, `Year ${year}`).toHaveLength(2);
+      expect(forYear.map((pattern) => pattern.presentation).sort()).toEqual(["full_length_practice", "practice_module"]);
+      expect(withheldFull).toEqual([]);
     }
   });
 
-  it("reports one question count per AMC listing, from the same readiness the page reads", () => {
+  it("reports the same approved question count on both of a year's AMC listings, from the same readiness the page reads", () => {
     const readiness = getPatternReadiness();
     const { shown } = listPatternsForPicker(
       EXAM_PATTERNS.filter((pattern) => pattern.examStyle === "amc_style"),
       readiness,
     );
     const counts = shown.map((pattern) => `${pattern.yearLevel}:${readiness[pattern.id]!.availableCount}`);
-    expect(new Set(counts).size).toBe(counts.length);
+    expect(new Set(counts).size).toBe(2);
   });
 
   it("keeps a paper listed when it has no module to stand for it", () => {

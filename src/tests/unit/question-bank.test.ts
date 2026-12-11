@@ -14,9 +14,9 @@ const summary = summariseQuestionBank(questionBank);
    batch (40), which followed the digital technologies and spelling
    batches; mirrors the pin in scripts/validate-question-bank.mts. */
 const EXPECTED_TYPE_COUNTS: Record<string, number> = {
-  multiple_choice: 585,
+  multiple_choice: 590,
   multiple_select: 58,
-  number_entry: 90,
+  number_entry: 92,
   fill_blank: 65,
   dropdown: 44,
   true_false: 57,
@@ -52,9 +52,10 @@ describe("production bank distribution", () => {
        reviewed questions; 965 once the Grade 5 ICAS digital technologies
        (35) and spelling (45) batches were promoted; 1,005 once the Grade 5
        ICAS numeracy batch (40) followed; 1,277 once the seven 2026-12-11
-       curated batches (272) were promoted. Exact, so content cannot change
+       curated batches (272) were promoted; 1,284 with the last seven
+       AMC-style questions. Exact, so content cannot change
        size unnoticed. */
-    expect(questionBank).toHaveLength(1277);
+    expect(questionBank).toHaveLength(1284);
     for (const question of questionBank) {
       expect(question.status).toBe("published");
       expect(question.origin).toBe("original_seed");
@@ -80,10 +81,10 @@ describe("production bank distribution", () => {
        numeracy promotion moved them to 173 and 727. The 2026-12-11 curated
        batches (272 questions) moved them to 354 and 817. Bounds stay exact so a programme's worth of content
        cannot disappear unnoticed. */
-    expect(summary.byYearLevel["year-3"]).toBeGreaterThanOrEqual(923);
-    expect(summary.byYearLevel["year-3"]).toBeLessThanOrEqual(923);
-    expect(summary.byYearLevel["year-5"]).toBeGreaterThanOrEqual(354);
-    expect(summary.byYearLevel["year-5"]).toBeLessThanOrEqual(354);
+    expect(summary.byYearLevel["year-3"]).toBeGreaterThanOrEqual(927);
+    expect(summary.byYearLevel["year-3"]).toBeLessThanOrEqual(927);
+    expect(summary.byYearLevel["year-5"]).toBeGreaterThanOrEqual(357);
+    expect(summary.byYearLevel["year-5"]).toBeLessThanOrEqual(357);
     expect(summary.byExamStyle.naplan_style).toBeGreaterThanOrEqual(460);
     expect(summary.byExamStyle.naplan_style).toBeLessThanOrEqual(460);
     expect(summary.byExamStyle.icas_style).toBeGreaterThanOrEqual(817);

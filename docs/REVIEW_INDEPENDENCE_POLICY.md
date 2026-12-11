@@ -1,5 +1,7 @@
 # Review independence policy
 
+> **Amended 2026-12-11 by [ADR-018](adr/018-owner-authorised-automated-approval.md).** Outside production, content may also be published on an owner-authorised automated approval. The factory-stage rules below are unchanged.
+
 **Status:** active · **Effective date:** 2026-07-30 (P0-C)
 **Supersedes:** the single identity-triple rule as the *sole* independence test for judgement-based content.
 **Origin:** `docs/reports/publication-288-posthoc-audit.md` §D3.

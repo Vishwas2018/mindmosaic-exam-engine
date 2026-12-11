@@ -13,7 +13,7 @@ vi.mock("@/content/questions/practice-bank", async () => {
   return { publishedExamBank: pool.questions };
 });
 vi.mock("@/server/publication-evidence", () => ({
-  getPublicationEligibility: () => ({ problems: [], approvals: new Map([...pool.approved].map((id) => [id, {}])) }),
+  getPublicationEligibility: () => ({ problems: [], automated: new Map(), approvals: new Map([...pool.approved].map((id) => [id, {}])) }),
 }));
 
 import { GET } from "@/app/api/exam/guest-bank/route";

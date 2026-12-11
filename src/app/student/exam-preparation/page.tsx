@@ -76,7 +76,7 @@ function buildFormats(): readonly FormatCard[] {
     tag: "AMC-style",
     title: "Mathematics competition style",
     body: "Multi-step reasoning and pattern problems designed to be worked rather than recalled.",
-    meta: amc.state === "in_development" ? "Not open yet" : `${yearsText(amc.years)} · Practice modules open, full-length papers not open yet`,
+    meta: amc.state === "in_development" ? "Not open yet" : `${yearsText(amc.years)} · Practice modules and full-length papers`,
     confirmed: amc.state !== "in_development",
     href: amc.state === "in_development" ? "/exam-preparation" : "/exams",
     icon: Sigma,

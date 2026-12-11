@@ -156,8 +156,8 @@ async function buildSections(): Promise<readonly Section[]> {
   const report = getPublicationEligibility();
   if (report.problems.length) throw new Error(report.problems.join("\n"));
   const servable = publishedExamBank.filter((question) => !WITHDRAWN_QUESTION_IDS.has(question.id) && !Object.hasOwn(CONTENT_HOLDS, question.id));
-  const signed: Question[] = servable.filter((question) => report.approvals.has(question.id));
-  let available = servable.filter((question) => !report.approvals.has(question.id));
+  const signed: Question[] = servable.filter((question) => report.approvals.has(question.id) || report.automated.has(question.id));
+  let available = servable.filter((question) => !report.approvals.has(question.id) && !report.automated.has(question.id));
 
   const sections: Section[] = [];
   for (const pattern of EXAM_PATTERNS) {

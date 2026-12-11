@@ -44,7 +44,7 @@ test.describe("home page", () => {
     await expect(hero).toContainText("Learn with purpose.");
     await expect(hero).toContainText("Practise with confidence.");
     await expect(page.getByRole("link", { name: "Explore programs" }).first()).toBeVisible();
-    await expect(page.getByText(/Available now: NAPLAN-style Numeracy practice and AMC-style practice modules/)).toBeVisible();
+    await expect(page.getByText(/Available now: NAPLAN-style, ICAS-style and AMC-style practice/)).toBeVisible();
   });
 
   test("Chapter 1 is a six-scene scroll story: scene copy and photographs, no slideshow, timers or pause control", async ({ page }) => {
@@ -195,7 +195,7 @@ test.describe("home page", () => {
     const chapter = page.locator('section[data-chapter="2"]');
     for (const [scene, status] of [
       ["naplan", "Limited · Years 3 & 5"],
-      ["icas", "In development"],
+      ["icas", "Limited · Years 3 & 5"],
       ["curriculum", "Limited · Years 3 & 5"],
       ["amc", "Limited · Years 3 & 5"],
       ["singapore", "In development"],

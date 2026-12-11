@@ -100,7 +100,7 @@ export default async function AdminQuestionApprovalPage({ params }: { params: Pr
               {a.revision}, content hash <span className="break-all font-mono">{a.contentHash.slice(0, 12)}</span>.
             </p>
           ) : (
-            <p className="mt-2 text-sm text-[#1f1b24]">No verified human approval is recorded for this question.</p>
+            <p className="mt-2 text-sm text-[#1f1b24]">No verified approval is recorded for this question.</p>
           )}
           <p className="mt-3 text-xs leading-relaxed text-[#4a4454]">
             Approvals for questions in the published bank are recorded as evidence records in the repository, reviewed

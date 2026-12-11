@@ -138,7 +138,7 @@ export interface AdminPublicationBatch {
 export interface AdminPublicationCheck {
   id: string;
   inBank: boolean;
-  /** A verified human approval record exists for this id. */
+  /** A verified approval record exists for this id. `approvedBy` says whether a person or automated checks gave it. */
   approved: boolean;
   approvedBy?: string;
   approvedAt?: string;
@@ -152,7 +152,7 @@ export interface AdminPublicationData {
   gates: ReturnType<typeof getAdminOverviewData>["programmes"];
   batches: AdminPublicationBatch[];
   evidenceProblems: string[];
-  totals: { manifests: number; approvals: number; served: number; authored: number };
+  totals: { manifests: number; approvals: number; automatedApprovals: number; served: number; authored: number };
   check: AdminPublicationCheck | null;
 }
 
@@ -176,7 +176,8 @@ export function getAdminPublication(checkId?: string): AdminPublicationData {
   let check: AdminPublicationCheck | null = null;
   const id = checkId?.trim();
   if (id) {
-    const approval = eligibility.approvals.get(id);
+    const auto = eligibility.automated.get(id);
+    const approval = eligibility.approvals.get(id) ?? (auto && { ...auto, approvedBy: `Automated checks (authorised by ${auto.authorisedBy})` });
     check = {
       id,
       inBank: publishedExamBank.some((q) => q.id === id),
@@ -196,6 +197,7 @@ export function getAdminPublication(checkId?: string): AdminPublicationData {
     totals: {
       manifests: facts.length,
       approvals: eligibility.approvals.size,
+      automatedApprovals: eligibility.automated.size,
       served: overview.programmes.reduce((n, p) => n + p.served, 0),
       authored: overview.authored,
     },

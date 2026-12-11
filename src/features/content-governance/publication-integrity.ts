@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { AutomatedApproval } from "./owner-authorised-approval";
 import { verifiedAmcApprovalSourceHash } from "./amc-review-source";
 
 import { hashJson } from "@/features/question-factory/provenance/content-hash";
@@ -229,7 +230,10 @@ export function validatePublicationSource(raw: unknown, question: Question):
 
 export interface PublicationEligibilityReport {
   readonly questions: readonly Question[];
+  /** Human reviews only. */
   readonly approvals: ReadonlyMap<string, HumanPublicationApproval>;
+  /** Approved by owner-authorised automated checks (ADR-018). Never a human review. */
+  readonly automated: ReadonlyMap<string, AutomatedApproval>;
   readonly excluded: readonly { questionId: string; reason: string }[];
   readonly problems: readonly string[];
 }
@@ -240,6 +244,7 @@ export function selectApprovedQuestions(
   factoryIds: ReadonlySet<string>,
   manifests: readonly unknown[],
   approvals: readonly unknown[],
+  automated: ReadonlyMap<string, AutomatedApproval> = new Map(),
 ): PublicationEligibilityReport {
   const manifestMap = new Map<string, unknown[]>();
   const approvalMap = new Map<string, unknown[]>();
@@ -253,6 +258,7 @@ export function selectApprovedQuestions(
   }
   const approved: Question[] = [];
   const verifiedApprovals = new Map<string, HumanPublicationApproval>();
+  const verifiedAutomated = new Map<string, AutomatedApproval>();
   const excluded: { questionId: string; reason: string }[] = [];
   const counts = new Map<string, number>();
   for (const q of questions) counts.set(q.id, (counts.get(q.id) ?? 0) + 1);
@@ -273,6 +279,19 @@ export function selectApprovedQuestions(
     } else if (sources.length > 0) reason = "ambiguous_curated_source";
     const externalRecords = approvalMap.get(question.id) ?? [];
     const amc = question.metadata.subject === "amc_mathematics";
+    // A human record always decides; the automated one is consulted only where there is none.
+    const machine = automated.get(question.id);
+    if (!reason && machine && externalRecords.length === 0 && embedded === undefined) {
+      if (question.answerKey.kind === "manual") reason = "automated_approval_needs_objective_key";
+      else if (machine.revision !== revision) reason = "approval_revision_mismatch";
+      else if (machine.sourceManifestHash !== sourceHash) reason = "approval_source_mismatch";
+      else if (question.status !== "published" || machine.contentHash !== canonicalQuestionHash(question)) reason = "approved_content_mismatch";
+      if (!reason) {
+        approved.push(question);
+        verifiedAutomated.set(question.id, machine);
+        continue;
+      }
+    }
     if (!reason && amc && externalRecords.length === 0) reason = "missing_external_human_approval";
     if (!reason && amc && embedded && externalRecords.length === 1 &&
         (embedded as Record<string, unknown>).fingerprint !== (externalRecords[0] as Record<string, unknown>).fingerprint) reason = "manifest_approval_record_mismatch";
@@ -294,6 +313,7 @@ export function selectApprovedQuestions(
   }
   const ids = new Set(questions.map((q) => q.id));
   for (const [id] of approvalMap) if (!ids.has(id)) problems.push(`${id}: orphan_approval`);
+  for (const [id] of automated) if (!ids.has(id)) problems.push(`${id}: orphan_approval`);
   for (const [id] of manifestMap) if (!ids.has(id)) problems.push(`${id}: orphan_manifest`);
-  return { questions: Object.freeze(approved), approvals: verifiedApprovals, excluded, problems };
+  return { questions: Object.freeze(approved), approvals: verifiedApprovals, automated: verifiedAutomated, excluded, problems };
 }

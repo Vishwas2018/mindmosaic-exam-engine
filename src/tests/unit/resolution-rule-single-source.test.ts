@@ -48,6 +48,8 @@ const RECONCILED_TABLES = [
 const ALLOWED = new Set(
   [
     "server/assessment/read-dispatch.ts",
+    // One finished sitting, question by question, behind row-level security. It never decides which model owns a sitting.
+    "server/assessment/sitting-review.ts",
     "app/api/exam/session/[id]/responses/route.ts",
     "app/api/exam/session/[id]/submit/route.ts",
     "app/api/teacher/marking/route.ts",
@@ -116,6 +118,6 @@ describe("the resolution rule has exactly one implementation", () => {
     /* A list nobody has to justify is a list that grows. Each entry above has a
        reason written next to it; this asserts the list itself has not quietly
        expanded past what step 8 left behind. */
-    expect(ALLOWED.size).toBe(5);
+    expect(ALLOWED.size).toBe(6);
   });
 });

@@ -91,7 +91,7 @@ export function ProgrammeComingSoon({
                 </p>
                 <p className="mt-0.5 font-vietnam text-sm text-plum-muted">
                   {programme.practiceHref ? (
-                    <>You can sit a shorter practice module today. The full-length paper is still being reviewed.</>
+                    <>You can sit a shorter practice module or a full-length paper today.</>
                   ) : (
                     <>
                       This track has no live practice questions yet. Nothing here can be started today &mdash;

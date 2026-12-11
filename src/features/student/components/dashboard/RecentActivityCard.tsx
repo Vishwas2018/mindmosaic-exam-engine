@@ -55,29 +55,11 @@ export function RecentActivityCard({ attempt }: { attempt: AttemptSummary | null
           </div>
           <div className="flex items-center gap-2.5 self-start md:self-auto">
             <Link
-              href="/student/engagement"
+              href={`/results/${attempt.id}`}
               className="flex min-h-11 items-center rounded-btn border border-mm-line bg-mm-tint-soft px-4 text-xs font-semibold text-primary transition-colors hover:bg-mm-tint"
             >
               Review answers
             </Link>
-            {/*
-              Placeholder — there is no per-attempt review route in this
-              codebase (see the explicit scope note in
-              app/results/ResultsColdLoad.tsx: building one means
-              rehydrating a stored attempt through the exam-engine review
-              path, called out there as its own follow-up). Pointing this at
-              /student/engagement would just duplicate "Review answers"
-              under a different label (audit D-06), so it's marked
-              coming-soon instead.
-            */}
-            <button
-              type="button"
-              title="Detailed breakdown (coming soon)"
-              aria-disabled="true"
-              className="flex min-h-11 cursor-default items-center rounded-btn border border-mm-line bg-white px-4 text-xs font-semibold text-mm-ink-soft"
-            >
-              Detailed breakdown
-            </button>
           </div>
         </div>
       ) : (

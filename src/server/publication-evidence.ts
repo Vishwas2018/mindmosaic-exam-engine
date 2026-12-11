@@ -7,6 +7,7 @@ import { allFactoryPublishedQuestions as factoryPublishedQuestions } from "@/con
 import { publishedExamBank } from "@/content/questions/practice-bank";
 import { partitionPendingAmcApprovals } from "@/features/content-governance/pending-amc-approvals";
 import { selectApprovedQuestions, type PublicationEligibilityReport } from "@/features/content-governance/publication-integrity";
+import { getAutomatedApprovals } from "./automated-approval-evidence";
 
 function readEvidence(directory: string): { records: unknown[]; problems: string[] } {
   const records: unknown[] = [];
@@ -33,9 +34,10 @@ export function getPublicationEligibility(): PublicationEligibilityReport & { re
   const reviewSources = needsPendingCheck ? readEvidence(path.join(process.cwd(), "content/review-sources/amc")) : { records: [], problems: [] };
   const partition = partitionPendingAmcApprovals(authoredIds, approvals.records,
     reviewSources.records.flatMap((record) => Array.isArray(record) ? record : [record]));
+  const automated = getAutomatedApprovals();
   const report = selectApprovedQuestions(publishedExamBank,
-    new Set(factoryPublishedQuestions.map((q) => q.id)), manifests.records, partition.publicationRecords);
-  const readProblems = [...manifests.problems, ...approvals.problems, ...reviewSources.problems];
+    new Set(factoryPublishedQuestions.map((q) => q.id)), manifests.records, partition.publicationRecords, automated.approvals);
+  const readProblems = [...manifests.problems, ...approvals.problems, ...reviewSources.problems, ...automated.problems];
   cached = { ...report, pendingPublication: partition.pending.map((record) => record.questionId).sort(), questions: readProblems.length ? Object.freeze([]) : report.questions,
     problems: [...readProblems, ...report.problems] };
   return cached;

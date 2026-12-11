@@ -7,6 +7,7 @@ import {
   selectApprovedWritingPrompts,
   type WritingPromptEligibilityReport,
 } from "@/features/content-governance/publication-integrity";
+import { getAutomatedApprovals } from "@/server/automated-approval-evidence";
 import { isWritingPreviewAllowed } from "@/features/writing/preview-gate";
 import { DEV_FIXTURE_WRITING_TASK, type WritingTask } from "@/features/writing/task";
 
@@ -53,6 +54,14 @@ export function getWritingPromptEligibility(): WritingPromptEligibilityReport {
   return cached;
 }
 
+/** Human-approved prompts, then those approved by owner-authorised checks (ADR-018). Any bad evidence serves neither. */
+function servablePrompts(): readonly WritingTask[] {
+  const signed = getWritingPromptEligibility();
+  const automated = getAutomatedApprovals();
+  if (signed.problems.length || automated.problems.length) return [];
+  return [...signed.prompts, ...automated.prompts.filter((prompt) => !signed.approvals.has(prompt.id))];
+}
+
 /**
  * The tasks a child may reach: approved prompts (the verified snapshot inside
  * each approval record) and, only when the dev preview gate is open, the
@@ -61,7 +70,7 @@ export function getWritingPromptEligibility(): WritingPromptEligibilityReport {
  */
 export function listWritingTasks(
   env: Env = process.env,
-  approved: readonly WritingTask[] = getWritingPromptEligibility().prompts,
+  approved: readonly WritingTask[] = servablePrompts(),
 ): readonly WritingTask[] {
   return isWritingPreviewAllowed(env) ? [...approved, DEV_FIXTURE_WRITING_TASK] : approved;
 }

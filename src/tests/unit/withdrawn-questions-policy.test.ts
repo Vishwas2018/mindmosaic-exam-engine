@@ -20,7 +20,7 @@ vi.mock("@/content/questions/practice-bank", async () => {
 });
 vi.mock("@/server/publication-evidence", () => ({
   // Every authored item approved: the gate's filter removes nothing.
-  getPublicationEligibility: () => ({ problems: [], approvals: new Map(pool.questions.map((q) => [q.id, {}])) }),
+  getPublicationEligibility: () => ({ problems: [], automated: new Map(), approvals: new Map(pool.questions.map((q) => [q.id, {}])) }),
 }));
 
 /* Loads the whole question bank; the 5s default is not enough on a saturated host (reproduced under CPU load). */

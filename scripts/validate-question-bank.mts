@@ -11,7 +11,7 @@
  * again on 2026-08-10 when the Grade 5 ICAS digital technologies (35) and
  * spelling (45) batches were promoted, taking it to 965. The 2026-08-11
  * promotion of the Grade 5 ICAS numeracy batch (40) takes it to 1,005. The 2026-12-11 promotion of
- * seven curated batches (272) takes it to 1,277.
+ * seven curated batches (272) takes it to 1,277, and the last seven AMC-style to 1,284.
  */
 
 import {
@@ -62,12 +62,12 @@ try {
  * range would have quietly absorbed exactly the drift this is here to
  * catch.
  */
-const EXPECTED_TOTAL = 1277;
+const EXPECTED_TOTAL = 1284;
 
 const EXPECTED_TYPE_COUNTS: Record<QuestionType, number> = {
-  multiple_choice: 585,
+  multiple_choice: 590,
   multiple_select: 58,
-  number_entry: 90,
+  number_entry: 92,
   fill_blank: 65,
   dropdown: 44,
   true_false: 57,
@@ -116,8 +116,8 @@ const VISUAL_MINIMUMS: Record<VisualType, number> = {
  * still failing if a whole programme's worth of content vanished.
  */
 const YEAR_RANGES: Record<string, readonly [number, number]> = {
-  "year-3": [923, 923],
-  "year-5": [354, 354],
+  "year-3": [927, 927],
+  "year-5": [357, 357],
 };
 
 const STYLE_RANGES: Record<string, readonly [number, number]> = {
@@ -375,7 +375,7 @@ for (const question of questionBank) {
   if (question.yearLevel !== 3 && question.yearLevel !== 5) {
     fail(`${label} has invalid year level '${question.yearLevel}'.`);
   }
-  if (!["naplan_style", "icas_style"].includes(question.examStyle)) {
+  if (!["naplan_style", "icas_style", "amc_style"].includes(question.examStyle)) {
     fail(`${label} has invalid exam style '${question.examStyle}'.`);
   }
   const { metadata } = question;

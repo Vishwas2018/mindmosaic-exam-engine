@@ -45,6 +45,7 @@ vi.mock("@/server/publication-evidence", () => ({
     problems: [],
     pendingPublication: ["Q-AMC-001"],
     approvals: new Map(),
+    automated: new Map(),
   })),
 }));
 

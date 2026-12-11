@@ -44,7 +44,7 @@ const nextConfig: NextConfig = {
       "./content/vihaan-scholarship/expansion-500/batch-*.draft.json",
       "./content/vihaan-scholarship/expansion-500/quality-coverage-report.json",
     ],
-    "/*": ["./content/question-factory/published-manifests/*.json", "./content/publication-approvals/*", "./content/publication-approvals/writing-prompts/*.json"],
+    "/*": ["./content/question-factory/published-manifests/*.json", "./content/publication-approvals/*", "./content/automated-approvals/*.json", "./content/publication-approvals/writing-prompts/*.json"],
   },
   // Landing photographs are served as AVIF where supported, WebP otherwise. 85 is the Chapter 1 hero quality.
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
