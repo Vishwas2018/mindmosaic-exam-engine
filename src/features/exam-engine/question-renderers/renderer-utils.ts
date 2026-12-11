@@ -20,6 +20,15 @@ export function optionLetterClasses(selected: boolean): string {
   ].join(" ");
 }
 
+/**
+ * Line-break handling for a question prompt. Some prompts carry a short passage,
+ * a list of clues or numbered steps on separate lines; without this the browser
+ * collapses them into one run-on paragraph and the question runs into its text.
+ */
+export function promptLayoutClass(prompt: string): string {
+  return prompt.includes("\n") ? "whitespace-pre-line" : "";
+}
+
 /** Count words in a free-text response. */
 export function countWords(value: string): number {
   const trimmed = value.trim();

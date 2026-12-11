@@ -581,7 +581,7 @@ export const grade5IcasSpelling = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "Write the word that means more than one child.",
+    "prompt": "One child is playing. Two ____ are playing.\nWrite the plural of 'child' that fits the gap.",
     "options": [],
     "visuals": [],
     "answerKey": {
@@ -1012,7 +1012,7 @@ export const grade5IcasSpelling = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "Write the plural of the word 'mouse'.",
+    "prompt": "The cat chased one mouse, and then it chased three ____.\nWrite the plural of 'mouse' that fits the gap.",
     "options": [],
     "visuals": [],
     "answerKey": {

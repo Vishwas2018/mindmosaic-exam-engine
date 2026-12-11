@@ -53,8 +53,8 @@ console.log("Shadow comparison â€” source side");
 console.log("===============================");
 
 check(plan.problems.length === 0, "the plan reports no problems", plan.problems.join("; "));
-check(plan.counts.total === 1601, `1,601 projected items (got ${plan.counts.total})`);
-check(plan.counts.curated === 1005, `1,005 curated (got ${plan.counts.curated})`);
+check(plan.counts.total === 1880, `1,880 projected items (got ${plan.counts.total})`);
+check(plan.counts.curated === 1284, `1,284 curated (got ${plan.counts.curated})`);
 check(plan.counts.factory === 596, `596 factory (got ${plan.counts.factory})`);
 check(
   plan.counts.curated + plan.counts.factory === plan.counts.total,

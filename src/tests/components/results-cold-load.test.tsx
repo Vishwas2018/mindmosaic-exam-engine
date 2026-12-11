@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockFetchAttemptHistory = vi.fn();
+vi.mock("@/components/shell/AppHeader", () => ({ AppHeader: () => null }));
 vi.mock("@/app/results/history-fetch", () => ({
   fetchAttemptHistory: () => mockFetchAttemptHistory(),
 }));
@@ -57,6 +58,7 @@ describe("ResultsColdLoad", () => {
     expect(screen.getAllByTestId("attempt-history-row")).toHaveLength(2);
     expect(screen.getByText("70%")).toBeInTheDocument();
     expect(screen.getByText("ICAS-style Reading")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ICAS-style Reading" })).toHaveAttribute("href", "/results/b");
     expect(screen.queryByText(/no results to show yet/i)).not.toBeInTheDocument();
   });
 
@@ -66,7 +68,7 @@ describe("ResultsColdLoad", () => {
     render(<ResultsColdLoad />);
 
     expect(await screen.findByText(/no results to show yet/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /set up an exam/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /choose some practice/i })).toHaveAttribute(
       "href",
       "/practice",
     );

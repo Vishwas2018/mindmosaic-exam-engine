@@ -2,7 +2,7 @@
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { optionLetterClasses, toDomId } from "./renderer-utils";
+import { optionLetterClasses, toDomId, promptLayoutClass } from "./renderer-utils";
 
 const CHOICES: ReadonlyArray<{ value: boolean; label: string }> = [
   { value: true, label: "True" },
@@ -23,7 +23,7 @@ export function TrueFalseRenderer({
 
   return (
     <fieldset className="space-y-4" disabled={disabled} aria-describedby={instructionsId}>
-      <legend className="text-lg font-semibold text-ink">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-ink ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       {question.instructions ? (
         <p id={instructionsId} className="text-sm text-muted">
           {question.instructions}

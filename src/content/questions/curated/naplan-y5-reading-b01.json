@@ -1,0 +1,2205 @@
+{
+  "questions": [
+    {
+      "id": "naplan-y5-reading-b01-001",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What did the librarian do when water dripped inside?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Mopped the floor near the door"
+        },
+        {
+          "id": "b",
+          "text": "Put a tray beneath the slot"
+        },
+        {
+          "id": "c",
+          "text": "Set a bucket by the desk"
+        },
+        {
+          "id": "d",
+          "text": "Wiped the cover with a cloth"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Look for what happens indoors in the opening paragraph. The librarian puts a tray on the floor to catch the drips.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Event detail",
+        "skill": "Find the immediate response to a problem",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-002",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What had Nella practised at home?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Holding up a metal cover"
+        },
+        {
+          "id": "b",
+          "text": "Drawing a large arrow"
+        },
+        {
+          "id": "c",
+          "text": "Counting marks on card"
+        },
+        {
+          "id": "d",
+          "text": "Turning a screwdriver"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "The words ‘At home’ take you back to a time before the repair. In that sentence, Nella is learning to turn the screwdriver without it slipping.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Character preparation",
+        "skill": "Locate a detail about an earlier action",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-003",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does Nella briefly wish she had stayed home?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She is disappointed by the job she gets."
+        },
+        {
+          "id": "b",
+          "text": "She is worried she has lost a tool."
+        },
+        {
+          "id": "c",
+          "text": "She is embarrassed by a mistake she made."
+        },
+        {
+          "id": "d",
+          "text": "She is annoyed that the library is busy."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Compare the job Nella is looking forward to with the job Grandad gives her. She has practised using the tool, but he asks her to keep people clear.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Character feelings",
+        "skill": "Infer the cause of a change in feeling",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-004",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does Nella do each time someone follows the arrow?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Moves closer to the wall"
+        },
+        {
+          "id": "b",
+          "text": "Checks the repairs on the slot"
+        },
+        {
+          "id": "c",
+          "text": "Makes a mark on the card"
+        },
+        {
+          "id": "d",
+          "text": "Points to the entrance notice"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Find ‘Each time’ and read to the end of that sentence. It describes what Nella does on the back of the arrow.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Action sequence",
+        "skill": "Identify an action repeated after an event",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-005",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does Nella stand with the arrow where people take out their books?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She can see who stops to read the notice on the door."
+        },
+        {
+          "id": "b",
+          "text": "She can see which books they want to borrow."
+        },
+        {
+          "id": "c",
+          "text": "She can guide them before they use the slot."
+        },
+        {
+          "id": "d",
+          "text": "She can keep the entrance clear for the librarian."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "The visitor missed the notice on the door. Nella puts her arrow where people are about to use the slot so they can see it at the right moment.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Problem and response",
+        "skill": "Connect a new action to an earlier observation",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-006",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does Grandad mean by ‘Seven dry books’?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nella has sent seven visitors to the desk."
+        },
+        {
+          "id": "b",
+          "text": "He has dried seven books with a cloth."
+        },
+        {
+          "id": "c",
+          "text": "The desk has seven books ready to borrow."
+        },
+        {
+          "id": "d",
+          "text": "He has tested the new cover with seven books."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Match the marks Grandad counts with the moments Nella made them. Each marks a visitor she sent inside, away from the leaking slot.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Dialogue",
+        "skill": "Interpret words by using an earlier detail",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-007",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does the final paragraph show about Nella?",
+      "stimulus": {
+        "title": "The Saturday Repair",
+        "body": "By the time the library opened on Saturday, a small puddle had formed under the returns slot. Inside, the librarian set a tray on the floor to catch the drips. Outside, Nella crouched beside her grandfather while he unpacked his tools.\n\nShe had been looking forward to helping him fix the slot. At home, he had let her practise on two bits of scrap wood until she could turn a screwdriver without it slipping. Now the librarian pointed to a notice on the entrance door: PLEASE RETURN BOOKS AT THE DESK TODAY. Nella watched one visitor walk right past it with a book tucked under his arm. He spotted the tool bag and turned back just in time.\n\nGrandad held a new metal cover against the wall. Nella reached for the screwdriver, but he shook his head. ‘I need both hands up here. You keep people away from this bit until I'm done.’\n\nFor a moment she wished she had stayed home. Then she took a sheet of scrap card from his bag. Instead of writing another notice for the door, she drew a big arrow and held it where people usually stopped to pull out their books. Each time someone followed the arrow inside, she made a tiny mark on the back.\n\nWhen the last screw went in, Grandad swept a palm over the cover and stepped down. Nella handed him the arrow. He turned it over and counted the marks. ‘Seven dry books,’ he said.\n\nOn the way home, the screwdriver rattled in the tool bag. Nella carried the arrow flat between both hands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She wants another chance to fix the slot."
+        },
+        {
+          "id": "b",
+          "text": "She hopes the library will display her card."
+        },
+        {
+          "id": "c",
+          "text": "She thinks Grandad has forgotten his tools."
+        },
+        {
+          "id": "d",
+          "text": "She takes pride in the part she played."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "At first Nella is keen to use the screwdriver. At the end, the tool is back in the bag and she is carefully carrying the arrow she made, which shows what matters to her now.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Story ending",
+        "skill": "Explain how a final image shows a change",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-008",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What holds the stick upright?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The lump of clay"
+        },
+        {
+          "id": "b",
+          "text": "The chalk ring"
+        },
+        {
+          "id": "c",
+          "text": "A crack in the paving"
+        },
+        {
+          "id": "d",
+          "text": "A hole beside the path"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Follow the instructions just after you find a place to work. They tell you to push the stick into the clay so it points straight up.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Materials",
+        "skill": "Locate the role of a listed material",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-009",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Where should you write the time of a check?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Inside the ring of chalk"
+        },
+        {
+          "id": "b",
+          "text": "Near the base of the stick"
+        },
+        {
+          "id": "c",
+          "text": "Next to the tip of the line"
+        },
+        {
+          "id": "d",
+          "text": "Across the centre of the line"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Find the first step about drawing a line. The next sentence tells you to write the time beside its tip.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Recording a mark",
+        "skill": "Find where information is to be written",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-010",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does the reader draw a ring before making the first shadow line?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To mark each line's tip"
+        },
+        {
+          "id": "b",
+          "text": "To see if the clay moves later"
+        },
+        {
+          "id": "c",
+          "text": "To show where other people may walk"
+        },
+        {
+          "id": "d",
+          "text": "To find which way the stick points"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Read the ring instruction together with the last sentence. The ring records where the clay started, so you can see later if it has moved.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Purpose of a step",
+        "skill": "Infer why a mark is made before recording",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-011",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What should you do if a cloud hides the shadow at check time?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Make a mark at the planned time"
+        },
+        {
+          "id": "b",
+          "text": "Move the stick into a brighter spot"
+        },
+        {
+          "id": "c",
+          "text": "Use the line from the earlier check"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the shadow to return"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Look for the sentence beginning ‘If a cloud blocks the Sun’. It tells you when the shadow is clear enough to mark.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Changing conditions",
+        "skill": "Retrieve an instruction for a particular situation",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-012",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "The table shows four spots checked in the morning, at midday and in the afternoon. Which spot meets the instructions to use level paving off the walkway with direct sun at all three checks?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Near the shed"
+        },
+        {
+          "id": "b",
+          "text": "At the gate"
+        },
+        {
+          "id": "c",
+          "text": "By the tank"
+        },
+        {
+          "id": "d",
+          "text": "Beside the seats"
+        }
+      ],
+      "visuals": [
+        {
+          "type": "table",
+          "id": "table-12",
+          "title": "Possible spots",
+          "altText": "Spot, surface, people walk through, then morning/midday/afternoon light. At the gate: level paving, yes, sun/sun/sun. Beside the seats: level paving, no, shade/sun/sun. By the tank: sloping paving, no, sun/sun/sun. Near the shed: level paving, no, sun/sun/sun.",
+          "data": {
+            "headers": [
+              "Spot",
+              "Surface",
+              "People walk through",
+              "Morning",
+              "Midday",
+              "Afternoon"
+            ],
+            "rows": [
+              [
+                "At the gate",
+                "Level paving",
+                "Yes",
+                "Sun",
+                "Sun",
+                "Sun"
+              ],
+              [
+                "Beside the seats",
+                "Level paving",
+                "No",
+                "Shade",
+                "Sun",
+                "Sun"
+              ],
+              [
+                "By the tank",
+                "Sloping paving",
+                "No",
+                "Sun",
+                "Sun",
+                "Sun"
+              ],
+              [
+                "Near the shed",
+                "Level paving",
+                "No",
+                "Sun",
+                "Sun",
+                "Sun"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Look for a row with level paving, no foot traffic and ‘Sun’ in all three time columns. Only the spot near the shed meets all the instructions.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Choosing a site",
+        "skill": "Combine the instructions with details in a table",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-013",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does the writer say to use the time you actually make the mark?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "So the chalk has time to dry before the next drawing"
+        },
+        {
+          "id": "b",
+          "text": "So the label tells when the shadow really looked like that"
+        },
+        {
+          "id": "c",
+          "text": "So you can tell which end of the line is the shadow's tip"
+        },
+        {
+          "id": "d",
+          "text": "So the finished drawing shows how often the Sun went behind clouds"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "The cloud might make you wait. The label needs to tell you when the shadow had the shape you drew, even if that was later than you planned.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Purpose of detail",
+        "skill": "Explain why the procedure records actual time",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-014",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "At the second check, the stick is upright but the clay has moved. Why would it be a problem to make the second mark from the new spot?",
+      "stimulus": {
+        "title": "Marks on the Paving",
+        "body": "When the Sun lights up a stick, the stick blocks some of the light and makes a shadow. Use chalk to mark that shadow at three times on a clear day. By the end of the day you will have a record of how it changed, even though the stick stayed still.\n\nGet a short, straight stick, a lump of modelling clay and some chalk. Find a level paved place that will be in direct sunlight at all three times you plan to check. Use a spot off the walkway so people can pass without stepping over your work.\n\nPress the clay onto the paving and push the stick into it so the stick points straight up. Draw a chalk ring around the edge of the clay. Keep the stick and clay there until you have finished all three checks.\n\nAt your first check, draw a line from the edge of the clay to the tip of the shadow. Write the time beside the tip. At your next check, add a fresh line and write the new time beside its tip. Do this once more for the last check. If a cloud blocks the Sun, wait until you can see the stick's shadow clearly again. Write down the time you actually make the mark.\n\nWhen all three lines are there, compare them. Look at where they point as well as how far they reach. If you discover the clay has moved outside the ring, start a fresh set on another clear day so that all your marks begin from the same spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A line could become hard to see because the clay covers its whole length."
+        },
+        {
+          "id": "b",
+          "text": "A line could become longer because the chalk was left in direct sun."
+        },
+        {
+          "id": "c",
+          "text": "A line could end somewhere different because the stick has been moved."
+        },
+        {
+          "id": "d",
+          "text": "A line could point the wrong way because the time is written beside it."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Think about which thing the instructions are trying to keep still while the shadow changes. With a new starting point, you cannot tell from the marks alone whether a difference in where the tips land comes from a change in the Sun's position or from moving the stick.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Fair comparison",
+        "skill": "Use the procedure to judge how a mistake affects a result",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-015",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does the text call ‘wrack’?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A bare stretch of beach at low tide"
+        },
+        {
+          "id": "b",
+          "text": "A bed of plants growing under water"
+        },
+        {
+          "id": "c",
+          "text": "Small animals living in damp sand"
+        },
+        {
+          "id": "d",
+          "text": "Loose plant material washed onto the beach"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Read back from ‘This loose material’. Those words point to the tangled plant material described in the opening.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Definition",
+        "skill": "Locate the meaning of a term introduced in the text",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-016",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Which feature belongs to seagrass according to the text?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It only grows in a strip of sand on shore."
+        },
+        {
+          "id": "b",
+          "text": "It has flowers and roots."
+        },
+        {
+          "id": "c",
+          "text": "It has no true roots."
+        },
+        {
+          "id": "d",
+          "text": "It feeds on seaweed."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Find the paragraph that compares seaweed and seagrass. It calls seagrass a flowering plant, which means it has flowers.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Plant features",
+        "skill": "Locate a feature of an organism",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-017",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why might a beach hopper stay in a heap of wrack?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It waits for fish to swim into the heap."
+        },
+        {
+          "id": "b",
+          "text": "It uses the heap to catch fresh seeds."
+        },
+        {
+          "id": "c",
+          "text": "It finds both shelter and food there."
+        },
+        {
+          "id": "d",
+          "text": "It needs the heap to reach the waves."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Look for both things the beach hopper does in wrack. It shelters there and eats material as it breaks down.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Food and shelter",
+        "skill": "Connect an animal's location with its needs",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-018",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does the writer describe the same heap from a walker's and a bird's point of view?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To show why an untidy heap can still be useful"
+        },
+        {
+          "id": "b",
+          "text": "To explain why birds prefer beaches with no people"
+        },
+        {
+          "id": "c",
+          "text": "To show how walkers can tell when the tide will turn"
+        },
+        {
+          "id": "d",
+          "text": "To explain how birds sort one kind of plant from another"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "The walker sees something that looks like rubbish, while a shorebird may find food. Putting those views together shows why the heap has value.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Point of view",
+        "skill": "Explain the effect of placing two views side by side",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-019",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "In ‘Waves can carry some of it back out to sea’, what does ‘it’ refer to?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The damp sand below"
+        },
+        {
+          "id": "b",
+          "text": "The rubbish left by walkers"
+        },
+        {
+          "id": "c",
+          "text": "The water from the tide"
+        },
+        {
+          "id": "d",
+          "text": "The wrack on the beach"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Read the sentence just before the one about waves. It names wrack as the thing that changes from visit to visit.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Reference words",
+        "skill": "Use the surrounding sentences to identify a reference",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-020",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "The table shows three visits to Shell Corner. Which statement can be supported by the records alone?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The heap at the steps was carried out to sea on Wednesday."
+        },
+        {
+          "id": "b",
+          "text": "The wrack reached higher up the steps on Tuesday than on Monday."
+        },
+        {
+          "id": "c",
+          "text": "The heap at the steps stayed the same size from Monday until Tuesday."
+        },
+        {
+          "id": "d",
+          "text": "The ramp had no wrack at any time between the three visits."
+        }
+      ],
+      "visuals": [
+        {
+          "type": "table",
+          "id": "table-20",
+          "title": "Shell Corner field notes",
+          "altText": "Visits at 9 am. Monday: bottom step only had wrack, ramp had none. Tuesday: bottom two steps had wrack, ramp had none. Wednesday: steps had none, ramp had a thin strip of wrack.",
+          "data": {
+            "headers": [
+              "Visit",
+              "At the steps",
+              "At the ramp"
+            ],
+            "rows": [
+              [
+                "Monday, 9 am",
+                "Wrack on bottom step only",
+                "No wrack"
+              ],
+              [
+                "Tuesday, 9 am",
+                "Wrack on bottom two steps",
+                "No wrack"
+              ],
+              [
+                "Wednesday, 9 am",
+                "No wrack",
+                "Thin strip of wrack"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Compare which steps had wrack on Monday and Tuesday. The notes record what was there at each visit, so they can show how far up the steps it reached.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Evidence limits",
+        "skill": "Judge which claim a record supports",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-021",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Which observation would give the strongest support for the idea that wrack helps shorebirds find food?",
+      "stimulus": {
+        "title": "Along the High-Tide Line",
+        "body": "After the tide goes out, you might see a tangled strip of plant material lying across a sandy beach. It often includes pieces of seagrass and seaweed that have washed ashore. This loose material is called wrack. On some days it lies in heaps. On others it forms a thin line with gaps.\n\nSeaweed and seagrass can both be part of the same heap, but they are different. Seagrass is a flowering plant with roots, even though it grows in the sea. Seaweeds can have parts that look like leaves or roots, but they do not have true roots or flowers.\n\nLook closely at a damp clump of wrack and you may spot a tiny creature springing away from it. Beach hoppers are small animals that shelter in wrack and feed on decaying material. Shorebirds searching the tideline may stop to pick out small animals from the heaps. What looks like a pile of rubbish to a person out walking may be a good place for a bird to find a meal.\n\nWrack changes from one visit to the next. Waves can carry some of it back out to sea, and a later tide can leave fresh material behind. A bare patch on Friday does not tell you what was on that stretch of beach on Thursday. That is why someone keeping a beach record writes down the place and time of each visit, along with what they find."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A shorebird pulls a beach hopper from a clump."
+        },
+        {
+          "id": "b",
+          "text": "A shorebird walks across a heap to reach the sea."
+        },
+        {
+          "id": "c",
+          "text": "A shorebird rests beside a clump."
+        },
+        {
+          "id": "d",
+          "text": "A shorebird calls as another bird flies over the heap."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Look for a detail that joins the bird, its food and the heap in a single action. Taking a beach hopper from the clump shows how the wrack helps the bird find prey.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Convincing evidence",
+        "skill": "Select evidence for a link explained across a paragraph",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-022",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Where in the park does the writer suggest putting a new seat?",
+      "stimulus": {
+        "title": "A Small Change at Wattle Park",
+        "body": "At the far end of Wattle Park, the path bends beside a broad gum tree. It is a good place to watch the oval, but anyone who wants to sit has to take the picnic rug out of their bag or go back to the playground. I think the park should have a bench near the bend.\n\nMy little brother can race to the end of the path and back before I have finished tying a shoelace. Our neighbour usually takes the same walk with us, but she likes to stop halfway. At present she just stands there while we wait. With a bench, she could sit for a few minutes and then finish the walk with us. A seat might also tempt people to stop and chat when they would usually hurry past.\n\nSome people say another picnic table would be more useful. A table would suit families who want to spread out lunch, but there are tables near the playground already. At the bend, there is no need to make room for a whole picnic. We need somewhere for people to sit briefly.\n\nOf course, a bench should not squeeze people off the path. It should face the oval and leave enough room beside it for a wheelchair user to stop next to someone on the seat. Before choosing a spot, the council could mark out the space and let park users try it. A little planning now could make that part of the park easier for more of us to enjoy."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Beside the picnic tables"
+        },
+        {
+          "id": "b",
+          "text": "At the edge of the playground"
+        },
+        {
+          "id": "c",
+          "text": "Near the bend in the path"
+        },
+        {
+          "id": "d",
+          "text": "By the entrance to the park"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Read the last sentence of the opening paragraph. It tells you which part of the park the writer has in mind.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Setting",
+        "skill": "Locate the intended area for a proposed change",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "persuasive"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-023",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does the writer say the park already provides near the playground?",
+      "stimulus": {
+        "title": "A Small Change at Wattle Park",
+        "body": "At the far end of Wattle Park, the path bends beside a broad gum tree. It is a good place to watch the oval, but anyone who wants to sit has to take the picnic rug out of their bag or go back to the playground. I think the park should have a bench near the bend.\n\nMy little brother can race to the end of the path and back before I have finished tying a shoelace. Our neighbour usually takes the same walk with us, but she likes to stop halfway. At present she just stands there while we wait. With a bench, she could sit for a few minutes and then finish the walk with us. A seat might also tempt people to stop and chat when they would usually hurry past.\n\nSome people say another picnic table would be more useful. A table would suit families who want to spread out lunch, but there are tables near the playground already. At the bend, there is no need to make room for a whole picnic. We need somewhere for people to sit briefly.\n\nOf course, a bench should not squeeze people off the path. It should face the oval and leave enough room beside it for a wheelchair user to stop next to someone on the seat. Before choosing a spot, the council could mark out the space and let park users try it. A little planning now could make that part of the park easier for more of us to enjoy."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A row of benches"
+        },
+        {
+          "id": "b",
+          "text": "Chairs beside the path"
+        },
+        {
+          "id": "c",
+          "text": "A shelf of picnic rugs"
+        },
+        {
+          "id": "d",
+          "text": "Picnic tables"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Look where the writer replies to the people who want another table. That paragraph tells you where the present tables are.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Existing facilities",
+        "skill": "Find a detail used in a counterargument",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "persuasive"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-024",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does the writer tell us about walking with the neighbour?",
+      "stimulus": {
+        "title": "A Small Change at Wattle Park",
+        "body": "At the far end of Wattle Park, the path bends beside a broad gum tree. It is a good place to watch the oval, but anyone who wants to sit has to take the picnic rug out of their bag or go back to the playground. I think the park should have a bench near the bend.\n\nMy little brother can race to the end of the path and back before I have finished tying a shoelace. Our neighbour usually takes the same walk with us, but she likes to stop halfway. At present she just stands there while we wait. With a bench, she could sit for a few minutes and then finish the walk with us. A seat might also tempt people to stop and chat when they would usually hurry past.\n\nSome people say another picnic table would be more useful. A table would suit families who want to spread out lunch, but there are tables near the playground already. At the bend, there is no need to make room for a whole picnic. We need somewhere for people to sit briefly.\n\nOf course, a bench should not squeeze people off the path. It should face the oval and leave enough room beside it for a wheelchair user to stop next to someone on the seat. Before choosing a spot, the council could mark out the space and let park users try it. A little planning now could make that part of the park easier for more of us to enjoy."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To show how a nearby seat could help someone finish a walk"
+        },
+        {
+          "id": "b",
+          "text": "To show why a shorter route would be better for young children"
+        },
+        {
+          "id": "c",
+          "text": "To show how visitors use the path to reach the picnic tables"
+        },
+        {
+          "id": "d",
+          "text": "To show why walkers should try to keep up with one another"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "The neighbour already pauses halfway and then keeps going. That example shows what difference a place to rest could make on an ordinary walk.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Personal example",
+        "skill": "Identify how a story supports a practical benefit",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "persuasive"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-025",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "The council marks out Layout 2 first. The plan calls for a view of the oval, a clear path and space to stop beside the bench. Which change is needed?",
+      "stimulus": {
+        "title": "A Small Change at Wattle Park",
+        "body": "At the far end of Wattle Park, the path bends beside a broad gum tree. It is a good place to watch the oval, but anyone who wants to sit has to take the picnic rug out of their bag or go back to the playground. I think the park should have a bench near the bend.\n\nMy little brother can race to the end of the path and back before I have finished tying a shoelace. Our neighbour usually takes the same walk with us, but she likes to stop halfway. At present she just stands there while we wait. With a bench, she could sit for a few minutes and then finish the walk with us. A seat might also tempt people to stop and chat when they would usually hurry past.\n\nSome people say another picnic table would be more useful. A table would suit families who want to spread out lunch, but there are tables near the playground already. At the bend, there is no need to make room for a whole picnic. We need somewhere for people to sit briefly.\n\nOf course, a bench should not squeeze people off the path. It should face the oval and leave enough room beside it for a wheelchair user to stop next to someone on the seat. Before choosing a spot, the council could mark out the space and let park users try it. A little planning now could make that part of the park easier for more of us to enjoy."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave more room beside the seat"
+        },
+        {
+          "id": "b",
+          "text": "Change which way the bench faces"
+        },
+        {
+          "id": "c",
+          "text": "Make more room on the path"
+        },
+        {
+          "id": "d",
+          "text": "Move the seat closer to the path"
+        }
+      ],
+      "visuals": [
+        {
+          "type": "table",
+          "id": "table-25",
+          "title": "Trial layouts at the bend",
+          "altText": "Layout, bench faces, path clear, space beside bench. Layout 1: oval, no, yes. Layout 2: gum tree, yes, yes. Layout 3: oval, yes, yes. Layout 4: oval, yes, no.",
+          "data": {
+            "headers": [
+              "Layout",
+              "Bench faces",
+              "Path stays clear",
+              "Space beside bench"
+            ],
+            "rows": [
+              [
+                "Layout 1",
+                "Oval",
+                "No",
+                "Yes"
+              ],
+              [
+                "Layout 2",
+                "Gum tree",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "Layout 3",
+                "Oval",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "Layout 4",
+                "Oval",
+                "Yes",
+                "No"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Compare the writer's plan with the row for Layout 2. The row already shows a clear path and space beside the seat, so the part that needs to change is the view.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Checking a layout",
+        "skill": "Compare a proposed layout with goals in the text",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "persuasive"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-026",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does ‘squeeze people off the path’ mean here?",
+      "stimulus": {
+        "title": "A Small Change at Wattle Park",
+        "body": "At the far end of Wattle Park, the path bends beside a broad gum tree. It is a good place to watch the oval, but anyone who wants to sit has to take the picnic rug out of their bag or go back to the playground. I think the park should have a bench near the bend.\n\nMy little brother can race to the end of the path and back before I have finished tying a shoelace. Our neighbour usually takes the same walk with us, but she likes to stop halfway. At present she just stands there while we wait. With a bench, she could sit for a few minutes and then finish the walk with us. A seat might also tempt people to stop and chat when they would usually hurry past.\n\nSome people say another picnic table would be more useful. A table would suit families who want to spread out lunch, but there are tables near the playground already. At the bend, there is no need to make room for a whole picnic. We need somewhere for people to sit briefly.\n\nOf course, a bench should not squeeze people off the path. It should face the oval and leave enough room beside it for a wheelchair user to stop next to someone on the seat. Before choosing a spot, the council could mark out the space and let park users try it. A little planning now could make that part of the park easier for more of us to enjoy."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Make the ground beside the path too steep"
+        },
+        {
+          "id": "b",
+          "text": "Encourage visitors to take a shorter walk"
+        },
+        {
+          "id": "c",
+          "text": "Cause people to sit too close to each other"
+        },
+        {
+          "id": "d",
+          "text": "Leave too little space for people to pass"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Picture the bench sticking out into the path. The writer is worried that people would run out of room to pass and have to step off.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Meaning in context",
+        "skill": "Interpret a phrase using the problem it describes",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "persuasive"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-027",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does the writer do in the third paragraph to make the suggestion more convincing?",
+      "stimulus": {
+        "title": "A Small Change at Wattle Park",
+        "body": "At the far end of Wattle Park, the path bends beside a broad gum tree. It is a good place to watch the oval, but anyone who wants to sit has to take the picnic rug out of their bag or go back to the playground. I think the park should have a bench near the bend.\n\nMy little brother can race to the end of the path and back before I have finished tying a shoelace. Our neighbour usually takes the same walk with us, but she likes to stop halfway. At present she just stands there while we wait. With a bench, she could sit for a few minutes and then finish the walk with us. A seat might also tempt people to stop and chat when they would usually hurry past.\n\nSome people say another picnic table would be more useful. A table would suit families who want to spread out lunch, but there are tables near the playground already. At the bend, there is no need to make room for a whole picnic. We need somewhere for people to sit briefly.\n\nOf course, a bench should not squeeze people off the path. It should face the oval and leave enough room beside it for a wheelchair user to stop next to someone on the seat. Before choosing a spot, the council could mark out the space and let park users try it. A little planning now could make that part of the park easier for more of us to enjoy."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Explains how to add a seat without moving the existing tables"
+        },
+        {
+          "id": "b",
+          "text": "Lists the people who would use a table, then invites them to choose a spot"
+        },
+        {
+          "id": "c",
+          "text": "Agrees that a table has a use and gives a reason to choose a bench here"
+        },
+        {
+          "id": "d",
+          "text": "Compares two places for a table, then picks the one nearest the playground"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "First notice that the writer gives a reason someone might want a table. Then look for the reply: tables are already available, and a quick rest at the bend calls for a seat.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Reply to an objection",
+        "skill": "Explain why a concession helps the writer make a case",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "persuasive"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-028",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Where is the glove when the speaker first sees it?",
+      "stimulus": {
+        "title": "Before the Shops Open",
+        "body": "At half past six I follow Dad\npast the shops with their eyelids down.\nThe baker's window is dark,\nthe florist's buckets stand empty,\nand the bus stop holds\none damp glove on its seat.\n\nI like this hour.\nI can hear our shoes take turns\non each square of footpath.\nI can hear the click\nwhen Dad lets his keys\ndrop back into his pocket.\n\nOutside the newsagency\na woman in blue gloves\nsweeps a line of leaves\naway from the door.\nA few skate back, so lightly\nthey hardly seem to touch the ground.\n\nWe stop at the crossing.\nThere are no cars to wait for,\nbut a pigeon is taking its time\nin the middle of the white stripes,\nstepping like someone\nwho has all day to get there.\n\nOn the way home the bakery is lit.\nWarm air smells of fresh bread.\nA bus sighs against the kerb\nand lets out a crowd of voices.\nSomeone has moved the damp glove\nto the top of the timetable case.\n\nI look back for the woman\nwith the broom. She is gone.\nPeople stream past her doorway\nwithout looking down.\nAll morning their feet will land\nwhere she has already been."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On top of the timetable case"
+        },
+        {
+          "id": "b",
+          "text": "On a seat at the bus stop"
+        },
+        {
+          "id": "c",
+          "text": "Beside the florist's buckets"
+        },
+        {
+          "id": "d",
+          "text": "On the edge of the crossing"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Follow the walk in the first stanza until the speaker reaches the bus stop. The last line of that stanza puts the glove on the seat.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Poem detail",
+        "skill": "Locate where an object first appears",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "poetry"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-029",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does ‘the shops with their eyelids down’ suggest about the shops?",
+      "stimulus": {
+        "title": "Before the Shops Open",
+        "body": "At half past six I follow Dad\npast the shops with their eyelids down.\nThe baker's window is dark,\nthe florist's buckets stand empty,\nand the bus stop holds\none damp glove on its seat.\n\nI like this hour.\nI can hear our shoes take turns\non each square of footpath.\nI can hear the click\nwhen Dad lets his keys\ndrop back into his pocket.\n\nOutside the newsagency\na woman in blue gloves\nsweeps a line of leaves\naway from the door.\nA few skate back, so lightly\nthey hardly seem to touch the ground.\n\nWe stop at the crossing.\nThere are no cars to wait for,\nbut a pigeon is taking its time\nin the middle of the white stripes,\nstepping like someone\nwho has all day to get there.\n\nOn the way home the bakery is lit.\nWarm air smells of fresh bread.\nA bus sighs against the kerb\nand lets out a crowd of voices.\nSomeone has moved the damp glove\nto the top of the timetable case.\n\nI look back for the woman\nwith the broom. She is gone.\nPeople stream past her doorway\nwithout looking down.\nAll morning their feet will land\nwhere she has already been."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They are closed for now."
+        },
+        {
+          "id": "b",
+          "text": "They are behind the speaker."
+        },
+        {
+          "id": "c",
+          "text": "They have lowered their signs."
+        },
+        {
+          "id": "d",
+          "text": "They are out of sight."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Think about what it means when someone's eyelids are down, then read the details about the dark window and empty buckets. The shops seem asleep because they have yet to open.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Figurative meaning",
+        "skill": "Interpret a comparison using surrounding details",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "poetry"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-030",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does the click of the keys help the reader notice?",
+      "stimulus": {
+        "title": "Before the Shops Open",
+        "body": "At half past six I follow Dad\npast the shops with their eyelids down.\nThe baker's window is dark,\nthe florist's buckets stand empty,\nand the bus stop holds\none damp glove on its seat.\n\nI like this hour.\nI can hear our shoes take turns\non each square of footpath.\nI can hear the click\nwhen Dad lets his keys\ndrop back into his pocket.\n\nOutside the newsagency\na woman in blue gloves\nsweeps a line of leaves\naway from the door.\nA few skate back, so lightly\nthey hardly seem to touch the ground.\n\nWe stop at the crossing.\nThere are no cars to wait for,\nbut a pigeon is taking its time\nin the middle of the white stripes,\nstepping like someone\nwho has all day to get there.\n\nOn the way home the bakery is lit.\nWarm air smells of fresh bread.\nA bus sighs against the kerb\nand lets out a crowd of voices.\nSomeone has moved the damp glove\nto the top of the timetable case.\n\nI look back for the woman\nwith the broom. She is gone.\nPeople stream past her doorway\nwithout looking down.\nAll morning their feet will land\nwhere she has already been."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "How quickly Dad wants to get home"
+        },
+        {
+          "id": "b",
+          "text": "How hard the footpath is to walk on"
+        },
+        {
+          "id": "c",
+          "text": "How soon the shops will begin to open"
+        },
+        {
+          "id": "d",
+          "text": "How quiet the street is early on"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Try to imagine hearing keys slip into a pocket while walking. The fact that this little sound stands out helps you picture the quiet street.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Sound and mood",
+        "skill": "Explain what a small sound shows about a setting",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "poetry"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-031",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does ‘skate back’ tell us about the leaves?",
+      "stimulus": {
+        "title": "Before the Shops Open",
+        "body": "At half past six I follow Dad\npast the shops with their eyelids down.\nThe baker's window is dark,\nthe florist's buckets stand empty,\nand the bus stop holds\none damp glove on its seat.\n\nI like this hour.\nI can hear our shoes take turns\non each square of footpath.\nI can hear the click\nwhen Dad lets his keys\ndrop back into his pocket.\n\nOutside the newsagency\na woman in blue gloves\nsweeps a line of leaves\naway from the door.\nA few skate back, so lightly\nthey hardly seem to touch the ground.\n\nWe stop at the crossing.\nThere are no cars to wait for,\nbut a pigeon is taking its time\nin the middle of the white stripes,\nstepping like someone\nwho has all day to get there.\n\nOn the way home the bakery is lit.\nWarm air smells of fresh bread.\nA bus sighs against the kerb\nand lets out a crowd of voices.\nSomeone has moved the damp glove\nto the top of the timetable case.\n\nI look back for the woman\nwith the broom. She is gone.\nPeople stream past her doorway\nwithout looking down.\nAll morning their feet will land\nwhere she has already been."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They stick together in a pile at the door."
+        },
+        {
+          "id": "b",
+          "text": "They glide lightly towards the door again."
+        },
+        {
+          "id": "c",
+          "text": "They rise quickly above the woman's head."
+        },
+        {
+          "id": "d",
+          "text": "They roll in circles at the edge of the road."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Read the two lines after ‘skate back’. The leaves barely touch the ground, so you can picture them sliding lightly towards the place they came from.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Word choice",
+        "skill": "Infer a quality of movement from a verb and its context",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "poetry"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-032",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "In the fourth stanza a pigeon takes its time. In the last stanza people ‘stream past’. What does putting these moments in the same poem show?",
+      "stimulus": {
+        "title": "Before the Shops Open",
+        "body": "At half past six I follow Dad\npast the shops with their eyelids down.\nThe baker's window is dark,\nthe florist's buckets stand empty,\nand the bus stop holds\none damp glove on its seat.\n\nI like this hour.\nI can hear our shoes take turns\non each square of footpath.\nI can hear the click\nwhen Dad lets his keys\ndrop back into his pocket.\n\nOutside the newsagency\na woman in blue gloves\nsweeps a line of leaves\naway from the door.\nA few skate back, so lightly\nthey hardly seem to touch the ground.\n\nWe stop at the crossing.\nThere are no cars to wait for,\nbut a pigeon is taking its time\nin the middle of the white stripes,\nstepping like someone\nwho has all day to get there.\n\nOn the way home the bakery is lit.\nWarm air smells of fresh bread.\nA bus sighs against the kerb\nand lets out a crowd of voices.\nSomeone has moved the damp glove\nto the top of the timetable case.\n\nI look back for the woman\nwith the broom. She is gone.\nPeople stream past her doorway\nwithout looking down.\nAll morning their feet will land\nwhere she has already been."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "How the crossing grows safer"
+        },
+        {
+          "id": "b",
+          "text": "How walkers become more interested in the birds"
+        },
+        {
+          "id": "c",
+          "text": "How the street goes from unhurried to busy"
+        },
+        {
+          "id": "d",
+          "text": "How the speaker slows down to look at the shops"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Compare how each group moves. The single pigeon takes slow steps early on, while later the many people seem to flow past in a crowd.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Structure of the poem",
+        "skill": "Explain how a later image changes the way an earlier one reads",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "poetry"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-033",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does the poem end with feet landing where the woman has already been?",
+      "stimulus": {
+        "title": "Before the Shops Open",
+        "body": "At half past six I follow Dad\npast the shops with their eyelids down.\nThe baker's window is dark,\nthe florist's buckets stand empty,\nand the bus stop holds\none damp glove on its seat.\n\nI like this hour.\nI can hear our shoes take turns\non each square of footpath.\nI can hear the click\nwhen Dad lets his keys\ndrop back into his pocket.\n\nOutside the newsagency\na woman in blue gloves\nsweeps a line of leaves\naway from the door.\nA few skate back, so lightly\nthey hardly seem to touch the ground.\n\nWe stop at the crossing.\nThere are no cars to wait for,\nbut a pigeon is taking its time\nin the middle of the white stripes,\nstepping like someone\nwho has all day to get there.\n\nOn the way home the bakery is lit.\nWarm air smells of fresh bread.\nA bus sighs against the kerb\nand lets out a crowd of voices.\nSomeone has moved the damp glove\nto the top of the timetable case.\n\nI look back for the woman\nwith the broom. She is gone.\nPeople stream past her doorway\nwithout looking down.\nAll morning their feet will land\nwhere she has already been."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To show that the work done before opening time can go unseen"
+        },
+        {
+          "id": "b",
+          "text": "To explain why the woman will have to sweep again"
+        },
+        {
+          "id": "c",
+          "text": "To suggest that the busiest part of the morning is also the best time to sweep"
+        },
+        {
+          "id": "d",
+          "text": "To suggest that the speaker has been standing by the same doorway all morning"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Think about what the speaker watched the woman do before the crowds arrived. The last lines bring that quiet work to mind just as the people pass over the spot without looking down.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Ending of a poem",
+        "skill": "Infer what the ending draws attention to",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "poetry"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-034",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "On hearing the whistle during the scene, what does the actor at the window do before speaking?",
+      "stimulus": {
+        "title": "From Either Side of the Curtain",
+        "body": "Mika, on stage\n\nIn our play, I have to stand at a paper window and wait for a night bird's call. Then I shut the window and say my line. The call is just a whistle from behind the curtain, but I have practised waiting for it so often that my hand sometimes moves before I even hear it.\n\nTonight there are people in the hall for the first time. When they laugh at the joke before my line, I stand there with my fingers resting on the paper window. The laughter goes on for longer than I expect. By the time I hear the whistle, I'm sure I've been standing there for ages. I close the window and say my line too quickly. After the scene, I go straight round to the other side of the curtain to find out what happened.\n\nRen, behind the curtain\n\nFrom my stool I can see the stage, though the audience can't see me. I have a card with a short reminder for every sound I make. The card says to wait for the laughter to die down before I whistle. At the other runs there was no audience, so I always whistled as soon as the joke ended. Tonight I have to wait.\n\nAfter the scene, Mika comes round in a rush. ‘I thought you'd forgotten,’ Mika says. I show Mika the card. We hear someone out in the hall trying to copy my whistle. Mika looks at the card again, then makes the sound back. This time there is nothing to wait for."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Steps behind the curtain"
+        },
+        {
+          "id": "b",
+          "text": "Looks towards the audience"
+        },
+        {
+          "id": "c",
+          "text": "Shuts the paper window"
+        },
+        {
+          "id": "d",
+          "text": "Moves a stool across the stage"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Follow the actor's account of the scene tonight. The window closes straight after the whistle, and the spoken line comes next.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Stage action",
+        "skill": "Find an action tied to a sound",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-035",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Why does the wait feel unusually long to the actor at the window?",
+      "stimulus": {
+        "title": "From Either Side of the Curtain",
+        "body": "Mika, on stage\n\nIn our play, I have to stand at a paper window and wait for a night bird's call. Then I shut the window and say my line. The call is just a whistle from behind the curtain, but I have practised waiting for it so often that my hand sometimes moves before I even hear it.\n\nTonight there are people in the hall for the first time. When they laugh at the joke before my line, I stand there with my fingers resting on the paper window. The laughter goes on for longer than I expect. By the time I hear the whistle, I'm sure I've been standing there for ages. I close the window and say my line too quickly. After the scene, I go straight round to the other side of the curtain to find out what happened.\n\nRen, behind the curtain\n\nFrom my stool I can see the stage, though the audience can't see me. I have a card with a short reminder for every sound I make. The card says to wait for the laughter to die down before I whistle. At the other runs there was no audience, so I always whistled as soon as the joke ended. Tonight I have to wait.\n\nAfter the scene, Mika comes round in a rush. ‘I thought you'd forgotten,’ Mika says. I show Mika the card. We hear someone out in the hall trying to copy my whistle. Mika looks at the card again, then makes the sound back. This time there is nothing to wait for."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The other performer has left the stool to find a card."
+        },
+        {
+          "id": "b",
+          "text": "The audience laughs longer than the actor expects."
+        },
+        {
+          "id": "c",
+          "text": "The audience starts to copy sounds during the scene."
+        },
+        {
+          "id": "d",
+          "text": "The actor forgets when the joke is meant to end."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Compare tonight with the earlier runs from the actor's side. This is the first time people have been in the hall, and their laughter keeps going longer than expected.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Audience effect",
+        "skill": "Link a new event to a character's experience",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-036",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "Where does the person who makes the stage sounds sit?",
+      "stimulus": {
+        "title": "From Either Side of the Curtain",
+        "body": "Mika, on stage\n\nIn our play, I have to stand at a paper window and wait for a night bird's call. Then I shut the window and say my line. The call is just a whistle from behind the curtain, but I have practised waiting for it so often that my hand sometimes moves before I even hear it.\n\nTonight there are people in the hall for the first time. When they laugh at the joke before my line, I stand there with my fingers resting on the paper window. The laughter goes on for longer than I expect. By the time I hear the whistle, I'm sure I've been standing there for ages. I close the window and say my line too quickly. After the scene, I go straight round to the other side of the curtain to find out what happened.\n\nRen, behind the curtain\n\nFrom my stool I can see the stage, though the audience can't see me. I have a card with a short reminder for every sound I make. The card says to wait for the laughter to die down before I whistle. At the other runs there was no audience, so I always whistled as soon as the joke ended. Tonight I have to wait.\n\nAfter the scene, Mika comes round in a rush. ‘I thought you'd forgotten,’ Mika says. I show Mika the card. We hear someone out in the hall trying to copy my whistle. Mika looks at the card again, then makes the sound back. This time there is nothing to wait for."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On a seat among the audience"
+        },
+        {
+          "id": "b",
+          "text": "On the floor by the paper window"
+        },
+        {
+          "id": "c",
+          "text": "On a chair at the hall entrance"
+        },
+        {
+          "id": "d",
+          "text": "On a stool behind the curtain"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "The heading tells you whose account to read. In its first sentence, that person describes looking at the stage from a stool out of the audience's sight.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Position",
+        "skill": "Locate where an event takes place",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 45,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-037",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "The crowd reacts to the joke. When the hall falls quiet again, the whistle sounds. The actor hears it and speaks. Which record matches the scene?",
+      "stimulus": {
+        "title": "From Either Side of the Curtain",
+        "body": "Mika, on stage\n\nIn our play, I have to stand at a paper window and wait for a night bird's call. Then I shut the window and say my line. The call is just a whistle from behind the curtain, but I have practised waiting for it so often that my hand sometimes moves before I even hear it.\n\nTonight there are people in the hall for the first time. When they laugh at the joke before my line, I stand there with my fingers resting on the paper window. The laughter goes on for longer than I expect. By the time I hear the whistle, I'm sure I've been standing there for ages. I close the window and say my line too quickly. After the scene, I go straight round to the other side of the curtain to find out what happened.\n\nRen, behind the curtain\n\nFrom my stool I can see the stage, though the audience can't see me. I have a card with a short reminder for every sound I make. The card says to wait for the laughter to die down before I whistle. At the other runs there was no audience, so I always whistled as soon as the joke ended. Tonight I have to wait.\n\nAfter the scene, Mika comes round in a rush. ‘I thought you'd forgotten,’ Mika says. I show Mika the card. We hear someone out in the hall trying to copy my whistle. Mika looks at the card again, then makes the sound back. This time there is nothing to wait for."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Record A"
+        },
+        {
+          "id": "b",
+          "text": "Record C"
+        },
+        {
+          "id": "c",
+          "text": "Record D"
+        },
+        {
+          "id": "d",
+          "text": "Record B"
+        }
+      ],
+      "visuals": [
+        {
+          "type": "table",
+          "id": "table-37",
+          "title": "Possible records of the scene",
+          "altText": "In order. A: joke ends, whistle, laughter dies down, spoken line. B: joke ends, laughter dies down, whistle, spoken line. C: joke ends, laughter dies down, spoken line, whistle. D: joke ends, whistle, spoken line, laughter dies down.",
+          "data": {
+            "headers": [
+              "Record",
+              "First",
+              "Next",
+              "Then",
+              "Last"
+            ],
+            "rows": [
+              [
+                "Record A",
+                "Joke ends",
+                "Whistle",
+                "Laughter dies down",
+                "Spoken line"
+              ],
+              [
+                "Record B",
+                "Joke ends",
+                "Laughter dies down",
+                "Whistle",
+                "Spoken line"
+              ],
+              [
+                "Record C",
+                "Joke ends",
+                "Laughter dies down",
+                "Spoken line",
+                "Whistle"
+              ],
+              [
+                "Record D",
+                "Joke ends",
+                "Whistle",
+                "Spoken line",
+                "Laughter dies down"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "A record needs to put the joke before the audience's laughter. The space after the laughter and before the line is where the whistle belongs.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Comparing records",
+        "skill": "Match a record to a sequence in the narrative",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-038",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "What does the second account help the reader understand about the late whistle?",
+      "stimulus": {
+        "title": "From Either Side of the Curtain",
+        "body": "Mika, on stage\n\nIn our play, I have to stand at a paper window and wait for a night bird's call. Then I shut the window and say my line. The call is just a whistle from behind the curtain, but I have practised waiting for it so often that my hand sometimes moves before I even hear it.\n\nTonight there are people in the hall for the first time. When they laugh at the joke before my line, I stand there with my fingers resting on the paper window. The laughter goes on for longer than I expect. By the time I hear the whistle, I'm sure I've been standing there for ages. I close the window and say my line too quickly. After the scene, I go straight round to the other side of the curtain to find out what happened.\n\nRen, behind the curtain\n\nFrom my stool I can see the stage, though the audience can't see me. I have a card with a short reminder for every sound I make. The card says to wait for the laughter to die down before I whistle. At the other runs there was no audience, so I always whistled as soon as the joke ended. Tonight I have to wait.\n\nAfter the scene, Mika comes round in a rush. ‘I thought you'd forgotten,’ Mika says. I show Mika the card. We hear someone out in the hall trying to copy my whistle. Mika looks at the card again, then makes the sound back. This time there is nothing to wait for."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The pause is planned and is only needed when people laugh."
+        },
+        {
+          "id": "b",
+          "text": "The long pause gives the actor enough time to remember the line."
+        },
+        {
+          "id": "c",
+          "text": "The pause is added to make the joke seem funnier to the crowd."
+        },
+        {
+          "id": "d",
+          "text": "The pause is caused by a mix-up between performers."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "In the first account, the actor wonders if the whistle has been forgotten. In the second, the card explains that the pause is planned for when there is laughter, which the earlier runs had no audience to provide.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Two viewpoints",
+        "skill": "Explain how the second account changes the reader's understanding",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y5-reading-b01-039",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "naplan_style",
+      "status": "published",
+      "origin": "original_seed",
+      "prompt": "How is the final whistle different from the whistle made during the play?",
+      "stimulus": {
+        "title": "From Either Side of the Curtain",
+        "body": "Mika, on stage\n\nIn our play, I have to stand at a paper window and wait for a night bird's call. Then I shut the window and say my line. The call is just a whistle from behind the curtain, but I have practised waiting for it so often that my hand sometimes moves before I even hear it.\n\nTonight there are people in the hall for the first time. When they laugh at the joke before my line, I stand there with my fingers resting on the paper window. The laughter goes on for longer than I expect. By the time I hear the whistle, I'm sure I've been standing there for ages. I close the window and say my line too quickly. After the scene, I go straight round to the other side of the curtain to find out what happened.\n\nRen, behind the curtain\n\nFrom my stool I can see the stage, though the audience can't see me. I have a card with a short reminder for every sound I make. The card says to wait for the laughter to die down before I whistle. At the other runs there was no audience, so I always whistled as soon as the joke ended. Tonight I have to wait.\n\nAfter the scene, Mika comes round in a rush. ‘I thought you'd forgotten,’ Mika says. I show Mika the card. We hear someone out in the hall trying to copy my whistle. Mika looks at the card again, then makes the sound back. This time there is nothing to wait for."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It asks someone to be quiet so the next scene can begin on time."
+        },
+        {
+          "id": "b",
+          "text": "It is a playful reply to a sound someone makes out in the hall."
+        },
+        {
+          "id": "c",
+          "text": "It reminds a performer how to make the sound in a future scene."
+        },
+        {
+          "id": "d",
+          "text": "It signals the end of the scene instead of the start of a spoken line."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "The whistle during the play tells the actor when to close the window. At the end the actor is answering a sound from the hall, and there is no stage action to follow.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Repeated sound",
+        "skill": "Compare the role of a repeated detail across a story",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 85,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    }
+  ]
+}

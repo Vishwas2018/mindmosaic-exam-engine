@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { AttemptSummary } from "@/features/student/attempt-summary";
 
 function formatDate(iso: string): string {
@@ -49,21 +51,18 @@ export function MyProgressSessionsTable({ attempts }: { attempts: readonly Attem
                 </td>
                 <td className="px-5 py-3.5 font-semibold text-mm-ink">{attempt.subjectLabel}</td>
                 <td className="px-5 py-3.5 text-mm-muted">{attempt.title}</td>
-                <td className="whitespace-nowrap px-5 py-3.5 font-mono font-bold text-mm-ink">
+                <td className="whitespace-nowrap px-5 py-3.5 font-mono font-semibold text-mm-ink">
                   {attempt.scorePercent === null
                     ? "Pending"
                     : `${attempt.attemptedQuestions} of ${attempt.totalQuestions ?? attempt.attemptedQuestions} · ${attempt.scorePercent}%`}
                 </td>
                 <td className="px-5 py-3.5 text-right">
-                  {/* No per-attempt review route exists (see ResultsColdLoad.tsx's scope note). */}
-                  <button
-                    type="button"
-                    title="Detailed review (coming soon)"
-                    aria-disabled="true"
-                    className="inline-flex min-h-11 cursor-default items-center text-xs font-semibold text-primary"
+                  <Link
+                    href={`/results/${attempt.id}`}
+                    className="inline-flex min-h-11 items-center text-xs font-semibold text-primary hover:underline"
                   >
                     Review answers
-                  </button>
+                  </Link>
                 </td>
               </tr>
             ))}

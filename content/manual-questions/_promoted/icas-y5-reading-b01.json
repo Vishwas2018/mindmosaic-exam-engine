@@ -1,0 +1,1728 @@
+{
+  "batchMeta": {
+    "batch": "icas-y5-reading-b01",
+    "programme": "icas-y5-reading",
+    "generatedBy": "codex",
+    "generatedAt": "2026-12-11",
+    "reviewStatus": "ready_for_final_review",
+    "auditedBy": "claude",
+    "auditVerdict": "pass",
+    "auditNotes": "",
+    "provenanceNote": ""
+  },
+  "questions": [
+    {
+      "id": "icas-y5-reading-b01-001",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What was Suri’s knock meant to sound like?",
+      "stimulus": {
+        "title": "The Winter Concert",
+        "body": "The bowls club had lent its hall to the school for the winter concert. At rehearsal, Suri stood behind the curtain holding two wooden blocks. She had one job: to knock them together just after the choir sang the word ‘train’. The knock was meant to sound like a carriage rattling over a join in the track.\n\nFrom where Suri stood, the red curtain hid the singers. She could hear them easily enough, but their song had the word ‘train’ in it three times. At the first rehearsal she knocked too early. At the second she waited so long that the piano had already started the next song.\n\nDuring the break, Leon fetched a spare music stand. He set it in the narrow gap beside the curtain and clipped a sheet of white card to it. From the stage, he could reach the stand without turning away from the audience. They tried again. At the right moment, Leon flipped the card over. The back was bright yellow. Knock!\n\nAt the concert that evening, the audience never saw the card change colour. From her little patch of floor, Suri saw nothing else quite so clearly.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A train slowing down at a station"
+        },
+        {
+          "id": "b",
+          "text": "A whistle sounding as a train leaves"
+        },
+        {
+          "id": "c",
+          "text": "A carriage going over a join in the track"
+        },
+        {
+          "id": "d",
+          "text": "A carriage door shutting at a platform"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Look for the reason given just after Suri’s job is described. The story links the knock to the moment a carriage passes over a join in the track.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Story details",
+        "skill": "Find what an object represents",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-002",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What went wrong at the second rehearsal?",
+      "stimulus": {
+        "title": "The Winter Concert",
+        "body": "The bowls club had lent its hall to the school for the winter concert. At rehearsal, Suri stood behind the curtain holding two wooden blocks. She had one job: to knock them together just after the choir sang the word ‘train’. The knock was meant to sound like a carriage rattling over a join in the track.\n\nFrom where Suri stood, the red curtain hid the singers. She could hear them easily enough, but their song had the word ‘train’ in it three times. At the first rehearsal she knocked too early. At the second she waited so long that the piano had already started the next song.\n\nDuring the break, Leon fetched a spare music stand. He set it in the narrow gap beside the curtain and clipped a sheet of white card to it. From the stage, he could reach the stand without turning away from the audience. They tried again. At the right moment, Leon flipped the card over. The back was bright yellow. Knock!\n\nAt the concert that evening, the audience never saw the card change colour. From her little patch of floor, Suri saw nothing else quite so clearly.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Suri knocked after the next song had started"
+        },
+        {
+          "id": "b",
+          "text": "Suri dropped a block as the choir began to sing"
+        },
+        {
+          "id": "c",
+          "text": "Suri missed the word because the piano was too loud"
+        },
+        {
+          "id": "d",
+          "text": "Suri knocked before her turn in the choir’s song"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Follow the time clues ‘at the first rehearsal’ and ‘at the second’. The piano starting the next song shows that Suri was late on her second try.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Sequence",
+        "skill": "Track the order of rehearsals",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-003",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the curtain stop Suri from doing?",
+      "stimulus": {
+        "title": "The Winter Concert",
+        "body": "The bowls club had lent its hall to the school for the winter concert. At rehearsal, Suri stood behind the curtain holding two wooden blocks. She had one job: to knock them together just after the choir sang the word ‘train’. The knock was meant to sound like a carriage rattling over a join in the track.\n\nFrom where Suri stood, the red curtain hid the singers. She could hear them easily enough, but their song had the word ‘train’ in it three times. At the first rehearsal she knocked too early. At the second she waited so long that the piano had already started the next song.\n\nDuring the break, Leon fetched a spare music stand. He set it in the narrow gap beside the curtain and clipped a sheet of white card to it. From the stage, he could reach the stand without turning away from the audience. They tried again. At the right moment, Leon flipped the card over. The back was bright yellow. Knock!\n\nAt the concert that evening, the audience never saw the card change colour. From her little patch of floor, Suri saw nothing else quite so clearly.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Standing close to the front of the hall"
+        },
+        {
+          "id": "b",
+          "text": "Hearing the word ‘train’ in the song"
+        },
+        {
+          "id": "c",
+          "text": "Reaching the blocks beside her"
+        },
+        {
+          "id": "d",
+          "text": "Seeing the choir from her spot"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Reread the two sentences that describe where Suri stands. The curtain hides the singers, and the next sentence says she can still hear them.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Setting",
+        "skill": "Identify what a character can see or hear",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-004",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the single word ‘Knock!’ let the reader imagine?",
+      "stimulus": {
+        "title": "The Winter Concert",
+        "body": "The bowls club had lent its hall to the school for the winter concert. At rehearsal, Suri stood behind the curtain holding two wooden blocks. She had one job: to knock them together just after the choir sang the word ‘train’. The knock was meant to sound like a carriage rattling over a join in the track.\n\nFrom where Suri stood, the red curtain hid the singers. She could hear them easily enough, but their song had the word ‘train’ in it three times. At the first rehearsal she knocked too early. At the second she waited so long that the piano had already started the next song.\n\nDuring the break, Leon fetched a spare music stand. He set it in the narrow gap beside the curtain and clipped a sheet of white card to it. From the stage, he could reach the stand without turning away from the audience. They tried again. At the right moment, Leon flipped the card over. The back was bright yellow. Knock!\n\nAt the concert that evening, the audience never saw the card change colour. From her little patch of floor, Suri saw nothing else quite so clearly.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The noise of the stand falling over"
+        },
+        {
+          "id": "b",
+          "text": "The noise of the blocks hitting each other"
+        },
+        {
+          "id": "c",
+          "text": "The beat of the pianist starting the next song"
+        },
+        {
+          "id": "d",
+          "text": "The sound of a hand tapping on a door"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Read ‘Knock!’ straight after the card flips. The word puts the sound of Suri’s blocks into the story at the moment she makes it.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Sound in a story",
+        "skill": "Recognise a word that imitates a sound",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-005",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does Leon put the stand beside the curtain?",
+      "stimulus": {
+        "title": "The Winter Concert",
+        "body": "The bowls club had lent its hall to the school for the winter concert. At rehearsal, Suri stood behind the curtain holding two wooden blocks. She had one job: to knock them together just after the choir sang the word ‘train’. The knock was meant to sound like a carriage rattling over a join in the track.\n\nFrom where Suri stood, the red curtain hid the singers. She could hear them easily enough, but their song had the word ‘train’ in it three times. At the first rehearsal she knocked too early. At the second she waited so long that the piano had already started the next song.\n\nDuring the break, Leon fetched a spare music stand. He set it in the narrow gap beside the curtain and clipped a sheet of white card to it. From the stage, he could reach the stand without turning away from the audience. They tried again. At the right moment, Leon flipped the card over. The back was bright yellow. Knock!\n\nAt the concert that evening, the audience never saw the card change colour. From her little patch of floor, Suri saw nothing else quite so clearly.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "He can block the light coming from the hall"
+        },
+        {
+          "id": "b",
+          "text": "He can reach it while facing the audience"
+        },
+        {
+          "id": "c",
+          "text": "He can use it to hold the curtain open wider"
+        },
+        {
+          "id": "d",
+          "text": "He can keep his place in the song on it"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Find the sentence just after Leon clips on the card. It tells you that from the stage he can reach the stand without turning around.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Character actions",
+        "skill": "Locate how a character handles a task",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-006",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why is listening for the word ‘train’ tricky for Suri?",
+      "stimulus": {
+        "title": "The Winter Concert",
+        "body": "The bowls club had lent its hall to the school for the winter concert. At rehearsal, Suri stood behind the curtain holding two wooden blocks. She had one job: to knock them together just after the choir sang the word ‘train’. The knock was meant to sound like a carriage rattling over a join in the track.\n\nFrom where Suri stood, the red curtain hid the singers. She could hear them easily enough, but their song had the word ‘train’ in it three times. At the first rehearsal she knocked too early. At the second she waited so long that the piano had already started the next song.\n\nDuring the break, Leon fetched a spare music stand. He set it in the narrow gap beside the curtain and clipped a sheet of white card to it. From the stage, he could reach the stand without turning away from the audience. They tried again. At the right moment, Leon flipped the card over. The back was bright yellow. Knock!\n\nAt the concert that evening, the audience never saw the card change colour. From her little patch of floor, Suri saw nothing else quite so clearly.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She hears several people singing different words"
+        },
+        {
+          "id": "b",
+          "text": "She hears the same tune again in the next song"
+        },
+        {
+          "id": "c",
+          "text": "She hears that word more than once in the song"
+        },
+        {
+          "id": "d",
+          "text": "She hears the piano more clearly than the choir"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Check what the story tells you about the word itself. It comes up three times, so hearing it once doesn’t tell Suri that her turn has come.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Problem and solution",
+        "skill": "Recognise the cause of a repeated problem",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-007",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What will the volunteers at the advice bench do?",
+      "stimulus": {
+        "title": "Saturday at the Shed",
+        "body": "This Saturday, the Willow Lane Community Shed is opening its doors for a repair morning. You can watch someone mend an everyday object, have a go yourself or bring something to the advice bench. All activities are free.\n\nAt the advice bench, volunteers will look at small items such as a torn pencil case or a loose drawer handle. They can suggest what you’ll need for a repair. If you bring something, carry it in a bag with your name on it. Leave anything that plugs into a power point at home. The volunteers won’t be checking electrical items.\n\nThe short sessions are separate from the advice bench. You don’t need to bring a broken item to any of them. A beginner session starts with a demonstration and gives you time to practise. A practice session lets you work on your own and is for people who already know the basic steps.\n\nPlease put your bike in the rack by the side gate. The path to the front door needs to stay clear for people using the ramp. If you’re coming just to watch, there’s a row of seats near the workbench. The best thing you can bring is a pair of curious eyes.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Suggest what you’ll need to mend an item"
+        },
+        {
+          "id": "b",
+          "text": "Teach a lesson on how to use a power tool"
+        },
+        {
+          "id": "c",
+          "text": "Replace a broken object with a working one"
+        },
+        {
+          "id": "d",
+          "text": "Check whether an electrical item still works"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Read the part of the notice about the advice bench. The volunteers can look at your item and tell you what you’ll need to fix it.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Notices",
+        "skill": "Find the service described in a notice",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-008",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What should a visitor who brings a torn pencil case do?",
+      "stimulus": {
+        "title": "Saturday at the Shed",
+        "body": "This Saturday, the Willow Lane Community Shed is opening its doors for a repair morning. You can watch someone mend an everyday object, have a go yourself or bring something to the advice bench. All activities are free.\n\nAt the advice bench, volunteers will look at small items such as a torn pencil case or a loose drawer handle. They can suggest what you’ll need for a repair. If you bring something, carry it in a bag with your name on it. Leave anything that plugs into a power point at home. The volunteers won’t be checking electrical items.\n\nThe short sessions are separate from the advice bench. You don’t need to bring a broken item to any of them. A beginner session starts with a demonstration and gives you time to practise. A practice session lets you work on your own and is for people who already know the basic steps.\n\nPlease put your bike in the rack by the side gate. The path to the front door needs to stay clear for people using the ramp. If you’re coming just to watch, there’s a row of seats near the workbench. The best thing you can bring is a pair of curious eyes.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it with a volunteer at the side gate"
+        },
+        {
+          "id": "b",
+          "text": "Pin their name straight onto the torn fabric"
+        },
+        {
+          "id": "c",
+          "text": "Put it on a seat beside the workbench"
+        },
+        {
+          "id": "d",
+          "text": "Carry it in a bag with their name on it"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Find the instruction that starts ‘If you bring something’. It gives one rule for carrying an item like the pencil case into the shed.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Instructions",
+        "skill": "Apply a stated rule to a visitor’s plan",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-009",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the notice tell visitors to use the bike rack?",
+      "stimulus": {
+        "title": "Saturday at the Shed",
+        "body": "This Saturday, the Willow Lane Community Shed is opening its doors for a repair morning. You can watch someone mend an everyday object, have a go yourself or bring something to the advice bench. All activities are free.\n\nAt the advice bench, volunteers will look at small items such as a torn pencil case or a loose drawer handle. They can suggest what you’ll need for a repair. If you bring something, carry it in a bag with your name on it. Leave anything that plugs into a power point at home. The volunteers won’t be checking electrical items.\n\nThe short sessions are separate from the advice bench. You don’t need to bring a broken item to any of them. A beginner session starts with a demonstration and gives you time to practise. A practice session lets you work on your own and is for people who already know the basic steps.\n\nPlease put your bike in the rack by the side gate. The path to the front door needs to stay clear for people using the ramp. If you’re coming just to watch, there’s a row of seats near the workbench. The best thing you can bring is a pair of curious eyes.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To keep the way to the ramp clear"
+        },
+        {
+          "id": "b",
+          "text": "To show riders where to get bike repairs"
+        },
+        {
+          "id": "c",
+          "text": "To leave more seats free for visitors"
+        },
+        {
+          "id": "d",
+          "text": "To make room around the workbench"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Look at the sentence after the bike rack instruction. It tells you who needs the path and why a bike shouldn’t be left there.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Reasons for rules",
+        "skill": "Connect an instruction to its stated purpose",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-010",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What can a visitor who only wants to watch do?",
+      "stimulus": {
+        "title": "Saturday at the Shed",
+        "body": "This Saturday, the Willow Lane Community Shed is opening its doors for a repair morning. You can watch someone mend an everyday object, have a go yourself or bring something to the advice bench. All activities are free.\n\nAt the advice bench, volunteers will look at small items such as a torn pencil case or a loose drawer handle. They can suggest what you’ll need for a repair. If you bring something, carry it in a bag with your name on it. Leave anything that plugs into a power point at home. The volunteers won’t be checking electrical items.\n\nThe short sessions are separate from the advice bench. You don’t need to bring a broken item to any of them. A beginner session starts with a demonstration and gives you time to practise. A practice session lets you work on your own and is for people who already know the basic steps.\n\nPlease put your bike in the rack by the side gate. The path to the front door needs to stay clear for people using the ramp. If you’re coming just to watch, there’s a row of seats near the workbench. The best thing you can bring is a pair of curious eyes.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Work on an item without a volunteer"
+        },
+        {
+          "id": "b",
+          "text": "Start with a turn at the advice bench"
+        },
+        {
+          "id": "c",
+          "text": "Sit on a seat near the workbench"
+        },
+        {
+          "id": "d",
+          "text": "Wait beside the rack at the side gate"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Look for ‘just to watch’ near the end of the notice. That phrase leads to the place set aside for people who want to see the work.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Ways to take part",
+        "skill": "Match a visitor’s goal to an instruction",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-011",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A visitor is new to repairs and wants to try a session without booking. Which session in the guide suits them?",
+      "stimulus": {
+        "title": "Saturday at the Shed",
+        "body": "This Saturday, the Willow Lane Community Shed is opening its doors for a repair morning. You can watch someone mend an everyday object, have a go yourself or bring something to the advice bench. All activities are free.\n\nAt the advice bench, volunteers will look at small items such as a torn pencil case or a loose drawer handle. They can suggest what you’ll need for a repair. If you bring something, carry it in a bag with your name on it. Leave anything that plugs into a power point at home. The volunteers won’t be checking electrical items.\n\nThe short sessions are separate from the advice bench. You don’t need to bring a broken item to any of them. A beginner session starts with a demonstration and gives you time to practise. A practice session lets you work on your own and is for people who already know the basic steps.\n\nPlease put your bike in the rack by the side gate. The path to the front door needs to stay clear for people using the ramp. If you’re coming just to watch, there’s a row of seats near the workbench. The best thing you can bring is a pair of curious eyes.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Chain Cleaning"
+        },
+        {
+          "id": "b",
+          "text": "Zip Care"
+        },
+        {
+          "id": "c",
+          "text": "Patch Stitching"
+        },
+        {
+          "id": "d",
+          "text": "Button Basics"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-reading-b01-011-1",
+          "type": "table",
+          "title": "Session guide",
+          "altText": "Session, level, booking. Zip Care: Beginner, walk in. Button Basics: Beginner, book ahead. Chain Cleaning: Practice, walk in. Patch Stitching: Practice, book ahead.",
+          "data": {
+            "headers": [
+              "Session",
+              "Level",
+              "Booking"
+            ],
+            "rows": [
+              [
+                "Zip Care",
+                "Beginner",
+                "Walk in"
+              ],
+              [
+                "Button Basics",
+                "Beginner",
+                "Book ahead"
+              ],
+              [
+                "Chain Cleaning",
+                "Practice",
+                "Walk in"
+              ],
+              [
+                "Patch Stitching",
+                "Practice",
+                "Book ahead"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Use ‘Beginner’ for someone who’s new to repairs, then check the booking column. Zip Care is the only beginner session that doesn’t require a booking.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Session guide",
+        "skill": "Combine the notice’s descriptions with the session guide",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-012",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does ‘a pair of curious eyes’ encourage visitors to do?",
+      "stimulus": {
+        "title": "Saturday at the Shed",
+        "body": "This Saturday, the Willow Lane Community Shed is opening its doors for a repair morning. You can watch someone mend an everyday object, have a go yourself or bring something to the advice bench. All activities are free.\n\nAt the advice bench, volunteers will look at small items such as a torn pencil case or a loose drawer handle. They can suggest what you’ll need for a repair. If you bring something, carry it in a bag with your name on it. Leave anything that plugs into a power point at home. The volunteers won’t be checking electrical items.\n\nThe short sessions are separate from the advice bench. You don’t need to bring a broken item to any of them. A beginner session starts with a demonstration and gives you time to practise. A practice session lets you work on your own and is for people who already know the basic steps.\n\nPlease put your bike in the rack by the side gate. The path to the front door needs to stay clear for people using the ramp. If you’re coming just to watch, there’s a row of seats near the workbench. The best thing you can bring is a pair of curious eyes.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Check their belongings before they go home"
+        },
+        {
+          "id": "b",
+          "text": "Look around for something they can buy"
+        },
+        {
+          "id": "c",
+          "text": "Bring a friend who already knows the shed"
+        },
+        {
+          "id": "d",
+          "text": "Pay attention to how repairs are done"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Think about what curious people do when they watch someone at work. The writer gives curiosity more importance than bringing a broken item.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Playful language",
+        "skill": "Explain the meaning of a playful closing line",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-013",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The group wants to show that a model can still hold six washers before any bend is seen. Which model in the trial record could they use?",
+      "stimulus": {
+        "title": "Across the Gap",
+        "body": "How much can a sheet of paper hold? In our first model, a flat sheet lay across a gap between two low blocks. When we put washers in the middle, the paper started to dip. Soon it bent far enough for the washers to slide into the gap.\n\nFor our next model, we folded the paper up and down like a fan, then opened it partway. The folds ran from one block to the other. The folded sheet had ridges instead of a flat top. To feel a similar difference, rest the ends of a cardboard strip on two blocks and press down gently in the middle. Try it once with the strip lying flat and once with the strip standing on its long edge. Changing a shape or turning it a different way can change how easily it bends.\n\nWe tested several shapes. Every sheet came from the same packet, and we kept the gap between the blocks the same. We balanced the washers in the middle and added them one at a time. For each model, we recorded when we first saw the paper bend and when the washers fell. Some models bent for several washers before dropping their load.\n\nThe room was still when we tested the models. A real bridge has to cope with things our test left out, such as wind and loads that move from one end to the other. Our models answered a smaller question about paper and shape.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Flat sheet"
+        },
+        {
+          "id": "b",
+          "text": "Tube roll"
+        },
+        {
+          "id": "c",
+          "text": "Fan fold"
+        },
+        {
+          "id": "d",
+          "text": "Box fold"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-reading-b01-013-1",
+          "type": "table",
+          "title": "Trial record",
+          "altText": "Washers at first bend and when the load fell. Flat sheet: 2 and 4. Fan fold: 8 and 10. Tube roll: 5 and 11. Box fold: 6 and 9.",
+          "data": {
+            "headers": [
+              "Model",
+              "Washers at first bend",
+              "Washers when load fell"
+            ],
+            "rows": [
+              [
+                "Flat sheet",
+                2,
+                4
+              ],
+              [
+                "Fan fold",
+                8,
+                10
+              ],
+              [
+                "Tube roll",
+                5,
+                11
+              ],
+              [
+                "Box fold",
+                6,
+                9
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Read ‘First bend’ and look for a number above six. A bend at six is already too soon, so only the fan fold meets the rule.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Comparing results",
+        "skill": "Apply an early-bend rule to a trial record",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-014",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why did the group keep the gap between the blocks the same?",
+      "stimulus": {
+        "title": "Across the Gap",
+        "body": "How much can a sheet of paper hold? In our first model, a flat sheet lay across a gap between two low blocks. When we put washers in the middle, the paper started to dip. Soon it bent far enough for the washers to slide into the gap.\n\nFor our next model, we folded the paper up and down like a fan, then opened it partway. The folds ran from one block to the other. The folded sheet had ridges instead of a flat top. To feel a similar difference, rest the ends of a cardboard strip on two blocks and press down gently in the middle. Try it once with the strip lying flat and once with the strip standing on its long edge. Changing a shape or turning it a different way can change how easily it bends.\n\nWe tested several shapes. Every sheet came from the same packet, and we kept the gap between the blocks the same. We balanced the washers in the middle and added them one at a time. For each model, we recorded when we first saw the paper bend and when the washers fell. Some models bent for several washers before dropping their load.\n\nThe room was still when we tested the models. A real bridge has to cope with things our test left out, such as wind and loads that move from one end to the other. Our models answered a smaller question about paper and shape.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "So a change in the gap wouldn’t affect how the models compared"
+        },
+        {
+          "id": "b",
+          "text": "So each model would bend after the same number of washers"
+        },
+        {
+          "id": "c",
+          "text": "So the washers could move from one end to the other"
+        },
+        {
+          "id": "d",
+          "text": "So the group could see how the gap would affect each model’s shape"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Notice what the group changed and what it kept the same. If the gap changed as well as the shape of the paper, either change could help explain the result.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Fair comparisons",
+        "skill": "Explain why a feature stays the same in a test",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-015",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the writer suggest bending a piece of cardboard two ways?",
+      "stimulus": {
+        "title": "Across the Gap",
+        "body": "How much can a sheet of paper hold? In our first model, a flat sheet lay across a gap between two low blocks. When we put washers in the middle, the paper started to dip. Soon it bent far enough for the washers to slide into the gap.\n\nFor our next model, we folded the paper up and down like a fan, then opened it partway. The folds ran from one block to the other. The folded sheet had ridges instead of a flat top. To feel a similar difference, rest the ends of a cardboard strip on two blocks and press down gently in the middle. Try it once with the strip lying flat and once with the strip standing on its long edge. Changing a shape or turning it a different way can change how easily it bends.\n\nWe tested several shapes. Every sheet came from the same packet, and we kept the gap between the blocks the same. We balanced the washers in the middle and added them one at a time. For each model, we recorded when we first saw the paper bend and when the washers fell. Some models bent for several washers before dropping their load.\n\nThe room was still when we tested the models. A real bridge has to cope with things our test left out, such as wind and loads that move from one end to the other. Our models answered a smaller question about paper and shape.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To explain how to make paper that is as strong as cardboard"
+        },
+        {
+          "id": "b",
+          "text": "To let readers feel how turning a material can affect its bending"
+        },
+        {
+          "id": "c",
+          "text": "To show readers where to leave space for the paper to bend between the blocks"
+        },
+        {
+          "id": "d",
+          "text": "To help readers find out which sort of cardboard is thickest"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "The example asks you to turn the same piece and try again. Feeling a difference makes it easier to understand how the way a material is placed can affect how it bends.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Everyday examples",
+        "skill": "Explain how an example makes an idea clearer",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-016",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why did the group write down when the paper first bent and when the washers fell?",
+      "stimulus": {
+        "title": "Across the Gap",
+        "body": "How much can a sheet of paper hold? In our first model, a flat sheet lay across a gap between two low blocks. When we put washers in the middle, the paper started to dip. Soon it bent far enough for the washers to slide into the gap.\n\nFor our next model, we folded the paper up and down like a fan, then opened it partway. The folds ran from one block to the other. The folded sheet had ridges instead of a flat top. To feel a similar difference, rest the ends of a cardboard strip on two blocks and press down gently in the middle. Try it once with the strip lying flat and once with the strip standing on its long edge. Changing a shape or turning it a different way can change how easily it bends.\n\nWe tested several shapes. Every sheet came from the same packet, and we kept the gap between the blocks the same. We balanced the washers in the middle and added them one at a time. For each model, we recorded when we first saw the paper bend and when the washers fell. Some models bent for several washers before dropping their load.\n\nThe room was still when we tested the models. A real bridge has to cope with things our test left out, such as wind and loads that move from one end to the other. Our models answered a smaller question about paper and shape.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Washers could slide a little before sliding all the way off"
+        },
+        {
+          "id": "b",
+          "text": "The first bend made it easier to find the middle of each sheet"
+        },
+        {
+          "id": "c",
+          "text": "A model could continue to hold washers after it began to bend"
+        },
+        {
+          "id": "d",
+          "text": "A falling washer showed which block had started to move first"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Picture a sheet dipping while the washers stay on it. That dip and the later drop tell you two different things about how the model behaved.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Reading a process",
+        "skill": "Explain why two moments are recorded",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-017",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the opening question prepare the reader to find out?",
+      "stimulus": {
+        "title": "Across the Gap",
+        "body": "How much can a sheet of paper hold? In our first model, a flat sheet lay across a gap between two low blocks. When we put washers in the middle, the paper started to dip. Soon it bent far enough for the washers to slide into the gap.\n\nFor our next model, we folded the paper up and down like a fan, then opened it partway. The folds ran from one block to the other. The folded sheet had ridges instead of a flat top. To feel a similar difference, rest the ends of a cardboard strip on two blocks and press down gently in the middle. Try it once with the strip lying flat and once with the strip standing on its long edge. Changing a shape or turning it a different way can change how easily it bends.\n\nWe tested several shapes. Every sheet came from the same packet, and we kept the gap between the blocks the same. We balanced the washers in the middle and added them one at a time. For each model, we recorded when we first saw the paper bend and when the washers fell. Some models bent for several washers before dropping their load.\n\nThe room was still when we tested the models. A real bridge has to cope with things our test left out, such as wind and loads that move from one end to the other. Our models answered a smaller question about paper and shape.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "What makes some washers slide faster than others"
+        },
+        {
+          "id": "b",
+          "text": "What keeps the blocks in place during the test"
+        },
+        {
+          "id": "c",
+          "text": "What materials are used to make paper in a factory"
+        },
+        {
+          "id": "d",
+          "text": "What happens when weight is put on paper models"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Read the first question and then see what the group does with the washers. The writer raises a question that the weight test can help answer.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Openings",
+        "skill": "Explain what an opening question leads the reader to expect",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-018",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which new trial would test one of the things the writer says was left out?",
+      "stimulus": {
+        "title": "Across the Gap",
+        "body": "How much can a sheet of paper hold? In our first model, a flat sheet lay across a gap between two low blocks. When we put washers in the middle, the paper started to dip. Soon it bent far enough for the washers to slide into the gap.\n\nFor our next model, we folded the paper up and down like a fan, then opened it partway. The folds ran from one block to the other. The folded sheet had ridges instead of a flat top. To feel a similar difference, rest the ends of a cardboard strip on two blocks and press down gently in the middle. Try it once with the strip lying flat and once with the strip standing on its long edge. Changing a shape or turning it a different way can change how easily it bends.\n\nWe tested several shapes. Every sheet came from the same packet, and we kept the gap between the blocks the same. We balanced the washers in the middle and added them one at a time. For each model, we recorded when we first saw the paper bend and when the washers fell. Some models bent for several washers before dropping their load.\n\nThe room was still when we tested the models. A real bridge has to cope with things our test left out, such as wind and loads that move from one end to the other. Our models answered a smaller question about paper and shape.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Place several models across a wider gap"
+        },
+        {
+          "id": "b",
+          "text": "Roll a small weight across a model"
+        },
+        {
+          "id": "c",
+          "text": "Add larger washers in the middle"
+        },
+        {
+          "id": "d",
+          "text": "Try a thicker sheet from another packet"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Look at the examples in the final paragraph. Rolling a weight across a model would try out what happens when the load changes position as it moves.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Limits of a test",
+        "skill": "Distinguish what was tested from what was left out",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-019",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "For the school fair, the helpers want a shady spot for the benches. They need to leave the way to the gate clear and keep away from the sack race. Where on the event plan could the helpers put the benches?",
+      "stimulus": {
+        "title": "A Place to Sit",
+        "body": "Here is the speech I gave at the oval meeting.\n\nStand at the far end of the oval just before the little athletics finishes. Listen for the scrape. That’s the sound of someone pulling a chair out of the canteen and across the concrete. The scrape has become almost as much a part of Saturday as the starter’s whistle.\n\nWe could bolt down a row of seats near the track. On a cool morning that would be a fine place to sit. By late afternoon, though, the shade has swung towards the fence. And on the day of the school fair, the grass next to the track belongs to the sack race. Anyone sitting there would get a close view of a flying sack.\n\nI’m asking for movable benches. People helping to run an event could put the benches where spectators can sit without blocking gates or crossing the track. At closing time, the helpers would take them back to the shed. We can keep the canteen chairs for the people eating their lunch.\n\nLet’s borrow two benches for the next three events before we spend any money. The helpers can write down where they set them up and where people actually chose to sit. When we meet again, we’ll have more to go on than a scrape across the concrete.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Canteen wall"
+        },
+        {
+          "id": "b",
+          "text": "South fence"
+        },
+        {
+          "id": "c",
+          "text": "Long verandah"
+        },
+        {
+          "id": "d",
+          "text": "Timing tent"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-reading-b01-019-1",
+          "type": "table",
+          "title": "School fair event plan",
+          "altText": "Spot, afternoon shade, use of space. South fence: yes, sack race waiting area. Canteen wall: yes, space free. Long verandah: yes, path to the gate. Timing tent: no, space free.",
+          "data": {
+            "headers": [
+              "Spot",
+              "Afternoon shade",
+              "Use of space"
+            ],
+            "rows": [
+              [
+                "South fence",
+                "Yes",
+                "Sack race waiting area"
+              ],
+              [
+                "Canteen wall",
+                "Yes",
+                "Space free"
+              ],
+              [
+                "Long verandah",
+                "Yes",
+                "Path to the gate"
+              ],
+              [
+                "Timing tent",
+                "No",
+                "Space free"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Read across each row for both shade and how the space is used. The canteen wall has shade and its space is free.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Comparing proposals",
+        "skill": "Combine a seating proposal with event conditions",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-020",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the speaker begin with ‘Stand’ and ‘Listen’?",
+      "stimulus": {
+        "title": "A Place to Sit",
+        "body": "Here is the speech I gave at the oval meeting.\n\nStand at the far end of the oval just before the little athletics finishes. Listen for the scrape. That’s the sound of someone pulling a chair out of the canteen and across the concrete. The scrape has become almost as much a part of Saturday as the starter’s whistle.\n\nWe could bolt down a row of seats near the track. On a cool morning that would be a fine place to sit. By late afternoon, though, the shade has swung towards the fence. And on the day of the school fair, the grass next to the track belongs to the sack race. Anyone sitting there would get a close view of a flying sack.\n\nI’m asking for movable benches. People helping to run an event could put the benches where spectators can sit without blocking gates or crossing the track. At closing time, the helpers would take them back to the shed. We can keep the canteen chairs for the people eating their lunch.\n\nLet’s borrow two benches for the next three events before we spend any money. The helpers can write down where they set them up and where people actually chose to sit. When we meet again, we’ll have more to go on than a scrape across the concrete.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To signal that the next athletics race is about to begin"
+        },
+        {
+          "id": "b",
+          "text": "To explain how to listen for directions at the fair"
+        },
+        {
+          "id": "c",
+          "text": "To ask the helpers to carry a chair to the track"
+        },
+        {
+          "id": "d",
+          "text": "To make listeners picture a Saturday at the oval"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Imagine carrying out those two instructions in your head. They put you at the oval before the speaker describes the sound of the chair.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Direct address",
+        "skill": "Explain how an opening draws listeners into a scene",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-021",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What problem with fixed seats does the movement of the shade show?",
+      "stimulus": {
+        "title": "A Place to Sit",
+        "body": "Here is the speech I gave at the oval meeting.\n\nStand at the far end of the oval just before the little athletics finishes. Listen for the scrape. That’s the sound of someone pulling a chair out of the canteen and across the concrete. The scrape has become almost as much a part of Saturday as the starter’s whistle.\n\nWe could bolt down a row of seats near the track. On a cool morning that would be a fine place to sit. By late afternoon, though, the shade has swung towards the fence. And on the day of the school fair, the grass next to the track belongs to the sack race. Anyone sitting there would get a close view of a flying sack.\n\nI’m asking for movable benches. People helping to run an event could put the benches where spectators can sit without blocking gates or crossing the track. At closing time, the helpers would take them back to the shed. We can keep the canteen chairs for the people eating their lunch.\n\nLet’s borrow two benches for the next three events before we spend any money. The helpers can write down where they set them up and where people actually chose to sit. When we meet again, we’ll have more to go on than a scrape across the concrete.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A seat beside the track can get in the way of a race"
+        },
+        {
+          "id": "b",
+          "text": "An empty seat can be hard to spot from across the oval"
+        },
+        {
+          "id": "c",
+          "text": "A place that’s comfortable earlier can be sunny later"
+        },
+        {
+          "id": "d",
+          "text": "A row of seats can block people’s view of the fence"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Follow where the shade is by late afternoon. A seat bolted down near the track stays in the same place while the patch of shade moves.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Reasons in an argument",
+        "skill": "Relate a change in conditions to a proposal",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-022",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the speaker mention ‘a close view of a flying sack’?",
+      "stimulus": {
+        "title": "A Place to Sit",
+        "body": "Here is the speech I gave at the oval meeting.\n\nStand at the far end of the oval just before the little athletics finishes. Listen for the scrape. That’s the sound of someone pulling a chair out of the canteen and across the concrete. The scrape has become almost as much a part of Saturday as the starter’s whistle.\n\nWe could bolt down a row of seats near the track. On a cool morning that would be a fine place to sit. By late afternoon, though, the shade has swung towards the fence. And on the day of the school fair, the grass next to the track belongs to the sack race. Anyone sitting there would get a close view of a flying sack.\n\nI’m asking for movable benches. People helping to run an event could put the benches where spectators can sit without blocking gates or crossing the track. At closing time, the helpers would take them back to the shed. We can keep the canteen chairs for the people eating their lunch.\n\nLet’s borrow two benches for the next three events before we spend any money. The helpers can write down where they set them up and where people actually chose to sit. When we meet again, we’ll have more to go on than a scrape across the concrete.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To make the problem with seats by the fair’s race sound funny"
+        },
+        {
+          "id": "b",
+          "text": "To make sitting near the race sound like the best way to watch"
+        },
+        {
+          "id": "c",
+          "text": "To suggest that the sack race should move closer to the fence"
+        },
+        {
+          "id": "d",
+          "text": "To show how easily people can carry things across the oval"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Picture the joke from the point of view of someone sitting there. A sack flying past makes it easy to see how close those seats would be to the race.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Humour",
+        "skill": "Explain how a funny detail supports an argument",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-023",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What would the helpers’ notes reveal about each event?",
+      "stimulus": {
+        "title": "A Place to Sit",
+        "body": "Here is the speech I gave at the oval meeting.\n\nStand at the far end of the oval just before the little athletics finishes. Listen for the scrape. That’s the sound of someone pulling a chair out of the canteen and across the concrete. The scrape has become almost as much a part of Saturday as the starter’s whistle.\n\nWe could bolt down a row of seats near the track. On a cool morning that would be a fine place to sit. By late afternoon, though, the shade has swung towards the fence. And on the day of the school fair, the grass next to the track belongs to the sack race. Anyone sitting there would get a close view of a flying sack.\n\nI’m asking for movable benches. People helping to run an event could put the benches where spectators can sit without blocking gates or crossing the track. At closing time, the helpers would take them back to the shed. We can keep the canteen chairs for the people eating their lunch.\n\nLet’s borrow two benches for the next three events before we spend any money. The helpers can write down where they set them up and where people actually chose to sit. When we meet again, we’ll have more to go on than a scrape across the concrete.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Which people had brought a chair with them from home"
+        },
+        {
+          "id": "b",
+          "text": "Whether people saw more of the races from the canteen"
+        },
+        {
+          "id": "c",
+          "text": "How long it took the helpers to return everything to the shed"
+        },
+        {
+          "id": "d",
+          "text": "Whether spectators sat where the benches had been set out"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Find the two things the helpers would write down. Comparing where the benches went with where spectators sat shows whether the chosen spots worked.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Evidence gathering",
+        "skill": "Identify useful observations in a trial",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 100,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-024",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "How does the last mention of ‘a scrape across the concrete’ help end the speech?",
+      "stimulus": {
+        "title": "A Place to Sit",
+        "body": "Here is the speech I gave at the oval meeting.\n\nStand at the far end of the oval just before the little athletics finishes. Listen for the scrape. That’s the sound of someone pulling a chair out of the canteen and across the concrete. The scrape has become almost as much a part of Saturday as the starter’s whistle.\n\nWe could bolt down a row of seats near the track. On a cool morning that would be a fine place to sit. By late afternoon, though, the shade has swung towards the fence. And on the day of the school fair, the grass next to the track belongs to the sack race. Anyone sitting there would get a close view of a flying sack.\n\nI’m asking for movable benches. People helping to run an event could put the benches where spectators can sit without blocking gates or crossing the track. At closing time, the helpers would take them back to the shed. We can keep the canteen chairs for the people eating their lunch.\n\nLet’s borrow two benches for the next three events before we spend any money. The helpers can write down where they set them up and where people actually chose to sit. When we meet again, we’ll have more to go on than a scrape across the concrete.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It reminds people of a sound so they’ll know when the oval is closing"
+        },
+        {
+          "id": "b",
+          "text": "It brings back the sign of a problem and points towards finding out more"
+        },
+        {
+          "id": "c",
+          "text": "It brings back an everyday sound to show that people would miss it"
+        },
+        {
+          "id": "d",
+          "text": "It turns the noise of moving chairs into proof that the trial worked"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "At the start, the scrape lets you hear the trouble people go to for a seat. At the end, ‘more to go on’ points to what the proposed trial could tell the group.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Repeated details",
+        "skill": "Connect an ending to an image used at the beginning",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-025",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does Anwen learn by watching the boy and the woman at the two sets of headphones?",
+      "stimulus": {
+        "title": "The Listening Room",
+        "body": "On opening morning, Anwen found her best recording playing through a pair of headphones in the town museum. She had spent an hour on the footbridge waiting for a cyclist to cross: first came the tyres whispering on the path, then the brief drumming of the wooden boards. A card beside the headphones told visitors exactly what they were about to hear.\n\nA boy put on the headphones. Before the drumming started, he pointed to the picture of the bridge printed on the card. Then he put the headphones down. At the next set of headphones, the card had slipped behind the table. A woman listened there twice. ‘My guess is rain in a water tank,’ she said. The sound was actually dried peas tumbling into a tin. When Anwen told her how it had been made, the woman listened a third time.\n\nAnwen asked the museum volunteer if they could change the cards. He folded his arms. ‘People came to find out about sounds,’ he said. ‘We can’t send them away without an answer.’ Anwen picked up the bridge card, turned it face down and drew a small question mark on the back. Then she laid it between the two ear cups.\n\nAt the end of the day, the volunteer did his rounds with a clipboard. He found the headphones neatly hung up. Beneath them, the cards lay with question marks showing. From the doorway, Anwen heard a visitor say, ‘Play it again. I’m changing my guess.’ This time she stayed in the doorway.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A familiar sound is easier to hear if it comes through headphones"
+        },
+        {
+          "id": "b",
+          "text": "An outdoor recording usually needs a picture to explain its sounds"
+        },
+        {
+          "id": "c",
+          "text": "A clue shown too early can take away a reason to keep listening"
+        },
+        {
+          "id": "d",
+          "text": "A wrong guess can spoil the fun"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Compare what each visitor knows before listening. The boy sees the bridge on the card and soon stops, while the woman keeps listening when the source is still a puzzle.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Drawing an inference",
+        "skill": "Connect how two visitors behave with what they can see",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-026",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the change from ‘whispering’ to ‘drumming’ help the reader hear in their mind?",
+      "stimulus": {
+        "title": "The Listening Room",
+        "body": "On opening morning, Anwen found her best recording playing through a pair of headphones in the town museum. She had spent an hour on the footbridge waiting for a cyclist to cross: first came the tyres whispering on the path, then the brief drumming of the wooden boards. A card beside the headphones told visitors exactly what they were about to hear.\n\nA boy put on the headphones. Before the drumming started, he pointed to the picture of the bridge printed on the card. Then he put the headphones down. At the next set of headphones, the card had slipped behind the table. A woman listened there twice. ‘My guess is rain in a water tank,’ she said. The sound was actually dried peas tumbling into a tin. When Anwen told her how it had been made, the woman listened a third time.\n\nAnwen asked the museum volunteer if they could change the cards. He folded his arms. ‘People came to find out about sounds,’ he said. ‘We can’t send them away without an answer.’ Anwen picked up the bridge card, turned it face down and drew a small question mark on the back. Then she laid it between the two ear cups.\n\nAt the end of the day, the volunteer did his rounds with a clipboard. He found the headphones neatly hung up. Beneath them, the cards lay with question marks showing. From the doorway, Anwen heard a visitor say, ‘Play it again. I’m changing my guess.’ This time she stayed in the doorway.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The cyclist speeding up while staying on the same part of the path"
+        },
+        {
+          "id": "b",
+          "text": "The cyclist stopping to listen to a noise below the bridge"
+        },
+        {
+          "id": "c",
+          "text": "The cyclist riding away after leaving the other end of the bridge"
+        },
+        {
+          "id": "d",
+          "text": "The cyclist going from the path onto the wooden boards"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Put the sounds in the order Anwen recorded them. The softer noise comes from tyres on the path and the louder beat comes as they roll onto wood.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Sound description",
+        "skill": "Link the order of sounds to the movement they suggest",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-027",
+      "type": "multiple_choice",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Anwen says that finding out a sound’s source can make a visitor want to hear it again. Which note from the museum’s next day gives the strongest evidence for her idea?",
+      "stimulus": {
+        "title": "The Listening Room",
+        "body": "On opening morning, Anwen found her best recording playing through a pair of headphones in the town museum. She had spent an hour on the footbridge waiting for a cyclist to cross: first came the tyres whispering on the path, then the brief drumming of the wooden boards. A card beside the headphones told visitors exactly what they were about to hear.\n\nA boy put on the headphones. Before the drumming started, he pointed to the picture of the bridge printed on the card. Then he put the headphones down. At the next set of headphones, the card had slipped behind the table. A woman listened there twice. ‘My guess is rain in a water tank,’ she said. The sound was actually dried peas tumbling into a tin. When Anwen told her how it had been made, the woman listened a third time.\n\nAnwen asked the museum volunteer if they could change the cards. He folded his arms. ‘People came to find out about sounds,’ he said. ‘We can’t send them away without an answer.’ Anwen picked up the bridge card, turned it face down and drew a small question mark on the back. Then she laid it between the two ear cups.\n\nAt the end of the day, the volunteer did his rounds with a clipboard. He found the headphones neatly hung up. Beneath them, the cards lay with question marks showing. From the doorway, Anwen heard a visitor say, ‘Play it again. I’m changing my guess.’ This time she stayed in the doorway.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Note Blue"
+        },
+        {
+          "id": "b",
+          "text": "Note Green"
+        },
+        {
+          "id": "c",
+          "text": "Note Gold"
+        },
+        {
+          "id": "d",
+          "text": "Note Silver"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-icas-y5-reading-b01-027-1",
+          "type": "table",
+          "title": "Visitor notes",
+          "altText": "Gold: guessed, replayed twice, walked away. Green: guessed, turned card to read source, replayed. Silver: replayed twice, read source, left. Blue: read source, listened once, left.",
+          "data": {
+            "headers": [
+              "Note",
+              "What the visitor did"
+            ],
+            "rows": [
+              [
+                "Gold",
+                "Guessed, replayed twice, walked away"
+              ],
+              [
+                "Green",
+                "Guessed, turned card to read source, replayed"
+              ],
+              [
+                "Silver",
+                "Replayed twice, read source, left"
+              ],
+              [
+                "Blue",
+                "Read source, listened once, left"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Look for a visitor who reads the source and then replays the sound. Green shows that order, so it supports the idea that finding out can lead to another listen.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Using evidence",
+        "skill": "Choose notes that best support a claim about replaying a recording",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-028",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "How does turning the bridge card over help with the volunteer’s concern?",
+      "stimulus": {
+        "title": "The Listening Room",
+        "body": "On opening morning, Anwen found her best recording playing through a pair of headphones in the town museum. She had spent an hour on the footbridge waiting for a cyclist to cross: first came the tyres whispering on the path, then the brief drumming of the wooden boards. A card beside the headphones told visitors exactly what they were about to hear.\n\nA boy put on the headphones. Before the drumming started, he pointed to the picture of the bridge printed on the card. Then he put the headphones down. At the next set of headphones, the card had slipped behind the table. A woman listened there twice. ‘My guess is rain in a water tank,’ she said. The sound was actually dried peas tumbling into a tin. When Anwen told her how it had been made, the woman listened a third time.\n\nAnwen asked the museum volunteer if they could change the cards. He folded his arms. ‘People came to find out about sounds,’ he said. ‘We can’t send them away without an answer.’ Anwen picked up the bridge card, turned it face down and drew a small question mark on the back. Then she laid it between the two ear cups.\n\nAt the end of the day, the volunteer did his rounds with a clipboard. He found the headphones neatly hung up. Beneath them, the cards lay with question marks showing. From the doorway, Anwen heard a visitor say, ‘Play it again. I’m changing my guess.’ This time she stayed in the doorway.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Visitors can make a guess first and turn the card to check it"
+        },
+        {
+          "id": "b",
+          "text": "Visitors can make a second guess before asking him to check it"
+        },
+        {
+          "id": "c",
+          "text": "Visitors can leave their guesses for him to read on the card"
+        },
+        {
+          "id": "d",
+          "text": "Visitors can use the picture to make a guess without listening"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "The volunteer wants people to leave with an answer. Imagine picking up the card after it has been turned over: the original information is still there when you’re ready for it.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Character decisions",
+        "skill": "Infer how a plan meets two characters’ goals",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-029",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the writer end the scene with a visitor saying ‘I’m changing my guess’?",
+      "stimulus": {
+        "title": "The Listening Room",
+        "body": "On opening morning, Anwen found her best recording playing through a pair of headphones in the town museum. She had spent an hour on the footbridge waiting for a cyclist to cross: first came the tyres whispering on the path, then the brief drumming of the wooden boards. A card beside the headphones told visitors exactly what they were about to hear.\n\nA boy put on the headphones. Before the drumming started, he pointed to the picture of the bridge printed on the card. Then he put the headphones down. At the next set of headphones, the card had slipped behind the table. A woman listened there twice. ‘My guess is rain in a water tank,’ she said. The sound was actually dried peas tumbling into a tin. When Anwen told her how it had been made, the woman listened a third time.\n\nAnwen asked the museum volunteer if they could change the cards. He folded his arms. ‘People came to find out about sounds,’ he said. ‘We can’t send them away without an answer.’ Anwen picked up the bridge card, turned it face down and drew a small question mark on the back. Then she laid it between the two ear cups.\n\nAt the end of the day, the volunteer did his rounds with a clipboard. He found the headphones neatly hung up. Beneath them, the cards lay with question marks showing. From the doorway, Anwen heard a visitor say, ‘Play it again. I’m changing my guess.’ This time she stayed in the doorway.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The remark shows a visitor listening and thinking for themselves"
+        },
+        {
+          "id": "b",
+          "text": "The remark tells Anwen which sound she should record again"
+        },
+        {
+          "id": "c",
+          "text": "The remark tells the volunteer to replace a card with the wrong answer"
+        },
+        {
+          "id": "d",
+          "text": "The remark shows that a visitor wishes the old cards were back"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Notice that the visitor speaks during a request to hear the sound again. The changing guess shows the card has left room for the visitor to work out what they hear.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Writer's Craft",
+        "topic": "Storytelling through dialogue",
+        "skill": "Infer what the final remark shows about the change",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "icas-y5-reading-b01-030",
+      "type": "reading_comprehension",
+      "yearLevel": 5,
+      "examStyle": "icas_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Earlier, Anwen tells the woman what made the sound. Why does she most likely stay in the doorway with the last visitor?",
+      "stimulus": {
+        "title": "The Listening Room",
+        "body": "On opening morning, Anwen found her best recording playing through a pair of headphones in the town museum. She had spent an hour on the footbridge waiting for a cyclist to cross: first came the tyres whispering on the path, then the brief drumming of the wooden boards. A card beside the headphones told visitors exactly what they were about to hear.\n\nA boy put on the headphones. Before the drumming started, he pointed to the picture of the bridge printed on the card. Then he put the headphones down. At the next set of headphones, the card had slipped behind the table. A woman listened there twice. ‘My guess is rain in a water tank,’ she said. The sound was actually dried peas tumbling into a tin. When Anwen told her how it had been made, the woman listened a third time.\n\nAnwen asked the museum volunteer if they could change the cards. He folded his arms. ‘People came to find out about sounds,’ he said. ‘We can’t send them away without an answer.’ Anwen picked up the bridge card, turned it face down and drew a small question mark on the back. Then she laid it between the two ear cups.\n\nAt the end of the day, the volunteer did his rounds with a clipboard. He found the headphones neatly hung up. Beneath them, the cards lay with question marks showing. From the doorway, Anwen heard a visitor say, ‘Play it again. I’m changing my guess.’ This time she stayed in the doorway.",
+        "attribution": "MindMosaic original"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She wants to give the visitor a closer look at the bridge picture"
+        },
+        {
+          "id": "b",
+          "text": "She wants to give the visitor time to work out the sound"
+        },
+        {
+          "id": "c",
+          "text": "She wants to wait until the volunteer has recorded the guess"
+        },
+        {
+          "id": "d",
+          "text": "She wants to listen for a cyclist passing outside the museum"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Compare how Anwen answered the woman earlier with what she does now. Staying back lets the visitor try another listen before anyone tells them the source.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Text Comprehension",
+        "topic": "Character choices",
+        "skill": "Infer why a character holds back at the end",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 150,
+        "tags": [],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "batchSelfReport": {
+    "programme": "icas-y5-reading",
+    "batch": "b01",
+    "targetQuestionCount": 30,
+    "timeMinutes": 50,
+    "count": 30,
+    "singleOptionCount": 30,
+    "positionDistribution": {
+      "A": 8,
+      "B": 8,
+      "C": 7,
+      "D": 7
+    },
+    "keyLengthExtremeCount": 9,
+    "visualQuestionCount": 4,
+    "difficultyDistribution": {
+      "easy": 10,
+      "medium": 13,
+      "challenging": 7
+    },
+    "typeDistribution": {
+      "reading_comprehension": 25,
+      "multiple_choice": 5,
+      "multiple_select": 0
+    },
+    "passageCount": 5,
+    "equalOptionIssues": 0,
+    "readBackVerified": true,
+    "unresolvedProblems": [],
+    "machineGates": {
+      "schema": "pass",
+      "duplicates": "pass",
+      "answerPositionBalance": "pass",
+      "validator": "Reference validator run in memory with local import mapping. No non-table visual rules were exercised."
+    },
+    "generatorModel": "codex",
+    "auditorModel": "claude",
+    "auditVerdict": "pass",
+    "reconcileRounds": 0
+  }
+}

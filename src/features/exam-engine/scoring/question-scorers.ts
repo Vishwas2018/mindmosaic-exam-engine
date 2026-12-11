@@ -119,13 +119,23 @@ function recordsMatch(
   );
 }
 
+/**
+ * Tablets and phones type curly quotes by default ("smart punctuation"), so a
+ * child who correctly types "don’t" must match an answer authored as "don't".
+ * Applied to both sides of every comparison.
+ */
+function straightenQuotes(value: string): string {
+  return value.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"');
+}
+
 function normaliseText(
   value: string,
   options: { caseSensitive: boolean; trimWhitespace: boolean },
 ): string {
+  const punctuated = straightenQuotes(value);
   const whitespaceNormalised = options.trimWhitespace
-    ? value.trim().replace(/\s+/g, " ")
-    : value;
+    ? punctuated.trim().replace(/\s+/g, " ")
+    : punctuated;
   return options.caseSensitive
     ? whitespaceNormalised
     : whitespaceNormalised.toLocaleLowerCase("en-AU");
@@ -463,8 +473,8 @@ export function scoreStructuredResponse(
         typeof partAnswer === "string" &&
         part.acceptableAnswers.some((acceptable) =>
           part.caseSensitive
-            ? partAnswer.trim() === acceptable.trim()
-            : partAnswer.trim().toLowerCase() === acceptable.trim().toLowerCase(),
+            ? straightenQuotes(partAnswer.trim()) === straightenQuotes(acceptable.trim())
+            : straightenQuotes(partAnswer.trim()).toLowerCase() === straightenQuotes(acceptable.trim()).toLowerCase(),
         );
       if (isCorrect) {
         totalEarned += part.marks;

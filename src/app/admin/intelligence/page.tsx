@@ -17,6 +17,7 @@ import { StatCard } from "@/features/admin-analytics/components/StatCard";
 import { TabbedSections } from "@/features/admin-analytics/components/TabbedSections";
 import { fetchAdminQuestionIntelligence } from "@/server/admin-analytics";
 import { requireAdminAccess } from "@/server/admin-access";
+import { requireAdminPage } from "@/server/admin-page-guard";
 
 export const metadata: Metadata = { title: "Admin — Content Intelligence" };
 
@@ -79,6 +80,7 @@ function QualityList({
 }
 
 export default async function AdminIntelligencePage() {
+  await requireAdminPage("/admin/intelligence");
   const access = await requireAdminAccess();
 
   if (access.status === "not_configured") {

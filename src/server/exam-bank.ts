@@ -2,7 +2,12 @@ import "server-only";
 
 import { questionBank } from "@/content/questions/question-bank";
 import { publishedExamBank } from "@/content/questions/practice-bank";
-import { selectServedQuestions } from "@/features/content-governance/gate-config";
+import { CONTENT_HOLDS } from "@/features/content-governance/content-holds";
+import {
+  PROGRAMME_PUBLICATION_MODES,
+  selectServedQuestions,
+  type PublicationGateMode,
+} from "@/features/content-governance/gate-config";
 import {
   buildAllPatternReadiness,
   type PatternReadinessMap,
@@ -14,6 +19,7 @@ import {
 } from "@/features/exam-engine/selection";
 import type { AuthoringQuestion } from "@/features/exam-engine/types";
 import { getPublicationEligibility } from "./publication-evidence";
+import { isDeployedBuild } from "@/lib/security/deploy-env";
 
 /**
  * The one sanctioned gateway to the authoring question banks (answer keys
@@ -32,22 +38,57 @@ const curatedIds = new Set(questionBank.map((question) => question.id));
 let servedBankCache: readonly AuthoringQuestion[] | undefined;
 let curatedBankCache: readonly AuthoringQuestion[] | undefined;
 
+/**
+ * The publication gate's mode for programmes with no explicit switch.
+ *
+ * A deployed build (Vercel preview — the DEV family beta — or production) serves only content with a verified
+ * approval record, human or owner-authorised automated (ADR-018): real children never see unchecked items. Local runs and CI keep "report" so the
+ * authored bank stays exercisable by the test suites. MM_PUBLICATION_GATE=enforce|report overrides either way.
+ */
+export function deployedGateFallback(env: NodeJS.ProcessEnv = process.env): PublicationGateMode {
+  const explicit = env.MM_PUBLICATION_GATE;
+  if (explicit === "enforce" || explicit === "report") return explicit;
+  return isDeployedBuild(env) ? "enforce" : "report";
+}
+
+/** True when every programme without an explicit switch serves approved items only. */
+export function isPublicationGateEnforced(): boolean {
+  return deployedGateFallback() === "enforce";
+}
+
+/**
+ * Items withdrawn from NEW allocation and disclosure after a defect was found post-approval (A-06/A-11). Withdrawal
+ * only removes: it never serves an unapproved item and never alters an approved one, so revision-bound approval
+ * evidence stays intact. It applies by gate POLICY (every deployed build enforces), not by whether filtering happened
+ * to remove anything. Sittings that already contain a withdrawn item still resolve through getResolutionExamBank(),
+ * so they can be resumed, submitted and reviewed. An item returns only as a corrected revision with a fresh human
+ * approval (then delete its entry here).
+ *
+ * - man-544d2533ffb571a742b0c691: the stem states the answer ("has 6 equal parts … ___ parts altogether"), and so
+ *   does the alt text. Defect A-11, audit 2026-11-17.
+ */
+export const WITHDRAWN_QUESTION_IDS: ReadonlySet<string> = new Set(["man-544d2533ffb571a742b0c691"]);
+
+/** Withdrawn after approval, or held before it (content-holds.ts): neither is ever allocated by an enforced build. */
+function isWithheld(questionId: string): boolean {
+  return WITHDRAWN_QUESTION_IDS.has(questionId) || Object.hasOwn(CONTENT_HOLDS, questionId);
+}
+
 function servedBank(): readonly AuthoringQuestion[] {
   if (servedBankCache) return servedBankCache;
   const report = getPublicationEligibility();
   // Integrity failures must never be treated as successful publication.
   if (report.problems.length) return Object.freeze([]);
   const served = selectServedQuestions(
-    publishedExamBank, new Set(report.approvals.keys()),
+    publishedExamBank, new Set([...report.approvals.keys(), ...report.automated.keys()]), PROGRAMME_PUBLICATION_MODES, deployedGateFallback(),
   );
   servedBankCache = served === publishedExamBank ? publishedExamBank : Object.freeze(served);
   return servedBankCache;
 }
 
-export function getExamBank(bankId: ExamBankId): readonly AuthoringQuestion[] {
+function resolutionBank(bankId: ExamBankId): readonly AuthoringQuestion[] {
   switch (bankId) {
     case "practice":
-      return servedBank();
     case "published":
       return servedBank();
     case "curated":
@@ -55,6 +96,32 @@ export function getExamBank(bankId: ExamBankId): readonly AuthoringQuestion[] {
       curatedBankCache ??= Object.freeze(servedBank().filter((question) => curatedIds.has(question.id)));
       return curatedBankCache;
   }
+}
+
+const allocatableCache = new Map<ExamBankId, readonly AuthoringQuestion[]>();
+
+/**
+ * The bank for NEW allocation and any disclosure: practice sets, new exam sessions, guest payloads, readiness and
+ * coverage. Withdrawn items are excluded whenever the publication gate is enforced (every deployed build).
+ */
+export function getExamBank(bankId: ExamBankId): readonly AuthoringQuestion[] {
+  const bank = resolutionBank(bankId);
+  if (!isPublicationGateEnforced() || !bank.some((question) => isWithheld(question.id))) return bank;
+  let cached = allocatableCache.get(bankId);
+  if (!cached) {
+    cached = Object.freeze(bank.filter((question) => !isWithheld(question.id)));
+    allocatableCache.set(bankId, cached);
+  }
+  return cached;
+}
+
+/**
+ * The bank for RESOLVING an existing sitting's stored question ids (resume, submit, review). Same publication gate as
+ * getExamBank, but withdrawals do not apply, so a sitting allocated before a withdrawal can still be completed.
+ * Never use it to allocate or to disclose to a client that has not already been served the item.
+ */
+export function getResolutionExamBank(bankId: ExamBankId): readonly AuthoringQuestion[] {
+  return resolutionBank(bankId);
 }
 
 /**

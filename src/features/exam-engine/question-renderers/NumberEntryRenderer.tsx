@@ -2,6 +2,8 @@
 
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
+import { promptLayoutClass } from "./renderer-utils";
+
 function toDomId(value: string): string {
   return value.replace(/[^a-zA-Z0-9_-]/g, "-");
 }
@@ -21,7 +23,7 @@ export function NumberEntryRenderer({
 
   return (
     <div className="space-y-4">
-      <label htmlFor={inputId} className="block text-lg font-semibold text-slate-900">
+      <label htmlFor={inputId} className={`block text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>
         {question.prompt}
       </label>
 

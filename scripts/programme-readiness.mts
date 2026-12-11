@@ -1,5 +1,6 @@
 import "./lib/allow-server-only.mts";
 
+import { barModelPilotFixtures } from "@/content/visual-fixtures/bar-model";
 import { publishedExamBank } from "@/content/questions/practice-bank";
 import { programmeIdForQuestion, publicationGateMode } from "@/features/content-governance/gate-config";
 import { CLASSROOM_ONLY_CURRICULUM_CODES } from "@/features/curriculum/lessons/classroom-only";
@@ -27,12 +28,13 @@ const eligible = getPatternReadiness();
 const report = getPublicationEligibility();
 const approvedReadiness = buildAllPatternReadiness(report.questions);
 
-const programmeCounts = new Map<string, { authored: number; approved: number; problems: number }>();
+const programmeCounts = new Map<string, { authored: number; approved: number; automated: number; problems: number }>();
 for (const question of publishedExamBank) {
   const id = programmeIdForQuestion(question);
-  const counts = programmeCounts.get(id) ?? { authored: 0, approved: 0, problems: 0 };
+  const counts = programmeCounts.get(id) ?? { authored: 0, approved: 0, automated: 0, problems: 0 };
   counts.authored++;
   if (report.approvals.has(question.id)) counts.approved++;
+  if (report.automated.has(question.id)) { counts.approved++; counts.automated++; }
   programmeCounts.set(id, counts);
 }
 
@@ -58,6 +60,7 @@ const programmeRows = [...programmeCounts.entries()]
       gateMode: publicationGateMode(id),
       eligibleAuthoredCount: counts.authored,
       approvedCount: counts.approved,
+      automatedApprovalCount: counts.automated,
       awaitingApprovalCount: awaitingApproval,
       integrityProblemCount: counts.problems,
       approvalPercentage: approvalPercentStr,
@@ -87,7 +90,7 @@ const level3 = getAllLessons()
     classroomOnly: CLASSROOM_ONLY_CURRICULUM_CODES.has(lesson.curriculumCode),
     learnerAvailableQuestions: resolveQuestionsForCurriculumNode(lesson.curriculumCode).length,
     approvedQuestions: resolveQuestionsForCurriculumNode(lesson.curriculumCode)
-      .filter((question) => report.approvals.has(question.id)).length,
+      .filter((question) => report.approvals.has(question.id) || report.automated.has(question.id)).length,
   }));
 
 const patterns = Object.values(eligible).map((pattern) => ({
@@ -95,6 +98,14 @@ const patterns = Object.values(eligible).map((pattern) => ({
   authoringReadiness: authored[pattern.patternId],
   approvalReadiness: approvedReadiness[pattern.patternId],
   launchTargetDistinctPapers: distinctPaperTarget(pattern.patternId),
+}));
+
+/* Programmes whose questions are not in publishedExamBank, so the counts above cannot show them. */
+const outsidePublishedBank = ([3, 5] as const).map((year) => ({
+  programmeId: `singapore-y${year}-bar-model`,
+  drafts: barModelPilotFixtures.filter((fixture) => fixture.yearLevel === year).length,
+  approved: 0,
+  availability: "local sample only (src/features/flags/singapore-maths-sample.ts); no route into the published bank",
 }));
 
 const releaseGate = process.argv.includes("--release-gate");
@@ -128,12 +139,15 @@ if (!jsonOnly) {
       "Gate Mode": r.gateMode,
       Authored: r.eligibleAuthoredCount,
       Approved: r.approvedCount,
+      "Of which automated": r.automatedApprovalCount,
       Awaiting: r.awaitingApprovalCount,
       Problems: r.integrityProblemCount,
       Readiness: r.approvalPercentage,
     })),
   );
   console.log("\nDenominator: eligible authored questions in publishedExamBank for each programme.");
+  console.log("Not in the published bank:");
+  console.table(outsidePublishedBank);
   console.log(`Total authored questions: ${publishedExamBank.length} across ${programmeRows.length} programme(s).\n`);
 }
 
@@ -145,6 +159,7 @@ const payload = {
   denominator: "eligible authored questions in publishedExamBank",
   programmes: programmeRows,
   publicationByProgramme,
+  outsidePublishedBank,
   patterns,
   level3,
   releaseGate: {

@@ -3,7 +3,7 @@
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 import { VisualRenderer } from "@/features/exam-engine/visual-renderers";
 
-import { toDomId } from "./renderer-utils";
+import { toDomId, promptLayoutClass } from "./renderer-utils";
 
 export function LabelDiagramRenderer({
   question,
@@ -46,7 +46,7 @@ export function LabelDiagramRenderer({
 
   return (
     <fieldset className="space-y-4" disabled={disabled} aria-describedby={instructionsId}>
-      <legend className="text-lg font-semibold text-slate-900">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       <p className="text-sm text-slate-600">
         Choose the target position on the diagram for each label.
       </p>

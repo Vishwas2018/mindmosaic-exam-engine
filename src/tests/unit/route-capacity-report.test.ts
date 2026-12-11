@@ -108,24 +108,25 @@ describe("buildRouteCapacityReport — N=1 reconciles to ADR-007 §4's single-si
     expect(nearTerm).toHaveLength(20);
 
     const ready = nearTerm.filter((cohort) => cohort.readyAtN);
-    expect(ready).toHaveLength(11);
+    expect(ready).toHaveLength(14);
     expect(ready.filter((cohort) => cohort.yearLevel === 3)).toHaveLength(9);
     const readyY5 = ready.filter((cohort) => cohort.yearLevel === 5);
-    expect(readyY5).toHaveLength(2);
+    expect(readyY5).toHaveLength(5);
     expect(readyY5.some((c) => c.family === "icas_style" && c.subject === "numeracy")).toBe(true);
   });
 
   it("a cohort with zero content in every band degrades on its very first sitting, on the medium-anchored Stage 1", () => {
     const report = buildRouteCapacityReport({ ...DEFAULT_ROUTE_CAPACITY_PARAMS, sittings: 1 });
-    const icasY5Science = report.cohorts.find(
-      (cohort) => cohort.family === "icas_style" && cohort.yearLevel === 5 && cohort.subject === "science",
+    /* Year 7 has no bank content. Year 5 science was the example here until its first batch arrived. */
+    const icasY7Science = report.cohorts.find(
+      (cohort) => cohort.family === "icas_style" && cohort.yearLevel === 7 && cohort.subject === "science",
     );
-    expect(icasY5Science).toBeDefined();
-    expect(icasY5Science!.maxNonDegradingSittings).toBe(0);
-    expect(icasY5Science!.readyAtN).toBe(false);
+    expect(icasY7Science).toBeDefined();
+    expect(icasY7Science!.maxNonDegradingSittings).toBe(0);
+    expect(icasY7Science!.readyAtN).toBe(false);
     /* Every route shares the same Stage 1 (medium); a cohort with too little
        medium content fails identically on every route's first stage. */
-    expect(icasY5Science!.routes.every((attempt) => attempt.degradesAtSitting === 1)).toBe(true);
+    expect(icasY7Science!.routes.every((attempt) => attempt.degradesAtSitting === 1)).toBe(true);
   });
 });
 

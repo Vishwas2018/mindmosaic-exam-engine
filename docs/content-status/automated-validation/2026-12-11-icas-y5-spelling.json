@@ -1,0 +1,340 @@
+{
+ "batchId": "2026-12-11-icas-y5-spelling",
+ "authorisationId": "OA-2026-12-11",
+ "executedBy": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5"
+ },
+ "executedAt": "2026-12-11T04:00:00.000Z",
+ "generatorProvider": "anthropic",
+ "passes": [
+  {
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "method": "blind_solve",
+   "date": "2026-12-11"
+  }
+ ],
+ "notes": "Claude-written batch (BATCH-LOG icas-y5-spelling-b01), solved blind by Codex.",
+ "items": [
+  {
+   "questionId": "icas-y5-spelling-b01-001",
+   "contentHash": "2d516bc0fab87b4d6698f853a65c24f0e2f8a2d1a920fbc2601935e58f866056",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-002",
+   "contentHash": "3b5aaa9897a7556dd6e6f25e51a7047860b2e60e0acb242179d26a282a58c530",
+   "answer": "loaves",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-003",
+   "contentHash": "eeb10bc82bd76c0c2e3e3bf49bd16db03408f522af27119f11b87823a3653400",
+   "answer": "b1=its",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-004",
+   "contentHash": "c95d1c93b18ffb3075ce0fdec8150bdeabd6960567611fc843c4274df56e350d",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-005",
+   "contentHash": "5a6365d677559544dcea8b2f6874d71e9e1ac3bb034d9ab19f7c21c64002ecb6",
+   "answer": "hoping",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-006",
+   "contentHash": "26b88f435e9676424e54ebd0e88cbc34ecceec7efe976d3832ff61b98023b6e8",
+   "answer": "c",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-007",
+   "contentHash": "d902bad7ced6229860f052381a21dd986c1aaaf9174ae0df8fe8ff4d66dca637",
+   "answer": "b1=un",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-008",
+   "contentHash": "8d3a9eb5054ea70b1ad21e04fbad24f1be2c6cc0c57479ed13a53ff9ed236014",
+   "answer": "d",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-009",
+   "contentHash": "2ebe2e85c0675b65c67fb72eb01a711ef400670bfbab9a4adadfe66cf1d08083",
+   "answer": "cities",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-010",
+   "contentHash": "0f23df538373e8fb9acede924700f0df47f14b3d67b9a3c0069e0836f06dc946",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-011",
+   "contentHash": "cd391e3f41b58792ef4e6a6a5ee097e956ce2b109c4db690ebed1f62c07446a1",
+   "answer": "b1=ist",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-012",
+   "contentHash": "a46484e4d1d6362fca83c41ad0c41f6e3b61a8c859aafeee0f21828404cac22c",
+   "answer": "c",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-013",
+   "contentHash": "d70a36c72b517e52fe3f4c567b823fa4f3e9d5ccaf003bd871e9a125ff36f99a",
+   "answer": "children",
+   "blockers": [
+    "ambiguous"
+   ],
+   "note": "The wording also allows ‘kids’ because it asks for the meaning without specifying the plural of ‘child’."
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-014",
+   "contentHash": "dcd076ddc65b77d72a6db7516c12b006e6631fe888509ee08fdcb64fd42332fc",
+   "answer": "b1=wh",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-015",
+   "contentHash": "0f2ce32599e363dc2f7d6d39a37c2f864a5bed8778e35d6c7ec9730fa6e37a08",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-016",
+   "contentHash": "a574e37877c2d1a62d583a880113ad0e3ceded0312549244390f5c0bdbe501f5",
+   "answer": "b1=or",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-017",
+   "contentHash": "4c22b2de5c27cf1a5681f81e0c4d723737d4cdc92c662893351e98fdd7638fbb",
+   "answer": "d",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-018",
+   "contentHash": "c4137dfff30cd53b9bbccba300dcefbee7d49811b9293a073a18e6978bcb2c0e",
+   "answer": "gently",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-019",
+   "contentHash": "4726ddd650a7d1773d6118a3820d1013018988fd4180cb4b41840716a245ea54",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-020",
+   "contentHash": "c2c0d614a1eba7d7671e493e25eb6a27749f1c267b36fac10d0ad8ae23d859e2",
+   "answer": "b1=their",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-021",
+   "contentHash": "936c4d3fc48d61be7b4bf30631d2ed29db16fef34eb195e4b9be54c9ed4ff833",
+   "answer": "c",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-022",
+   "contentHash": "919b1bbf99a669a29cfd7632ca6a4425d441835d60ce56fbeebe2e8e406f04e3",
+   "answer": "mice",
+   "blockers": [
+    "ambiguous"
+   ],
+   "note": "‘Mouses’ is also a valid plural for the computer device, and the question gives no context."
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-023",
+   "contentHash": "070af290e0cc8645ab38cdbe96c7f4fa566d0cc926e5c50627472facfe5e1420",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-024",
+   "contentHash": "a7d97e28426f7b609f8ac3d2379a7480a1911f2887f6013b859e07f1059eabdf",
+   "answer": "b1=ri",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-025",
+   "contentHash": "9fce018ca7c3fc5a5057bc23844ce5bb514889c7caf20fd8964195bfd917e4aa",
+   "answer": "d",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-026",
+   "contentHash": "587bd37767b2886b589e890eb73038ca9bc3082b6553d64419adb15f2927f046",
+   "answer": "beautiful",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-027",
+   "contentHash": "315d3dbe35ab6dc6ebf752aa9a6704e50dbff150eb10da17b3bfab664f732faf",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-028",
+   "contentHash": "4fd4f830ae05b0fa0f7575bad2696670e164fde5977cee0786f036128d4c4e8e",
+   "answer": "b1=travelled",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-029",
+   "contentHash": "240da6b20489c56f1a1b10b6fc3a719659a3700c239d0964db127c6b7710dff1",
+   "answer": "c",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-030",
+   "contentHash": "fdcbcd2edad9f54fe700ccd75a98826b53f74db63300874e29ee31ee9fb74720",
+   "answer": "board",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-031",
+   "contentHash": "85402bc9e67aa6b01ca1e567753f8750f6c658da568c1f46e69101541c7f85e9",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-032",
+   "contentHash": "319097ada828a347e2df30df7a30029de7ad72cd99ffad5387339ac123b6250c",
+   "answer": "b1=t",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-033",
+   "contentHash": "76cc9951033249ce9195da5e87a7db18ac1212f69fbf63830896e48ed74931ce",
+   "answer": "d",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-034",
+   "contentHash": "cc4e3c6fcf52c3e4df9b373822e55fe8246417c8ac8ec626c7211fff9b611a42",
+   "answer": "audience",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-035",
+   "contentHash": "d9daad93c9364a9a65699204e664b6b77d8e98bff109c33d21c31ecd76cd46da",
+   "answer": "c",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-036",
+   "contentHash": "d695cd8e4470c86ba9e90bf8764d5edce1af2b2f94420fb555c1b7e26441bbeb",
+   "answer": "b1=or",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-037",
+   "contentHash": "1ee3e54768c154f11d62f77b7c9cf68076d9e0040aa4f70f2e2f86ad3ee93912",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-038",
+   "contentHash": "b3e2ab5705669e7ecd1fbe1e509c1d9530e66acdef43e7e1991c7458b318b880",
+   "answer": "crisis",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-039",
+   "contentHash": "cb23b4a87135b603451aad1c062d4fe0c411afedf53fe5cc0575c3cc15a99e7d",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-040",
+   "contentHash": "4c6f21acecabb47d0ffa0317f9a18739adc1b120abacefccdcc8e3149d611b55",
+   "answer": "b1=practise",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-041",
+   "contentHash": "f7f2554d1b15de9aad456adf0379b965bd737dc5afd95b01b6d741dc2749f345",
+   "answer": "d",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-042",
+   "contentHash": "4891d1761b0c930a296d07b546bf5fac3a1ce3c15312d9c9fd6adbf8cbb68a8e",
+   "answer": "rearrange",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-043",
+   "contentHash": "3f78456902c977390d1c168c0e40fef6f2b92e1a25e0e16ad249991486495692",
+   "answer": "c",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-044",
+   "contentHash": "29c7487ae8a2c08a056048171a7ac7a912c50a7cc0e2cf83089997378d0319b5",
+   "answer": "b1=an",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "icas-y5-spelling-b01-045",
+   "contentHash": "3bf0e494a02e29f8acd8f0c244ed48d6df5b3e16407c4ac66216d682c0b42f00",
+   "answer": "biology",
+   "blockers": [],
+   "note": ""
+  }
+ ]
+}

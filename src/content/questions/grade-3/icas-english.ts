@@ -5702,7 +5702,7 @@ export const grade3IcasEnglish = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "Which word should replace the underlined word to fix the sentence? 'Yesterday we goed to the markets and bought fresh mangoes.'",
+    "prompt": "Which word should replace 'goed' to fix this sentence? 'Yesterday we goed to the markets and bought fresh mangoes.'",
     "options": [
       {
         "id": "gone",

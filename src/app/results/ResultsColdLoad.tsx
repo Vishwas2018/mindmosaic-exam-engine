@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Minus } from "lucide-react";
 
-import { Badge, Card, ErrorState, buttonClasses } from "@/components/ui";
+import { AppHeader } from "@/components/shell/AppHeader";
+import { Badge, Card, buttonClasses } from "@/components/ui";
 import { formatSubmittedAt, type AttemptSummary } from "@/features/student/attempt-summary";
 
 import { fetchAttemptHistory } from "./history-fetch";
 
+import { countLabel } from "@/lib/format-count";
 /**
  * What /results shows when the in-memory exam store is empty.
  *
@@ -25,19 +27,7 @@ import { fetchAttemptHistory } from "./history-fetch";
  * with its full question-by-question review.
  */
 
-/*
- * Deliberately NOT a link per row. There is no per-attempt review route in
- * this codebase: the review screen renders `reviewQuestions`, which the
- * store populates at submit time from the bank plus answer keys, and a
- * stored attempt row holds marks and question ids but no prompts. Building
- * one means rehydrating a stored attempt through the exam-engine review
- * path, which is out of scope here and is called out in the report.
- *
- * So each row shows what the stored row genuinely knows — title, date,
- * score, and whether anything was actually answered — and the screen says
- * plainly where the full review is available. A link that went somewhere
- * unhelpful would be a worse dead end than none.
- */
+/* Each row opens /results/[id]: the stored sitting, question by question. */
 function AttemptRow({ attempt }: { attempt: AttemptSummary }) {
   const blank = attempt.attemptedQuestions === 0;
 
@@ -47,10 +37,15 @@ function AttemptRow({ attempt }: { attempt: AttemptSummary }) {
       className="flex flex-wrap items-center justify-between gap-3 border-t border-primary/8 px-6 py-4 first:border-t-0"
     >
       <div className="min-w-0">
-        <p className="truncate text-sm font-extrabold text-plum-dark">{attempt.title}</p>
+        <Link
+          href={`/results/${attempt.id}`}
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+        >
+          {attempt.title}
+        </Link>
         <p className="mt-0.5 text-xs font-semibold text-plum-muted">
           {formatSubmittedAt(attempt.submittedAt)}
-          {attempt.totalQuestions !== null ? ` · ${attempt.totalQuestions} questions` : ""}
+          {attempt.totalQuestions !== null ? ` · ${countLabel(attempt.totalQuestions, "question")}` : ""}
           {attempt.timing ? ` · ${attempt.timing === "timed" ? "Timed" : "Untimed"}` : ""}
           {attempt.pendingManualReview ? " · some marks pending" : ""}
         </p>
@@ -60,20 +55,30 @@ function AttemptRow({ attempt }: { attempt: AttemptSummary }) {
         /* Not "0%" — see the dashboard fix. A paper submitted without an
            answer is not a score, and showing one here would reintroduce
            exactly the confusion that reported as broken aggregation. */
-        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-plum-muted">
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-plum-muted">
           <Minus aria-hidden="true" className="h-4 w-4" />
           No answers
         </span>
       ) : attempt.scorePercent === null ? (
-        <span className="text-sm font-bold text-plum-muted">Awaiting marking</span>
+        <span className="text-sm font-semibold text-plum-muted">Awaiting marking</span>
       ) : (
-        <span className="text-lg font-black tabular-nums text-plum-dark">{attempt.scorePercent}%</span>
+        <span className="text-lg font-semibold tabular-nums text-plum-dark">{attempt.scorePercent}%</span>
       )}
     </li>
   );
 }
 
+/** Every state keeps the app header, a page heading and somewhere to go next. */
 export function ResultsColdLoad() {
+  return (
+    <div className="min-h-screen bg-mm-tint-soft">
+      <AppHeader />
+      <ColdLoadBody />
+    </div>
+  );
+}
+
+function ColdLoadBody() {
   const [state, setState] = useState<
     { kind: "loading" } | { kind: "guest" } | { kind: "ready"; attempts: readonly AttemptSummary[] }
   >({ kind: "loading" });
@@ -101,29 +106,28 @@ export function ResultsColdLoad() {
 
   if (state.kind === "loading") {
     return (
-      <main id="main-content" className="site-width py-16">
-        <ErrorState
-          title="Looking for your results…"
-          description="One moment while we check for finished sessions."
-        />
+      <main id="main-content" className="site-width py-16 text-center">
+        <h1 className="text-2xl font-semibold text-plum-dark">Your results</h1>
+        <p role="status" className="mt-3 text-plum-muted">Looking for your results…</p>
       </main>
     );
   }
 
-  /* Guests, and signed-in students with genuinely nothing finished, keep
-     the original empty state unchanged. */
   if (state.kind === "guest" || state.attempts.length === 0) {
     return (
-      <main id="main-content" className="site-width py-16">
-        <ErrorState
-          title="No results to show yet"
-          description="Finish an exam to see your results here."
-          action={
-            <Link href="/practice" className={buttonClasses({ variant: "secondary" })}>
-              Set up an exam
-            </Link>
-          }
-        />
+      <main id="main-content" className="site-width py-16 text-center">
+        <h1 className="text-2xl font-semibold text-plum-dark">No results to show yet</h1>
+        <p className="mx-auto mt-3 max-w-md text-plum-muted">
+          {state.kind === "guest"
+            ? "Finish some practice to see your results here."
+            : "When you finish some practice, your score and every explanation will be saved here."}
+        </p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/practice" className={buttonClasses({ variant: "primary", size: "lg" })}>Choose some practice</Link>
+          {state.kind === "ready" && (
+            <Link href="/student" className={buttonClasses({ variant: "secondary", size: "lg" })}>Back to dashboard</Link>
+          )}
+        </div>
       </main>
     );
   }
@@ -132,22 +136,21 @@ export function ResultsColdLoad() {
     <main id="main-content" className="site-width py-10 sm:py-14">
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
-          <p className="text-sm font-extrabold uppercase tracking-[0.14em] text-primary">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">
             Your history
           </p>
-          <h1 className="mt-2 font-jakarta text-3xl font-black tracking-[-0.035em] text-plum-dark sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] tracking-[-0.02em] mt-2 font-jakarta text-3xl font-semibold tracking-[-0.035em] text-plum-dark sm:text-4xl">
             Finished sessions
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-plum-muted">
-            Every session you have submitted, newest first. The full
-            question-by-question review is shown at the end of a sitting — open a session
-            to see the explanations again.
+            Every session you have submitted, newest first. Open one
+            to see your answers and the explanations again.
           </p>
         </div>
 
         <Card variant="default" className="mt-8 overflow-hidden">
           <div className="flex items-center justify-between gap-3 border-b border-primary/8 px-6 py-4">
-            <h2 className="font-jakarta text-sm font-extrabold text-plum-dark">Sessions</h2>
+            <h2 className="font-[family-name:var(--font-display)] tracking-[-0.02em] font-jakarta text-sm font-semibold text-plum-dark">Sessions</h2>
             <Badge variant="purple">{state.attempts.length} finished</Badge>
           </div>
           <ol>

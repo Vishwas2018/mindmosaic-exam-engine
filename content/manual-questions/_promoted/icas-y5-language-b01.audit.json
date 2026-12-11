@@ -1,0 +1,93 @@
+{
+  "batch": "icas-y5-language-b01",
+  "auditorModel": "claude",
+  "audited": 20,
+  "perQuestionResolve": [
+    {
+      "id": "icas-y5-language-b01-001",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-language-b01-002",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-language-b01-003",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-language-b01-004",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-language-b01-005",
+      "auditorAnswer": "mice"
+    },
+    {
+      "id": "icas-y5-language-b01-006",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-language-b01-007",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-language-b01-008",
+      "auditorAnswer": "a+d"
+    },
+    {
+      "id": "icas-y5-language-b01-009",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-language-b01-010",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-language-b01-011",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-language-b01-012",
+      "auditorAnswer": "a+d"
+    },
+    {
+      "id": "icas-y5-language-b01-013",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-language-b01-014",
+      "auditorAnswer": "carelessly"
+    },
+    {
+      "id": "icas-y5-language-b01-015",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-language-b01-016",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-language-b01-017",
+      "auditorAnswer": "b,d"
+    },
+    {
+      "id": "icas-y5-language-b01-018",
+      "auditorAnswer": "b+d"
+    },
+    {
+      "id": "icas-y5-language-b01-019",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-language-b01-020",
+      "auditorAnswer": "a"
+    }
+  ],
+  "disagreements": [],
+  "ambiguous": [],
+  "equalOptions": [],
+  "keyExplanationMismatch": [],
+  "leakyVisuals": [],
+  "verdict": "pass"
+}

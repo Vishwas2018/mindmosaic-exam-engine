@@ -3,7 +3,7 @@
 import { isBlankString } from "@/features/exam-engine/types";
 import type { QuestionRendererProps } from "@/features/exam-engine/types";
 
-import { toDomId } from "./renderer-utils";
+import { toDomId, promptLayoutClass } from "./renderer-utils";
 
 export function FillBlankRenderer({
   question,
@@ -51,7 +51,7 @@ export function FillBlankRenderer({
 
   return (
     <fieldset className="space-y-4" disabled={disabled} aria-describedby={instructionsId}>
-      <legend className="text-lg font-semibold text-slate-900">{question.prompt}</legend>
+      <legend className={`text-lg font-semibold text-slate-900 ${promptLayoutClass(question.prompt)}`.trim()}>{question.prompt}</legend>
       {question.instructions ? (
         <p id={instructionsId} className="text-sm text-slate-600">
           {question.instructions}

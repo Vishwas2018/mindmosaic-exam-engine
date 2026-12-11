@@ -1,0 +1,2235 @@
+{
+  "batchMeta": {
+    "batch": "naplan-y3-reading-b01",
+    "programme": "naplan-y3-reading",
+    "generatedBy": "codex",
+    "generatedAt": "2026-12-11",
+    "reviewStatus": "ready_for_final_review",
+    "auditedBy": "claude",
+    "auditVerdict": "pass",
+    "auditNotes": "",
+    "provenanceNote": ""
+  },
+  "questions": [
+    {
+      "id": "naplan-y3-reading-b01-001",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Where do Mali and her aunt try to fly the kite?",
+      "stimulus": {
+        "title": "Saturday at the Oval",
+        "body": "On Saturday, Mali and her aunt took a red kite to the oval. Mali could feel a breeze on her face, but each time she ran, the kite climbed a little and then spun down into the grass.\n\nHer aunt held the kite still while Mali looked it over. The paper was smooth and the sticks were straight. Then Mali saw a blue ribbon lying near the gate where they had come in. It was the kite’s tail. The knot had come undone on the way across the grass.\n\nMali tied the ribbon back on with two knots. This time, the kite rose without turning over. She let out more string until the red kite looked no bigger than a leaf.\n\nAt the gate on the way home, Mali stopped again. She tugged on both knots before she put the kite under her arm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "In the garden"
+        },
+        {
+          "id": "b",
+          "text": "At the beach"
+        },
+        {
+          "id": "c",
+          "text": "At the oval"
+        },
+        {
+          "id": "d",
+          "text": "Beside the road"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Look at the first sentence to see where Mali and her aunt take the kite.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Setting",
+        "skill": "Find where a story takes place",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-002",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Who holds the kite while Mali checks it?",
+      "stimulus": {
+        "title": "Saturday at the Oval",
+        "body": "On Saturday, Mali and her aunt took a red kite to the oval. Mali could feel a breeze on her face, but each time she ran, the kite climbed a little and then spun down into the grass.\n\nHer aunt held the kite still while Mali looked it over. The paper was smooth and the sticks were straight. Then Mali saw a blue ribbon lying near the gate where they had come in. It was the kite’s tail. The knot had come undone on the way across the grass.\n\nMali tied the ribbon back on with two knots. This time, the kite rose without turning over. She let out more string until the red kite looked no bigger than a leaf.\n\nAt the gate on the way home, Mali stopped again. She tugged on both knots before she put the kite under her arm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Mali’s sister"
+        },
+        {
+          "id": "b",
+          "text": "Mali’s dad"
+        },
+        {
+          "id": "c",
+          "text": "Mali’s aunt"
+        },
+        {
+          "id": "d",
+          "text": "Mali’s friend"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Find the sentence about checking the kite. Its first few words tell you who is holding it.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Characters",
+        "skill": "Find which character performs an action",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-003",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What colour is the kite’s tail?",
+      "stimulus": {
+        "title": "Saturday at the Oval",
+        "body": "On Saturday, Mali and her aunt took a red kite to the oval. Mali could feel a breeze on her face, but each time she ran, the kite climbed a little and then spun down into the grass.\n\nHer aunt held the kite still while Mali looked it over. The paper was smooth and the sticks were straight. Then Mali saw a blue ribbon lying near the gate where they had come in. It was the kite’s tail. The knot had come undone on the way across the grass.\n\nMali tied the ribbon back on with two knots. This time, the kite rose without turning over. She let out more string until the red kite looked no bigger than a leaf.\n\nAt the gate on the way home, Mali stopped again. She tugged on both knots before she put the kite under her arm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Blue"
+        },
+        {
+          "id": "b",
+          "text": "White"
+        },
+        {
+          "id": "c",
+          "text": "Red"
+        },
+        {
+          "id": "d",
+          "text": "Green"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "The story calls the ribbon the kite’s tail. Read how the ribbon is described when Mali sees it.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Story detail",
+        "skill": "Match a description to a part of an object",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-004",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which detail shows that putting the tail back helped?",
+      "stimulus": {
+        "title": "Saturday at the Oval",
+        "body": "On Saturday, Mali and her aunt took a red kite to the oval. Mali could feel a breeze on her face, but each time she ran, the kite climbed a little and then spun down into the grass.\n\nHer aunt held the kite still while Mali looked it over. The paper was smooth and the sticks were straight. Then Mali saw a blue ribbon lying near the gate where they had come in. It was the kite’s tail. The knot had come undone on the way across the grass.\n\nMali tied the ribbon back on with two knots. This time, the kite rose without turning over. She let out more string until the red kite looked no bigger than a leaf.\n\nAt the gate on the way home, Mali stopped again. She tugged on both knots before she put the kite under her arm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Mali could feel a breeze on her face."
+        },
+        {
+          "id": "b",
+          "text": "The kite went up a little and fell."
+        },
+        {
+          "id": "c",
+          "text": "Mali tied the ribbon with two knots."
+        },
+        {
+          "id": "d",
+          "text": "The kite rose without turning over."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Compare how the kite moves on the two tries. It spins down before the ribbon goes on and rises steadily afterwards.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Cause and effect",
+        "skill": "Connect a repair with what happens next",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-005",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the writer say the kite 'looked no bigger than a leaf'?",
+      "stimulus": {
+        "title": "Saturday at the Oval",
+        "body": "On Saturday, Mali and her aunt took a red kite to the oval. Mali could feel a breeze on her face, but each time she ran, the kite climbed a little and then spun down into the grass.\n\nHer aunt held the kite still while Mali looked it over. The paper was smooth and the sticks were straight. Then Mali saw a blue ribbon lying near the gate where they had come in. It was the kite’s tail. The knot had come undone on the way across the grass.\n\nMali tied the ribbon back on with two knots. This time, the kite rose without turning over. She let out more string until the red kite looked no bigger than a leaf.\n\nAt the gate on the way home, Mali stopped again. She tugged on both knots before she put the kite under her arm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To show how bright it was"
+        },
+        {
+          "id": "b",
+          "text": "To show how far up it was"
+        },
+        {
+          "id": "c",
+          "text": "To show how flat it was"
+        },
+        {
+          "id": "d",
+          "text": "To show how light it was"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Notice what Mali does just before the kite looks tiny. As she lets out string, the kite gets farther away and looks smaller.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Size comparison",
+        "skill": "Explain what a comparison shows",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-006",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does Mali tug on both knots at the gate on the way home?",
+      "stimulus": {
+        "title": "Saturday at the Oval",
+        "body": "On Saturday, Mali and her aunt took a red kite to the oval. Mali could feel a breeze on her face, but each time she ran, the kite climbed a little and then spun down into the grass.\n\nHer aunt held the kite still while Mali looked it over. The paper was smooth and the sticks were straight. Then Mali saw a blue ribbon lying near the gate where they had come in. It was the kite’s tail. The knot had come undone on the way across the grass.\n\nMali tied the ribbon back on with two knots. This time, the kite rose without turning over. She let out more string until the red kite looked no bigger than a leaf.\n\nAt the gate on the way home, Mali stopped again. She tugged on both knots before she put the kite under her arm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "She wants to make the ribbon hang lower."
+        },
+        {
+          "id": "b",
+          "text": "She wants to take the tail off for the walk."
+        },
+        {
+          "id": "c",
+          "text": "She wants to test how strong the sticks are."
+        },
+        {
+          "id": "d",
+          "text": "She wants to make sure the tail stays on."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Think back to how the ribbon ended up on the grass. By tugging on the knots, Mali can check that they will hold this time.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Character choices",
+        "skill": "Use an earlier event to explain a later action",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-007",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What kind of paper do the steps use?",
+      "stimulus": {
+        "title": "Paper Seed Pots",
+        "body": "You can turn an old sheet of newspaper into a small pot for a seed. You will also need a clean, empty jar, some potting mix and a tray.\n\n1. Fold the newspaper into a wide strip. Lay the jar on its side on the strip. Leave some paper sticking out past the flat base of the jar.\n\n2. Roll the newspaper around the jar. Press the extra paper in over the flat base to make the bottom of the pot.\n\n3. Stand the jar up and slide it out. Set the paper pot on the tray before filling it with potting mix. The tray catches any mix that spills.\n\n4. Plant your seed. Read the seed packet to find out how deep it should go. Water the pot gently so the paper stays in shape.\n\nWhen your seedling is ready for the garden, you can plant it in its paper pot. The damp paper will soften and break down in the soil."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Tissue paper"
+        },
+        {
+          "id": "b",
+          "text": "Newspaper"
+        },
+        {
+          "id": "c",
+          "text": "Wrapping paper"
+        },
+        {
+          "id": "d",
+          "text": "Brown paper"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Read the first sentence to find the kind of paper the steps are written for.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Materials",
+        "skill": "Locate the kind of paper named in the instructions",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-008",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Where should you look to find how deep to plant the seed?",
+      "stimulus": {
+        "title": "Paper Seed Pots",
+        "body": "You can turn an old sheet of newspaper into a small pot for a seed. You will also need a clean, empty jar, some potting mix and a tray.\n\n1. Fold the newspaper into a wide strip. Lay the jar on its side on the strip. Leave some paper sticking out past the flat base of the jar.\n\n2. Roll the newspaper around the jar. Press the extra paper in over the flat base to make the bottom of the pot.\n\n3. Stand the jar up and slide it out. Set the paper pot on the tray before filling it with potting mix. The tray catches any mix that spills.\n\n4. Plant your seed. Read the seed packet to find out how deep it should go. Water the pot gently so the paper stays in shape.\n\nWhen your seedling is ready for the garden, you can plant it in its paper pot. The damp paper will soften and break down in the soil."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On the base of the tray"
+        },
+        {
+          "id": "b",
+          "text": "On the glass jar"
+        },
+        {
+          "id": "c",
+          "text": "On the seed packet"
+        },
+        {
+          "id": "d",
+          "text": "On the sheet of paper"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Find the step about planting. It points you to the place that has directions for your seed.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Planting directions",
+        "skill": "Find where a detail can be checked",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-009",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does Step 1 tell you to leave paper past the base of the jar?",
+      "stimulus": {
+        "title": "Paper Seed Pots",
+        "body": "You can turn an old sheet of newspaper into a small pot for a seed. You will also need a clean, empty jar, some potting mix and a tray.\n\n1. Fold the newspaper into a wide strip. Lay the jar on its side on the strip. Leave some paper sticking out past the flat base of the jar.\n\n2. Roll the newspaper around the jar. Press the extra paper in over the flat base to make the bottom of the pot.\n\n3. Stand the jar up and slide it out. Set the paper pot on the tray before filling it with potting mix. The tray catches any mix that spills.\n\n4. Plant your seed. Read the seed packet to find out how deep it should go. Water the pot gently so the paper stays in shape.\n\nWhen your seedling is ready for the garden, you can plant it in its paper pot. The damp paper will soften and break down in the soil."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "That paper will wrap around the rim."
+        },
+        {
+          "id": "b",
+          "text": "That paper will cover the top of the soil."
+        },
+        {
+          "id": "c",
+          "text": "That paper will make the tray easier to lift."
+        },
+        {
+          "id": "d",
+          "text": "That paper will fold in to make the bottom."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Follow the extra paper into Step 2. It folds across the end of the jar to close one end of the pot.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Making the base",
+        "skill": "Connect an early instruction to its later use",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-010",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What do you do after making the bottom of the pot but before setting the pot on the tray?",
+      "stimulus": {
+        "title": "Paper Seed Pots",
+        "body": "You can turn an old sheet of newspaper into a small pot for a seed. You will also need a clean, empty jar, some potting mix and a tray.\n\n1. Fold the newspaper into a wide strip. Lay the jar on its side on the strip. Leave some paper sticking out past the flat base of the jar.\n\n2. Roll the newspaper around the jar. Press the extra paper in over the flat base to make the bottom of the pot.\n\n3. Stand the jar up and slide it out. Set the paper pot on the tray before filling it with potting mix. The tray catches any mix that spills.\n\n4. Plant your seed. Read the seed packet to find out how deep it should go. Water the pot gently so the paper stays in shape.\n\nWhen your seedling is ready for the garden, you can plant it in its paper pot. The damp paper will soften and break down in the soil."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Slide the jar out of the pot."
+        },
+        {
+          "id": "b",
+          "text": "Water the pot gently."
+        },
+        {
+          "id": "c",
+          "text": "Put some potting mix in the pot."
+        },
+        {
+          "id": "d",
+          "text": "Fold the newspaper into a strip."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Start at the end of Step 2 and read on. Step 3 begins with taking the jar out, then tells you where to put the pot.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Order of steps",
+        "skill": "Identify what must happen between two steps",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-011",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What job do the words 'so the paper stays in shape' do in Step 4?",
+      "stimulus": {
+        "title": "Paper Seed Pots",
+        "body": "You can turn an old sheet of newspaper into a small pot for a seed. You will also need a clean, empty jar, some potting mix and a tray.\n\n1. Fold the newspaper into a wide strip. Lay the jar on its side on the strip. Leave some paper sticking out past the flat base of the jar.\n\n2. Roll the newspaper around the jar. Press the extra paper in over the flat base to make the bottom of the pot.\n\n3. Stand the jar up and slide it out. Set the paper pot on the tray before filling it with potting mix. The tray catches any mix that spills.\n\n4. Plant your seed. Read the seed packet to find out how deep it should go. Water the pot gently so the paper stays in shape.\n\nWhen your seedling is ready for the garden, you can plant it in its paper pot. The damp paper will soften and break down in the soil."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "They tell you what you need for the step."
+        },
+        {
+          "id": "b",
+          "text": "They tell you where to carry out the step."
+        },
+        {
+          "id": "c",
+          "text": "They tell you why an action helps."
+        },
+        {
+          "id": "d",
+          "text": "They tell you how long an action takes."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Read the words after 'so' in the last sentence of Step 4. They explain why it helps to water gently.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Helpful instructions",
+        "skill": "Explain the purpose of a reason in the directions",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "procedure"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-012",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Read the table. Which pot was watered in a different way from Step 4 and had the problem that step helps you avoid?",
+      "stimulus": {
+        "title": "Paper Seed Pots",
+        "body": "You can turn an old sheet of newspaper into a small pot for a seed. You will also need a clean, empty jar, some potting mix and a tray.\n\n1. Fold the newspaper into a wide strip. Lay the jar on its side on the strip. Leave some paper sticking out past the flat base of the jar.\n\n2. Roll the newspaper around the jar. Press the extra paper in over the flat base to make the bottom of the pot.\n\n3. Stand the jar up and slide it out. Set the paper pot on the tray before filling it with potting mix. The tray catches any mix that spills.\n\n4. Plant your seed. Read the seed packet to find out how deep it should go. Water the pot gently so the paper stays in shape.\n\nWhen your seedling is ready for the garden, you can plant it in its paper pot. The damp paper will soften and break down in the soil."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Pot 2"
+        },
+        {
+          "id": "b",
+          "text": "Pot 1"
+        },
+        {
+          "id": "c",
+          "text": "Pot 4"
+        },
+        {
+          "id": "d",
+          "text": "Pot 3"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-naplan-y3-reading-b01-012-1",
+          "type": "table",
+          "title": "Four pots in a trial",
+          "altText": "Pot, watering, and result. Pot 1: gentle spray, kept its shape. Pot 2: gentle spray, lost its shape. Pot 3: fast pour, lost its shape. Pot 4: fast pour, kept its shape.",
+          "data": {
+            "headers": [
+              "Pot",
+              "How it was watered",
+              "What happened"
+            ],
+            "rows": [
+              [
+                "Pot 1",
+                "Gentle spray",
+                "Kept its shape"
+              ],
+              [
+                "Pot 2",
+                "Gentle spray",
+                "Lost its shape"
+              ],
+              [
+                "Pot 3",
+                "Fast pour",
+                "Lost its shape"
+              ],
+              [
+                "Pot 4",
+                "Fast pour",
+                "Kept its shape"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Find the pots that lost their shape in the last column. Of those pots, only Pot 3 was watered with a fast pour, and Step 4 explains why gentle watering helps the pot hold its shape.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Reading a trial record",
+        "skill": "Use written directions and a table to identify a cause",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "procedure",
+          "table"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-013",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Where does a shadow form when sunlight hits a fence?",
+      "stimulus": {
+        "title": "A Patch of Shade",
+        "body": "When sunlight hits a fence, a tree trunk or even your body, the solid object blocks some of the light. A dark patch called a shadow forms on the side away from the Sun.\n\nOn a sunny day, you can watch a shadow move without moving the thing that makes it. Push a stick upright into the ground in a sunny spot. Look at its shadow in the morning and again around the middle of the day. The shadow is usually longer in the morning, when the Sun looks low in the sky. It gets shorter as the Sun appears higher.\n\nA tree’s shadow can move in the same way. A bench that is in the shade at morning tea may be in the sunshine at lunch. The bench and tree have stayed in place. It is the change in where the sunlight comes from that makes the shade fall in a new spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On the side facing the Sun"
+        },
+        {
+          "id": "b",
+          "text": "On the side away from the Sun"
+        },
+        {
+          "id": "c",
+          "text": "On both sides of the fence"
+        },
+        {
+          "id": "d",
+          "text": "Along the top and bottom of the fence"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Read the sentence that names the dark patch. It tells you which side of the object the patch appears on.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Making a shadow",
+        "skill": "Find the side on which a shadow forms",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-014",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the text suggest pushing into the ground to watch a shadow?",
+      "stimulus": {
+        "title": "A Patch of Shade",
+        "body": "When sunlight hits a fence, a tree trunk or even your body, the solid object blocks some of the light. A dark patch called a shadow forms on the side away from the Sun.\n\nOn a sunny day, you can watch a shadow move without moving the thing that makes it. Push a stick upright into the ground in a sunny spot. Look at its shadow in the morning and again around the middle of the day. The shadow is usually longer in the morning, when the Sun looks low in the sky. It gets shorter as the Sun appears higher.\n\nA tree’s shadow can move in the same way. A bench that is in the shade at morning tea may be in the sunshine at lunch. The bench and tree have stayed in place. It is the change in where the sunlight comes from that makes the shade fall in a new spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A post"
+        },
+        {
+          "id": "b",
+          "text": "A small tree"
+        },
+        {
+          "id": "c",
+          "text": "A fence"
+        },
+        {
+          "id": "d",
+          "text": "A stick"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Look for the words 'into the ground'. The object named just before them is the one to use.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Outdoor observation",
+        "skill": "Find an object named in an example",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-015",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What usually happens to the stick’s shadow from morning to the middle of the day?",
+      "stimulus": {
+        "title": "A Patch of Shade",
+        "body": "When sunlight hits a fence, a tree trunk or even your body, the solid object blocks some of the light. A dark patch called a shadow forms on the side away from the Sun.\n\nOn a sunny day, you can watch a shadow move without moving the thing that makes it. Push a stick upright into the ground in a sunny spot. Look at its shadow in the morning and again around the middle of the day. The shadow is usually longer in the morning, when the Sun looks low in the sky. It gets shorter as the Sun appears higher.\n\nA tree’s shadow can move in the same way. A bench that is in the shade at morning tea may be in the sunshine at lunch. The bench and tree have stayed in place. It is the change in where the sunlight comes from that makes the shade fall in a new spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It breaks into two parts."
+        },
+        {
+          "id": "b",
+          "text": "It gets longer."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same length."
+        },
+        {
+          "id": "d",
+          "text": "It gets shorter."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Follow the two times in the second paragraph. As the Sun appears higher towards the middle of the day, the shadow becomes shorter.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Shadows during the day",
+        "skill": "Connect the Sun’s height with shadow length",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-016",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the writer include the example of the bench?",
+      "stimulus": {
+        "title": "A Patch of Shade",
+        "body": "When sunlight hits a fence, a tree trunk or even your body, the solid object blocks some of the light. A dark patch called a shadow forms on the side away from the Sun.\n\nOn a sunny day, you can watch a shadow move without moving the thing that makes it. Push a stick upright into the ground in a sunny spot. Look at its shadow in the morning and again around the middle of the day. The shadow is usually longer in the morning, when the Sun looks low in the sky. It gets shorter as the Sun appears higher.\n\nA tree’s shadow can move in the same way. A bench that is in the shade at morning tea may be in the sunshine at lunch. The bench and tree have stayed in place. It is the change in where the sunlight comes from that makes the shade fall in a new spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To show how a spot can go from shade to sun"
+        },
+        {
+          "id": "b",
+          "text": "To show why a tree grows better in sunlight"
+        },
+        {
+          "id": "c",
+          "text": "To show how to make a seat cooler at lunch"
+        },
+        {
+          "id": "d",
+          "text": "To show why benches are often put near trees"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Notice what changes for the bench by lunch even though it stays put. The example helps you picture shade moving across the ground.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Everyday examples",
+        "skill": "Explain why an author includes an example",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-017",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Read the table. On which day do the notes show a change in the direction of the stick’s shadow?",
+      "stimulus": {
+        "title": "A Patch of Shade",
+        "body": "When sunlight hits a fence, a tree trunk or even your body, the solid object blocks some of the light. A dark patch called a shadow forms on the side away from the Sun.\n\nOn a sunny day, you can watch a shadow move without moving the thing that makes it. Push a stick upright into the ground in a sunny spot. Look at its shadow in the morning and again around the middle of the day. The shadow is usually longer in the morning, when the Sun looks low in the sky. It gets shorter as the Sun appears higher.\n\nA tree’s shadow can move in the same way. A bench that is in the shade at morning tea may be in the sunshine at lunch. The bench and tree have stayed in place. It is the change in where the sunlight comes from that makes the shade fall in a new spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Tuesday"
+        },
+        {
+          "id": "b",
+          "text": "Friday"
+        },
+        {
+          "id": "c",
+          "text": "Monday"
+        },
+        {
+          "id": "d",
+          "text": "Thursday"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-naplan-y3-reading-b01-017-1",
+          "type": "table",
+          "title": "Jo’s notes on the stick",
+          "altText": "Shadow notes, morning then afternoon. Monday: towards shed, not checked. Tuesday: towards gate, towards shed. Thursday: towards path, too cloudy to see. Friday: not checked, towards gate.",
+          "data": {
+            "headers": [
+              "Day",
+              "Morning",
+              "Afternoon"
+            ],
+            "rows": [
+              [
+                "Monday",
+                "Towards shed",
+                "Not checked"
+              ],
+              [
+                "Tuesday",
+                "Towards gate",
+                "Towards shed"
+              ],
+              [
+                "Thursday",
+                "Towards path",
+                "Too cloudy to see"
+              ],
+              [
+                "Friday",
+                "Not checked",
+                "Towards gate"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Read across each row to compare where the shadow points in the morning and afternoon. Tuesday is the only row with two different places.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Comparing observations",
+        "skill": "Compare rows to find a change in direction",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information",
+          "table"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-018",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which plan would best show that a shadow can move while the thing making it stays still?",
+      "stimulus": {
+        "title": "A Patch of Shade",
+        "body": "When sunlight hits a fence, a tree trunk or even your body, the solid object blocks some of the light. A dark patch called a shadow forms on the side away from the Sun.\n\nOn a sunny day, you can watch a shadow move without moving the thing that makes it. Push a stick upright into the ground in a sunny spot. Look at its shadow in the morning and again around the middle of the day. The shadow is usually longer in the morning, when the Sun looks low in the sky. It gets shorter as the Sun appears higher.\n\nA tree’s shadow can move in the same way. A bench that is in the shade at morning tea may be in the sunshine at lunch. The bench and tree have stayed in place. It is the change in where the sunlight comes from that makes the shade fall in a new spot."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Mark the shadows of two posts at the same time."
+        },
+        {
+          "id": "b",
+          "text": "Mark the shadow of a fixed post twice at different times."
+        },
+        {
+          "id": "c",
+          "text": "Move a post between marking its first and second shadows."
+        },
+        {
+          "id": "d",
+          "text": "Mark the shadow of a post once and measure its length."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "To see if the shadow moves, compare two marks made at different times. Leaving the post in place means a change cannot come from moving the post.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Testing an idea",
+        "skill": "Work out how to show that shade moves on its own",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-019",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does Tessa offer to make herself?",
+      "stimulus": {
+        "title": "A Letter to the Library",
+        "body": "Dear Library Team,\n\nCould we try a swap shelf for puzzles in the library? I finished my last puzzle weeks ago. It is still in good shape, but I know where all the tricky pieces go. I would be glad to give it to someone who has never tried it.\n\nThe shelf could work like this. A family leaves a puzzle and takes a different one home. Families should count the pieces at home before bringing a puzzle in. If a piece is missing, the next family cannot finish it.\n\nWe could try the shelf for one month. It needs to be low enough for children to reach and wide enough for puzzle boxes to lie flat. If people use it, we could ask to keep it for longer. I can bring the first puzzle and make a sign for the shelf.\n\nFrom\nTessa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A puzzle"
+        },
+        {
+          "id": "b",
+          "text": "A box"
+        },
+        {
+          "id": "c",
+          "text": "A shelf"
+        },
+        {
+          "id": "d",
+          "text": "A sign"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Check the last line before Tessa signs her name. She names something she can make as well as something she can bring.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Offer of help",
+        "skill": "Locate what the letter writer offers to make",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "persuasive letter"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-020",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "How long does Tessa suggest trying the shelf at first?",
+      "stimulus": {
+        "title": "A Letter to the Library",
+        "body": "Dear Library Team,\n\nCould we try a swap shelf for puzzles in the library? I finished my last puzzle weeks ago. It is still in good shape, but I know where all the tricky pieces go. I would be glad to give it to someone who has never tried it.\n\nThe shelf could work like this. A family leaves a puzzle and takes a different one home. Families should count the pieces at home before bringing a puzzle in. If a piece is missing, the next family cannot finish it.\n\nWe could try the shelf for one month. It needs to be low enough for children to reach and wide enough for puzzle boxes to lie flat. If people use it, we could ask to keep it for longer. I can bring the first puzzle and make a sign for the shelf.\n\nFrom\nTessa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "One week"
+        },
+        {
+          "id": "b",
+          "text": "Two months"
+        },
+        {
+          "id": "c",
+          "text": "One month"
+        },
+        {
+          "id": "d",
+          "text": "Three weeks"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Look at the start of the last paragraph. 'Try' tells you how long the first test would last.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Trial period",
+        "skill": "Find the proposed length of the trial",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "persuasive letter"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-021",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why should families count the pieces before bringing in a puzzle?",
+      "stimulus": {
+        "title": "A Letter to the Library",
+        "body": "Dear Library Team,\n\nCould we try a swap shelf for puzzles in the library? I finished my last puzzle weeks ago. It is still in good shape, but I know where all the tricky pieces go. I would be glad to give it to someone who has never tried it.\n\nThe shelf could work like this. A family leaves a puzzle and takes a different one home. Families should count the pieces at home before bringing a puzzle in. If a piece is missing, the next family cannot finish it.\n\nWe could try the shelf for one month. It needs to be low enough for children to reach and wide enough for puzzle boxes to lie flat. If people use it, we could ask to keep it for longer. I can bring the first puzzle and make a sign for the shelf.\n\nFrom\nTessa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To check that the box is the right size"
+        },
+        {
+          "id": "b",
+          "text": "To check how hard the puzzle will be"
+        },
+        {
+          "id": "c",
+          "text": "To check that the puzzle can be finished"
+        },
+        {
+          "id": "d",
+          "text": "To check how many people can play"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Read the sentence just after the rule. It gives the problem the count is meant to prevent.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Checking puzzle pieces",
+        "skill": "Link a rule with its reason",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "persuasive letter"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-022",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does Tessa tell the library team about the tricky pieces in her own puzzle?",
+      "stimulus": {
+        "title": "A Letter to the Library",
+        "body": "Dear Library Team,\n\nCould we try a swap shelf for puzzles in the library? I finished my last puzzle weeks ago. It is still in good shape, but I know where all the tricky pieces go. I would be glad to give it to someone who has never tried it.\n\nThe shelf could work like this. A family leaves a puzzle and takes a different one home. Families should count the pieces at home before bringing a puzzle in. If a piece is missing, the next family cannot finish it.\n\nWe could try the shelf for one month. It needs to be low enough for children to reach and wide enough for puzzle boxes to lie flat. If people use it, we could ask to keep it for longer. I can bring the first puzzle and make a sign for the shelf.\n\nFrom\nTessa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To show why she wants the shelf to hold only hard puzzles"
+        },
+        {
+          "id": "b",
+          "text": "To show why she needs help with the puzzle she has at home"
+        },
+        {
+          "id": "c",
+          "text": "To show why her old puzzle could be fun for someone new"
+        },
+        {
+          "id": "d",
+          "text": "To show why families should count the pieces before a swap"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Tessa already knows where the hard pieces belong. Picture someone trying the same puzzle for the first time to see why she thinks it is worth passing on.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Personal reasons",
+        "skill": "Explain how a personal example helps make a case",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "persuasive letter"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-023",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Read the table. Which spot meets both of Tessa’s needs for the shelf?",
+      "stimulus": {
+        "title": "A Letter to the Library",
+        "body": "Dear Library Team,\n\nCould we try a swap shelf for puzzles in the library? I finished my last puzzle weeks ago. It is still in good shape, but I know where all the tricky pieces go. I would be glad to give it to someone who has never tried it.\n\nThe shelf could work like this. A family leaves a puzzle and takes a different one home. Families should count the pieces at home before bringing a puzzle in. If a piece is missing, the next family cannot finish it.\n\nWe could try the shelf for one month. It needs to be low enough for children to reach and wide enough for puzzle boxes to lie flat. If people use it, we could ask to keep it for longer. I can bring the first puzzle and make a sign for the shelf.\n\nFrom\nTessa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "By the window"
+        },
+        {
+          "id": "b",
+          "text": "Near the desk"
+        },
+        {
+          "id": "c",
+          "text": "Beside the door"
+        },
+        {
+          "id": "d",
+          "text": "Under the clock"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-naplan-y3-reading-b01-023-1",
+          "type": "table",
+          "title": "Spots in the library",
+          "altText": "Spot, shelf height and box position. By the window: high, boxes lie flat. Near the desk: low, boxes lie flat. Beside the door: low, boxes stand on edge. Under the clock: high, boxes stand on edge.",
+          "data": {
+            "headers": [
+              "Spot",
+              "Shelf height",
+              "How boxes would fit"
+            ],
+            "rows": [
+              [
+                "By the window",
+                "High",
+                "Lie flat"
+              ],
+              [
+                "Near the desk",
+                "Low",
+                "Lie flat"
+              ],
+              [
+                "Beside the door",
+                "Low",
+                "Stand on edge"
+              ],
+              [
+                "Under the clock",
+                "High",
+                "Stand on edge"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Find Tessa’s two needs at the end of the letter. Only the spot near the desk has a shelf children can reach with room for boxes to lie flat.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Choosing a place",
+        "skill": "Apply two requirements from a letter to choices in a table",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "persuasive letter",
+          "table"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-024",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "How might the idea of a one-month trial help Tessa get the team to agree?",
+      "stimulus": {
+        "title": "A Letter to the Library",
+        "body": "Dear Library Team,\n\nCould we try a swap shelf for puzzles in the library? I finished my last puzzle weeks ago. It is still in good shape, but I know where all the tricky pieces go. I would be glad to give it to someone who has never tried it.\n\nThe shelf could work like this. A family leaves a puzzle and takes a different one home. Families should count the pieces at home before bringing a puzzle in. If a piece is missing, the next family cannot finish it.\n\nWe could try the shelf for one month. It needs to be low enough for children to reach and wide enough for puzzle boxes to lie flat. If people use it, we could ask to keep it for longer. I can bring the first puzzle and make a sign for the shelf.\n\nFrom\nTessa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The team can see if the shelf works before keeping it."
+        },
+        {
+          "id": "b",
+          "text": "The team can use the month to make more puzzles."
+        },
+        {
+          "id": "c",
+          "text": "The team can wait until the month ends to put up the shelf."
+        },
+        {
+          "id": "d",
+          "text": "The team can ask each family to keep a puzzle for a month."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Link the trial to what Tessa says about keeping the shelf longer. The team can see whether people use it before deciding what to do next.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Making a request",
+        "skill": "Explain how a trial can help persuade the reader",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "persuasive letter"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-025",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the yellow bus do in the chalk town?",
+      "stimulus": {
+        "title": "After the Rain",
+        "body": "I drew a town in chalk today\nacross the path below our stairs.\nA yellow bus turned left at a shop.\nA dog sat by a gate.\nI left a space beside the school\nto draw a park when I came back.\n\nRain tapped hard against the roof.\nIt ran in rivers off the step.\nI watched the bus slide past its stop\nand all the houses melt to grey.\nThe dog was just a little smudge.\nThere went the town I’d made.\n\nWhen the drops grew soft and stopped,\nI went back down the stairs.\nA puddle held a piece of sky,\nwith clouds that seemed to sail.\nI chose a spot beside its edge\nand drew my town a boat."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns left at a shop."
+        },
+        {
+          "id": "b",
+          "text": "It stops outside the school."
+        },
+        {
+          "id": "c",
+          "text": "It waits beside a gate."
+        },
+        {
+          "id": "d",
+          "text": "It drives around a park."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Read the line where the bus first appears. It tells you both what the bus does and where it does it.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Details in a poem",
+        "skill": "Find an action described in the first verse",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "poem"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-026",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "In the second verse, what is the 'smudge'?",
+      "stimulus": {
+        "title": "After the Rain",
+        "body": "I drew a town in chalk today\nacross the path below our stairs.\nA yellow bus turned left at a shop.\nA dog sat by a gate.\nI left a space beside the school\nto draw a park when I came back.\n\nRain tapped hard against the roof.\nIt ran in rivers off the step.\nI watched the bus slide past its stop\nand all the houses melt to grey.\nThe dog was just a little smudge.\nThere went the town I’d made.\n\nWhen the drops grew soft and stopped,\nI went back down the stairs.\nA puddle held a piece of sky,\nwith clouds that seemed to sail.\nI chose a spot beside its edge\nand drew my town a boat."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A blurred mark left by the chalk dog"
+        },
+        {
+          "id": "b",
+          "text": "A patch of chalk used for the park"
+        },
+        {
+          "id": "c",
+          "text": "A dark patch where a cloud is reflected"
+        },
+        {
+          "id": "d",
+          "text": "A muddy print left beside the gate"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Look at what the dog was before the rain. The water washed away its clear shape and left a blurred mark behind.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Words in context",
+        "skill": "Use nearby lines to explain a word",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "poem"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-027",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Which words help you hear the rain as it starts?",
+      "stimulus": {
+        "title": "After the Rain",
+        "body": "I drew a town in chalk today\nacross the path below our stairs.\nA yellow bus turned left at a shop.\nA dog sat by a gate.\nI left a space beside the school\nto draw a park when I came back.\n\nRain tapped hard against the roof.\nIt ran in rivers off the step.\nI watched the bus slide past its stop\nand all the houses melt to grey.\nThe dog was just a little smudge.\nThere went the town I’d made.\n\nWhen the drops grew soft and stopped,\nI went back down the stairs.\nA puddle held a piece of sky,\nwith clouds that seemed to sail.\nI chose a spot beside its edge\nand drew my town a boat."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "'the drops grew soft and stopped'"
+        },
+        {
+          "id": "b",
+          "text": "'tapped hard against the roof'"
+        },
+        {
+          "id": "c",
+          "text": "'ran in rivers off the step'"
+        },
+        {
+          "id": "d",
+          "text": "'all the houses melt to grey'"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Say 'tapped hard against the roof' aloud. The word 'tapped' names the sound of drops hitting the roof.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Sound in a poem",
+        "skill": "Recognise a word that helps the reader hear a sound",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "poem"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-028",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "How could the puddle hold 'a piece of sky'?",
+      "stimulus": {
+        "title": "After the Rain",
+        "body": "I drew a town in chalk today\nacross the path below our stairs.\nA yellow bus turned left at a shop.\nA dog sat by a gate.\nI left a space beside the school\nto draw a park when I came back.\n\nRain tapped hard against the roof.\nIt ran in rivers off the step.\nI watched the bus slide past its stop\nand all the houses melt to grey.\nThe dog was just a little smudge.\nThere went the town I’d made.\n\nWhen the drops grew soft and stopped,\nI went back down the stairs.\nA puddle held a piece of sky,\nwith clouds that seemed to sail.\nI chose a spot beside its edge\nand drew my town a boat."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The chalk had made the water blue."
+        },
+        {
+          "id": "b",
+          "text": "The path had dried in the shape of a cloud."
+        },
+        {
+          "id": "c",
+          "text": "The sky could be seen in the puddle."
+        },
+        {
+          "id": "d",
+          "text": "The rain had carried a cloud to the path."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Read the next line about clouds that seem to sail. The child is seeing the sky reflected on the surface of the puddle.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "An image in a poem",
+        "skill": "Use two lines to understand an image",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "poem"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-029",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does the child do differently in the last verse?",
+      "stimulus": {
+        "title": "After the Rain",
+        "body": "I drew a town in chalk today\nacross the path below our stairs.\nA yellow bus turned left at a shop.\nA dog sat by a gate.\nI left a space beside the school\nto draw a park when I came back.\n\nRain tapped hard against the roof.\nIt ran in rivers off the step.\nI watched the bus slide past its stop\nand all the houses melt to grey.\nThe dog was just a little smudge.\nThere went the town I’d made.\n\nWhen the drops grew soft and stopped,\nI went back down the stairs.\nA puddle held a piece of sky,\nwith clouds that seemed to sail.\nI chose a spot beside its edge\nand drew my town a boat."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The child draws the missing park as first planned."
+        },
+        {
+          "id": "b",
+          "text": "The child makes the wet path look the way it did before."
+        },
+        {
+          "id": "c",
+          "text": "The child uses what the rain left to add a new idea."
+        },
+        {
+          "id": "d",
+          "text": "The child rubs out a drawing to make space for the town."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "Compare the plan to draw a park with what the child draws after seeing the puddle. The water gives the child a reason to add a boat instead.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "A change across verses",
+        "skill": "Compare two drawing choices to explain a change",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "poem"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-030",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "How did the lunch box get its dent?",
+      "stimulus": {
+        "title": "The Things We Keep",
+        "body": "The small museum in Wattle Bay has a room filled with things that people in the town once used. Each thing has a card beside it. A good card helps visitors tell why an object is worth a closer look.\n\nOn a shelf sits a tin lunch box with a dent in one corner. The card tells how it fell off the back of a bike on the way to school. A girl named Marnie went back for it and used it for years after that.\n\nThere is also a wooden peg with a line cut into one side. The card asks visitors to look for a scratch where the line ends. Then it tells them that a boat builder used the cut line to mark the place where two pieces of wood would meet.\n\nSometimes a visitor remembers something that the museum workers did not know. Near the door there is a notebook where visitors can leave stories of their own."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It was dropped off a shelf."
+        },
+        {
+          "id": "b",
+          "text": "It fell from a school desk."
+        },
+        {
+          "id": "c",
+          "text": "It got caught in a door."
+        },
+        {
+          "id": "d",
+          "text": "It fell from a bike."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Find the part about the tin lunch box. The next sentence explains how the dent happened.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "An object’s history",
+        "skill": "Find how an object was damaged",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-031",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Where can visitors write down a memory about something in the museum?",
+      "stimulus": {
+        "title": "The Things We Keep",
+        "body": "The small museum in Wattle Bay has a room filled with things that people in the town once used. Each thing has a card beside it. A good card helps visitors tell why an object is worth a closer look.\n\nOn a shelf sits a tin lunch box with a dent in one corner. The card tells how it fell off the back of a bike on the way to school. A girl named Marnie went back for it and used it for years after that.\n\nThere is also a wooden peg with a line cut into one side. The card asks visitors to look for a scratch where the line ends. Then it tells them that a boat builder used the cut line to mark the place where two pieces of wood would meet.\n\nSometimes a visitor remembers something that the museum workers did not know. Near the door there is a notebook where visitors can leave stories of their own."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "On a card beside the lunch box"
+        },
+        {
+          "id": "b",
+          "text": "In a notebook near the door"
+        },
+        {
+          "id": "c",
+          "text": "On a piece of wood on the shelf"
+        },
+        {
+          "id": "d",
+          "text": "In a book about boats"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Read to the end of the text. It names a place for visitors to leave their own stories.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Taking part at the museum",
+        "skill": "Find where visitors can add a story",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-032",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "A visitor thinks the cut line on the peg is a crack. Which detail best shows why the line was put there?",
+      "stimulus": {
+        "title": "The Things We Keep",
+        "body": "The small museum in Wattle Bay has a room filled with things that people in the town once used. Each thing has a card beside it. A good card helps visitors tell why an object is worth a closer look.\n\nOn a shelf sits a tin lunch box with a dent in one corner. The card tells how it fell off the back of a bike on the way to school. A girl named Marnie went back for it and used it for years after that.\n\nThere is also a wooden peg with a line cut into one side. The card asks visitors to look for a scratch where the line ends. Then it tells them that a boat builder used the cut line to mark the place where two pieces of wood would meet.\n\nSometimes a visitor remembers something that the museum workers did not know. Near the door there is a notebook where visitors can leave stories of their own."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The peg is made of wood, like pieces used in a boat."
+        },
+        {
+          "id": "b",
+          "text": "The builder used the line to show where wood would meet."
+        },
+        {
+          "id": "c",
+          "text": "The scratch is where the cut line comes to an end."
+        },
+        {
+          "id": "d",
+          "text": "The museum put the peg next to a card for people to read."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "A crack might happen by chance, so look for a job the line helped someone do. The builder used it to show where two pieces of wood would meet.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "An object’s purpose",
+        "skill": "Use a detail about an object’s use to explain a mark",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-033",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does the peg’s card ask visitors to look for a scratch?",
+      "stimulus": {
+        "title": "The Things We Keep",
+        "body": "The small museum in Wattle Bay has a room filled with things that people in the town once used. Each thing has a card beside it. A good card helps visitors tell why an object is worth a closer look.\n\nOn a shelf sits a tin lunch box with a dent in one corner. The card tells how it fell off the back of a bike on the way to school. A girl named Marnie went back for it and used it for years after that.\n\nThere is also a wooden peg with a line cut into one side. The card asks visitors to look for a scratch where the line ends. Then it tells them that a boat builder used the cut line to mark the place where two pieces of wood would meet.\n\nSometimes a visitor remembers something that the museum workers did not know. Near the door there is a notebook where visitors can leave stories of their own."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "To draw attention to a small detail on the peg"
+        },
+        {
+          "id": "b",
+          "text": "To show where visitors could leave their names"
+        },
+        {
+          "id": "c",
+          "text": "To find out whether the peg is made of wood"
+        },
+        {
+          "id": "d",
+          "text": "To check whether visitors know how to build a boat"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Think about what you might miss if you walked past the peg. The card gives you a small mark to look for so you will look more closely.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Museum cards",
+        "skill": "Explain the purpose of an instruction to the reader",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-034",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "The museum gets an old torch. Which card gives a reason to look closely at one of its marks, as the lunch box card does?",
+      "stimulus": {
+        "title": "The Things We Keep",
+        "body": "The small museum in Wattle Bay has a room filled with things that people in the town once used. Each thing has a card beside it. A good card helps visitors tell why an object is worth a closer look.\n\nOn a shelf sits a tin lunch box with a dent in one corner. The card tells how it fell off the back of a bike on the way to school. A girl named Marnie went back for it and used it for years after that.\n\nThere is also a wooden peg with a line cut into one side. The card asks visitors to look for a scratch where the line ends. Then it tells them that a boat builder used the cut line to mark the place where two pieces of wood would meet.\n\nSometimes a visitor remembers something that the museum workers did not know. Near the door there is a notebook where visitors can leave stories of their own."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "You can see the torch on the shelf by the door."
+        },
+        {
+          "id": "b",
+          "text": "This tape held the handle together after it cracked."
+        },
+        {
+          "id": "c",
+          "text": "This torch and another like it came in last week."
+        },
+        {
+          "id": "d",
+          "text": "Here is a picture of a torch made in the same year."
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "The lunch box card tells how a mark on the box came to be there. The card about the tape also connects something you can see to an event in the object’s past.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "New museum objects",
+        "skill": "Apply a text’s idea to a different example",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "information"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-035",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What does Ari put between the two stands?",
+      "stimulus": {
+        "title": "Friday in the Hall",
+        "body": "On Friday, Ari helped set up a shadow show in the hall. He taped a sheet between two stands for a screen. Then he put a paper bird on a stick behind the sheet and switched on a lamp. From the seats, Nan could see a dark bird with wings as wide as her hands.\n\nAri tried the same thing with the next puppet. This time a pale strip of light lay right across its shadow. He checked the lamp. Then he turned and saw sunshine pouring through a gap between the hall curtains. Nan clipped the curtains together, and the strip of light was gone.\n\n“Try it from my seat,” Nan said. “You can tell how it looks from here.”\n\nAt the back of the hall, Ari watched Nan lift the bird. Its beak was hard to see from that far away. Ari went back to the screen and cut a bigger beak from his spare paper."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A curtain"
+        },
+        {
+          "id": "b",
+          "text": "A sheet"
+        },
+        {
+          "id": "c",
+          "text": "A lamp"
+        },
+        {
+          "id": "d",
+          "text": "A paper bird"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "b"
+      },
+      "explanation": "Find the first sentence about the stands. It tells you what Ari tapes between them to make the screen.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Locating and identifying",
+        "topic": "Making a screen",
+        "skill": "Find which material a character uses",
+        "difficulty": "easy",
+        "marks": 1,
+        "estimatedTimeSeconds": 40,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-036",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Where did the strip of light across the shadow come from?",
+      "stimulus": {
+        "title": "Friday in the Hall",
+        "body": "On Friday, Ari helped set up a shadow show in the hall. He taped a sheet between two stands for a screen. Then he put a paper bird on a stick behind the sheet and switched on a lamp. From the seats, Nan could see a dark bird with wings as wide as her hands.\n\nAri tried the same thing with the next puppet. This time a pale strip of light lay right across its shadow. He checked the lamp. Then he turned and saw sunshine pouring through a gap between the hall curtains. Nan clipped the curtains together, and the strip of light was gone.\n\n“Try it from my seat,” Nan said. “You can tell how it looks from here.”\n\nAt the back of the hall, Ari watched Nan lift the bird. Its beak was hard to see from that far away. Ari went back to the screen and cut a bigger beak from his spare paper."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Sunlight coming in when the hall doors opened"
+        },
+        {
+          "id": "b",
+          "text": "Light bouncing off the back of a paper puppet"
+        },
+        {
+          "id": "c",
+          "text": "Light spilling from the lamp behind the sheet"
+        },
+        {
+          "id": "d",
+          "text": "Sunlight coming through a gap in the curtains"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "d"
+      },
+      "explanation": "Look at what Ari sees when he turns. The strip disappears when Nan closes the gap, which shows where the extra light came from.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Finding a cause",
+        "skill": "Follow the clues that explain a problem",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-037",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Why does Nan tell Ari to try looking from her seat?",
+      "stimulus": {
+        "title": "Friday in the Hall",
+        "body": "On Friday, Ari helped set up a shadow show in the hall. He taped a sheet between two stands for a screen. Then he put a paper bird on a stick behind the sheet and switched on a lamp. From the seats, Nan could see a dark bird with wings as wide as her hands.\n\nAri tried the same thing with the next puppet. This time a pale strip of light lay right across its shadow. He checked the lamp. Then he turned and saw sunshine pouring through a gap between the hall curtains. Nan clipped the curtains together, and the strip of light was gone.\n\n“Try it from my seat,” Nan said. “You can tell how it looks from here.”\n\nAt the back of the hall, Ari watched Nan lift the bird. Its beak was hard to see from that far away. Ari went back to the screen and cut a bigger beak from his spare paper."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "So he can see the show as someone in the seats would"
+        },
+        {
+          "id": "b",
+          "text": "So he can see which seat will be easiest to move"
+        },
+        {
+          "id": "c",
+          "text": "So he can tell her where to stand to move the puppet"
+        },
+        {
+          "id": "d",
+          "text": "So he can find where to place the lamp behind the sheet"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "Focus on 'from here' in Nan’s second sentence. She wants Ari to find out what the show looks like from her place in the hall.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Analysing and evaluating",
+        "topic": "Dialogue",
+        "skill": "Explain what a speaker wants another character to notice",
+        "difficulty": "medium",
+        "marks": 1,
+        "estimatedTimeSeconds": 65,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-038",
+      "type": "multiple_choice",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "Ari wants to test the new beak before the families come in. He wants to avoid the same problem he had with the second puppet. At which time in the table should he test the new beak?",
+      "stimulus": {
+        "title": "Friday in the Hall",
+        "body": "On Friday, Ari helped set up a shadow show in the hall. He taped a sheet between two stands for a screen. Then he put a paper bird on a stick behind the sheet and switched on a lamp. From the seats, Nan could see a dark bird with wings as wide as her hands.\n\nAri tried the same thing with the next puppet. This time a pale strip of light lay right across its shadow. He checked the lamp. Then he turned and saw sunshine pouring through a gap between the hall curtains. Nan clipped the curtains together, and the strip of light was gone.\n\n“Try it from my seat,” Nan said. “You can tell how it looks from here.”\n\nAt the back of the hall, Ari watched Nan lift the bird. Its beak was hard to see from that far away. Ari went back to the screen and cut a bigger beak from his spare paper."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "9:10 am"
+        },
+        {
+          "id": "b",
+          "text": "9:40 am"
+        },
+        {
+          "id": "c",
+          "text": "9:20 am"
+        },
+        {
+          "id": "d",
+          "text": "9:30 am"
+        }
+      ],
+      "visuals": [
+        {
+          "id": "visual-naplan-y3-reading-b01-038-1",
+          "type": "table",
+          "title": "Friday hall plan",
+          "altText": "Friday hall plan. 9:10 am: curtains open, families outside. 9:20 am: curtains clipped, families outside. 9:30 am: curtains clipped, families inside. 9:40 am: curtains clipped, families inside.",
+          "data": {
+            "headers": [
+              "Time",
+              "Curtains",
+              "Families"
+            ],
+            "rows": [
+              [
+                "9:10 am",
+                "Open",
+                "Outside"
+              ],
+              [
+                "9:20 am",
+                "Clipped",
+                "Outside"
+              ],
+              [
+                "9:30 am",
+                "Clipped",
+                "Inside"
+              ],
+              [
+                "9:40 am",
+                "Clipped",
+                "Inside"
+              ]
+            ],
+            "rowHeaders": true
+          }
+        }
+      ],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "c"
+      },
+      "explanation": "The second puppet was hard to see with sunlight coming through the gap, so find a time when the curtains are clipped. At 9:20 am they are clipped and the families are still outside.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Using a hall plan",
+        "skill": "Combine a story clue with two details in a table",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "narrative",
+          "table"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    },
+    {
+      "id": "naplan-y3-reading-b01-039",
+      "type": "reading_comprehension",
+      "yearLevel": 3,
+      "examStyle": "naplan_style",
+      "status": "draft",
+      "origin": "original_seed",
+      "prompt": "What are Ari and Nan both trying to do when they make changes to the show?",
+      "stimulus": {
+        "title": "Friday in the Hall",
+        "body": "On Friday, Ari helped set up a shadow show in the hall. He taped a sheet between two stands for a screen. Then he put a paper bird on a stick behind the sheet and switched on a lamp. From the seats, Nan could see a dark bird with wings as wide as her hands.\n\nAri tried the same thing with the next puppet. This time a pale strip of light lay right across its shadow. He checked the lamp. Then he turned and saw sunshine pouring through a gap between the hall curtains. Nan clipped the curtains together, and the strip of light was gone.\n\n“Try it from my seat,” Nan said. “You can tell how it looks from here.”\n\nAt the back of the hall, Ari watched Nan lift the bird. Its beak was hard to see from that far away. Ari went back to the screen and cut a bigger beak from his spare paper."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Make details in the shadows easier to see"
+        },
+        {
+          "id": "b",
+          "text": "Make the shadows move the way real birds do"
+        },
+        {
+          "id": "c",
+          "text": "Stop shadows falling across the seats"
+        },
+        {
+          "id": "d",
+          "text": "Keep the puppets in the middle of the screen"
+        }
+      ],
+      "visuals": [],
+      "answerKey": {
+        "kind": "single_option",
+        "optionId": "a"
+      },
+      "explanation": "The gap lets light fall across a shadow, and the small beak is hard to see from the back. Both fixes help people in the seats make out the shapes on the screen.",
+      "metadata": {
+        "subject": "reading",
+        "strand": "Integrating and interpreting",
+        "topic": "Solving problems",
+        "skill": "Compare two fixes to find a shared goal",
+        "difficulty": "challenging",
+        "marks": 1,
+        "estimatedTimeSeconds": 90,
+        "tags": [
+          "narrative"
+        ],
+        "locale": "en-AU",
+        "source": "original",
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "batchSelfReport": {
+    "programme": "naplan-y3-reading",
+    "batch": "b01",
+    "targetQuestionCount": 39,
+    "timeMinutes": 45,
+    "count": 39,
+    "singleOptionCount": 39,
+    "positionDistribution": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 9
+    },
+    "keyLengthExtremeCount": 7,
+    "visualQuestionCount": 4,
+    "difficultyDistribution": {
+      "easy": 13,
+      "medium": 17,
+      "challenging": 9
+    },
+    "typeDistribution": {
+      "reading_comprehension": 32,
+      "multiple_choice": 7,
+      "multiple_select": 0,
+      "ordering": 0,
+      "drag_drop": 0
+    },
+    "equalOptionIssues": 0,
+    "readBackVerified": true,
+    "unresolvedProblems": [],
+    "machineGates": {
+      "schema": "pass",
+      "duplicates": "pass",
+      "answerPositionBalance": "pass"
+    },
+    "generatorModel": "codex",
+    "auditorModel": "claude",
+    "auditVerdict": "pass",
+    "reconcileRounds": 0
+  }
+}

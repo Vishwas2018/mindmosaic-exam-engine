@@ -164,7 +164,7 @@ export const grade5NaplanLanguage = defineQuestions([
     instructions: "Think about what 'rapid' means, then write a synonym.",
     answerKey: {
       kind: "text",
-      acceptableAnswers: ["fast", "quick", "speedy", "swift"],
+      acceptableAnswers: ["fast", "quick", "speedy", "swift", "brisk", "hasty"],
       caseSensitive: false,
       trimWhitespace: true,
     },

@@ -85,18 +85,12 @@ test("the picker is keyboard navigable and free of serious a11y violations", asy
 test("a paper the bank cannot fill is never offered as full length", async ({ page }) => {
   await page.goto("/exams");
 
-  /* Year 5 Science has no gated content yet. It must render as coming soon
-     with nothing to click — not a broken route, and not a short paper wearing
-     the full-length paper's name. */
-  const science = page.getByTestId("pattern-card-icas-y5-science-full");
-  await expect(science).toBeVisible();
-  await expect(page.getByTestId("pattern-state-icas-y5-science-full")).toHaveText(
-    "Coming soon",
-  );
-  expect(await science.evaluate((node) => node.tagName)).not.toBe("A");
-
-  /* And the deferred writing tasks are listed but never startable. */
-  await expect(page.getByTestId("pattern-state-naplan-y3-writing-deferred")).toHaveText(
-    "Coming soon",
-  );
+  /* Writing is marked by a person, so its papers have nothing to serve. They must render as coming soon
+     with nothing to click: not a broken route, and not a short paper wearing the full-length paper's name. */
+  for (const id of ["naplan-y3-writing-deferred", "icas-y5-writing-deferred"]) {
+    const card = page.getByTestId(`pattern-card-${id}`);
+    await expect(card).toBeVisible();
+    await expect(page.getByTestId(`pattern-state-${id}`)).toHaveText("Coming soon");
+    expect(await card.evaluate((node) => node.tagName)).not.toBe("A");
+  }
 });
