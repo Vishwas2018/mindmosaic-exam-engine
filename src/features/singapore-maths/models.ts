@@ -176,13 +176,13 @@ export function visualOf(model: ModelSpec, key: string, title: string) {
     case "share-equally":
       base.quantities.push({ id: id("gift"), label: "Given", unknown: "x", display: "unknown", target: true });
       base.bars.push(
-        { id: id("ab"), label: `${model.big[0]} before`, stage: "before", segments: [
+        { id: id("ab"), label: model.big[0], stage: "before", segments: [
           { id: id("keeps"), unknown: "k", display: "blank" },
           { id: id("gives"), quantityId: id("gift"), display: "unknown", role: "change" },
         ] },
-        { id: id("bb"), label: `${model.small[0]} before`, stage: "before", segments: [{ id: id("bbs"), value: model.small[1], display: "value" }] },
-        { id: id("aa"), label: `${model.big[0]} after`, stage: "after", segments: [{ id: id("aas"), unknown: "a", display: "blank" }] },
-        { id: id("ba"), label: `${model.small[0]} after`, stage: "after", segments: [{ id: id("bas"), unknown: "b", display: "blank" }] },
+        { id: id("bb"), label: model.small[0], stage: "before", segments: [{ id: id("bbs"), value: model.small[1], display: "value" }] },
+        { id: id("aa"), label: model.big[0], stage: "after", segments: [{ id: id("aas"), unknown: "a", display: "blank" }] },
+        { id: id("ba"), label: model.small[0], stage: "after", segments: [{ id: id("bas"), unknown: "b", display: "blank" }] },
       );
       base.groups.push({ id: id("g"), barIds: [id("ab"), id("bb"), id("aa"), id("ba")] });
       base.braces.push({ id: id("total"), kind: "total", value: model.big[1], display: "value", spans: [id("keeps"), id("gives")] });

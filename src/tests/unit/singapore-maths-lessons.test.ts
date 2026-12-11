@@ -20,6 +20,17 @@ describe("Singapore Maths lessons", () => {
     expect(prompt.endsWith("?")).toBe(true);
   });
 
+  it("labels every bar piece with words short enough to show whole", () => {
+    for (const { model, key } of all) {
+      for (const bar of visualOf(model, key, "x").data.bars as { segments: { label?: string; units?: number }[] }[]) {
+        for (const { label = "", units } of bar.segments) {
+          const room = units === undefined ? 8 : Math.floor((units * 43 - 8) / 7) - (units === 1 ? 1 : 0);
+          expect(label.length, `${key}: "${label}"`).toBeLessThanOrEqual(room);
+        }
+      }
+    }
+  });
+
   it("covers Years 3 to 6 with unique ids and prompts, a worked example, guided practice and a check", () => {
     expect([...new Set(LESSONS.map(({ year }) => year))]).toEqual([3, 4, 5, 6]);
     expect(new Set(LESSONS.map(({ id }) => id)).size).toBe(LESSONS.length);
