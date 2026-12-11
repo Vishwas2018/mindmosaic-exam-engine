@@ -30,7 +30,7 @@ vi.mock("@/content/questions/practice-bank", async () => {
 vi.mock("@/server/publication-evidence", () => ({
   getPublicationEligibility: () => ({
     problems: [],
-    approvals: new Map([...pool.approved].map((id) => [id, {}])),
+    automated: new Map(), approvals: new Map([...pool.approved].map((id) => [id, {}])),
   }),
 }));
 vi.mock("@/server/practice-session-user", () => ({

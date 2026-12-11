@@ -627,8 +627,8 @@ describe("correctness-verifier-matrix.json structural integrity", () => {
 });
 
 describe("no production-bank mutation", () => {
-  it("the trusted production bank is untouched by this fixture corpus (still exactly 1,277 questions)", () => {
-    expect(questionBank.length).toBe(1277);
+  it("the trusted production bank is untouched by this fixture corpus (still exactly 1,284 questions)", () => {
+    expect(questionBank.length).toBe(1284);
   });
 
   it("every trusted-bank id referenced by the calibration corpus still exists in the live bank", () => {

@@ -16,7 +16,7 @@ import { getExamBank } from "@/server/exam-bank";
 // Model the required zero-approval scenario without requiring the real
 // repository to stay unapproved after the owner begins reviewing content.
 vi.mock("@/server/publication-evidence", () => ({
-  getPublicationEligibility: () => ({ problems: [], approvals: new Map() }),
+  getPublicationEligibility: () => ({ problems: [], automated: new Map(), approvals: new Map() }),
 }));
 
 describe("Publication Gate Modes (Sections 2, 15, 16)", () => {

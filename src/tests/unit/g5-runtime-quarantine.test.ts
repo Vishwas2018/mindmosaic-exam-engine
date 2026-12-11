@@ -141,8 +141,8 @@ describe("g5 runtime quarantine finalisation", () => {
   });
 
   it("bank composition arithmetic holds with seeds deleted", () => {
-    // publishedExamBank = questionBank(1277 curated) + factoryPublishedQuestions — never included the seed pool
-    expect(publishedExamBank.length).toBe(1277 + factoryPublishedQuestions.length);
+    // publishedExamBank = questionBank(1284 curated) + factoryPublishedQuestions — never included the seed pool
+    expect(publishedExamBank.length).toBe(1284 + factoryPublishedQuestions.length);
     // practiceExamBank aliases publishedExamBank (seeds deleted)
     expect(practiceExamBank.length).toBe(publishedExamBank.length);
   });

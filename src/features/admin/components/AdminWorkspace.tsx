@@ -693,7 +693,7 @@ export function AdminWorkspace({ data, initialView = "overview", libraryContent,
                   Human Approval Gate (Rule #8)
                 </h1>
                 <p className="mt-1 text-xs text-[#6e6779]">
-                  Standing Rule #8: Content publication requires human sign-off (approvedBy), or an automated approval under the owner's authorisation (ADR-018). Automated approvals are never counted as human reviews.
+                  Standing Rule #8: Content publication requires human sign-off (approvedBy), or an automated approval under the owner&apos;s authorisation (ADR-018). Automated approvals are never counted as human reviews.
                 </p>
               </div>
 

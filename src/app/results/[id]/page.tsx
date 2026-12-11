@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import { AppHeader } from "@/components/shell/AppHeader";
 import { buttonClasses } from "@/components/ui";
@@ -13,14 +13,14 @@ export const dynamic = "force-dynamic";
 
 /** A finished sitting the student can come back to: their answer, the right answer and the explanation. */
 export default async function SittingReviewPage({ params }: { params: Promise<{ id: string }> }) {
-  if (!isSupabaseConfigured) notFound();
+  if (!isSupabaseConfigured) redirect("/results");
   const { id } = await params;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in");
 
   const review = await loadSittingReview(supabase, id);
-  if (!review || review.studentId !== user.id) notFound();
+  if (!review || review.studentId !== user.id) redirect("/results");
 
   return (
     <div className="min-h-screen bg-mm-tint-soft">

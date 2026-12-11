@@ -114,7 +114,7 @@ describe("publishedExamBank — the gated pool", () => {
   });
 
   it("leaves the curated bank unmutated", () => {
-    expect(questionBank).toHaveLength(1277);
+    expect(questionBank).toHaveLength(1284);
     expect(questionBank.every((question) => !question.id.startsWith("gen-"))).toBe(true);
   });
 

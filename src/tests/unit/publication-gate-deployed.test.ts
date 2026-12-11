@@ -71,10 +71,10 @@ describe("resolveProgramStatuses under enforcement", () => {
     return resolveProgramStatuses;
   }
 
-  const reading = {
-    id: "naplan-g3-reading",
+  const unfilled = {
+    id: "naplan-g4-numeracy",
     status: "live" as const,
-    scope: { yearLevel: 3 as const, examStyle: "naplan_style" as const, subject: "reading" as const },
+    scope: { yearLevel: 4 as const, examStyle: "naplan_style" as const, subject: "numeracy" as const },
   };
   const numeracy = {
     id: "naplan-g3-numeracy",
@@ -84,14 +84,14 @@ describe("resolveProgramStatuses under enforcement", () => {
 
   it("withdraws a live programme approved content cannot fill, and keeps one it can", async () => {
     const resolve = await load("enforce");
-    const [r, n] = resolve([reading, numeracy]);
+    const [r, n] = resolve([unfilled, numeracy]);
     expect(r!.status).toBe("coming_soon");
     expect(n!.status).toBe("live");
   });
 
   it("never demotes in report mode", async () => {
     const resolve = await load("report");
-    const [r] = resolve([reading]);
+    const [r] = resolve([unfilled]);
     expect(r!.status).toBe("live");
   });
 });

@@ -34,11 +34,11 @@ describe("Chapter 2 scene data", () => {
     expect(chapter2Scenes.map((scene) => scene.number)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
-  it("shows NAPLAN, Curriculum and AMC as Limited, and ICAS, Singapore and Selective as In development", () => {
+  it("shows NAPLAN, ICAS, Curriculum and AMC as Limited, and Singapore and Selective as In development", () => {
     const status = Object.fromEntries(chapter2Scenes.map((scene) => [scene.id, scene.status]));
     expect(status).toEqual({
       naplan: "Limited",
-      icas: "In development",
+      icas: "Limited",
       curriculum: "Limited",
       amc: "Limited",
       singapore: "In development",

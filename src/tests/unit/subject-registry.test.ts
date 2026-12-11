@@ -280,7 +280,7 @@ describe("subject registry", () => {
          the Grade 5 ICAS digital technologies and spelling batches were
          promoted; 1,005 once the Grade 5 ICAS numeracy batch followed.
          Pinned so content cannot change size unnoticed. */
-      expect(questionBank.length).toBe(1277);
+      expect(questionBank.length).toBe(1284);
     });
 
     /*

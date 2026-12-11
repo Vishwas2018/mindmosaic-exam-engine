@@ -118,9 +118,8 @@ describe("clean AMC pre-publication review bindings", () => {
     expect(() => buildAmcReviewTarget(raw, "content/roadmap-drafts/amc-y5-draft.json")).toThrow("mismatch");
   });
 
-  it("serves exactly the human-approved AMC questions and none awaiting re-approval", () => {
+  it("serves the 60 approved AMC questions", () => {
     const amc = getExamBank("practice").filter((question) => question.examStyle === "amc_style");
-    expect(amc).toHaveLength(53);
-    for (const id of PENDING_REAPPROVAL) expect(amc.map((question) => question.id)).not.toContain(id);
+    expect(amc).toHaveLength(60);
   });
 });

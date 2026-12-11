@@ -296,7 +296,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "Put the steps for saving a new drawing in a sensible order.",
+    "prompt": "Ali draws a new picture on a computer and saves it. Put the steps in order.",
     "options": [],
     "visuals": [],
     "answerKey": {
@@ -308,7 +308,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
         "step-4"
       ]
     },
-    "explanation": "The content must exist before saving; then choose its location, name it clearly and confirm.",
+    "explanation": "The picture has to be drawn before there is anything to save. Choosing Save opens the save box, where the file is named. Only then is there a file to check.",
     "metadata": {
       "subject": "digital_technologies",
       "strand": "Programming",
@@ -330,19 +330,19 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
       "items": [
         {
           "id": "step-1",
-          "text": "Choose a folder"
+          "text": "Choose Save from the menu"
         },
         {
           "id": "step-2",
-          "text": "Create the drawing"
+          "text": "Draw the picture in the app"
         },
         {
           "id": "step-3",
-          "text": "Enter a useful file name"
+          "text": "Type a file name in the save box"
         },
         {
           "id": "step-4",
-          "text": "Confirm the save"
+          "text": "Look in the folder to check the new file is there"
         }
       ]
     }
@@ -595,7 +595,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "The table shows four records. Which record has a missing value?",
+    "prompt": "Every score should be a whole number from 0 to 20. Which record in the table must contain a mistake?",
     "options": [
       {
         "id": "a",
@@ -618,7 +618,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
       {
         "id": "visual-icas-y5-digital_technologies-b01-012-1",
         "type": "table",
-        "altText": "Table of records and scores: R1 14, R2 9, R3 has a blank score, and R4 17.",
+        "altText": "Table of records and scores: R1 14, R2 9, R3 71, and R4 17.",
         "data": {
           "headers": [
             "Record",
@@ -635,7 +635,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
             ],
             [
               "R3",
-              ""
+              71
             ],
             [
               "R4",
@@ -650,7 +650,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
       "kind": "single_option",
       "optionId": "c"
     },
-    "explanation": "R3 has no entry in the Score column, while every other record has both fields.",
+    "explanation": "R3 has a score of 71, which is more than 20. The other three scores are all from 0 to 20.",
     "metadata": {
       "subject": "digital_technologies",
       "strand": "Spreadsheets & Databases",
@@ -1961,42 +1961,7 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
         "text": "16"
       }
     ],
-    "visuals": [
-      {
-        "id": "visual-icas-y5-digital_technologies-b01-034-1",
-        "type": "table",
-        "altText": "Trace table: repeat 1 goes 1 to 2 to 3; repeat 2 goes 3 to 6 to 7; repeat 3 goes 7 to 14 to 15.",
-        "data": {
-          "headers": [
-            "Repeat",
-            "Start",
-            "After doubling",
-            "After adding 1"
-          ],
-          "rows": [
-            [
-              1,
-              1,
-              2,
-              3
-            ],
-            [
-              2,
-              3,
-              6,
-              7
-            ],
-            [
-              3,
-              7,
-              14,
-              15
-            ]
-          ],
-          "rowHeaders": false
-        }
-      }
-    ],
+    "visuals": [],
     "answerKey": {
       "kind": "single_option",
       "optionId": "c"
@@ -2026,31 +1991,31 @@ export const grade5IcasDigitalTechnologies = defineQuestions([
     "examStyle": "icas_style",
     "status": "published",
     "origin": "original_seed",
-    "prompt": "A database has 40 records. A filter shows 18 red items. A second condition keeps only red items heavier than 2 kg, leaving 7 records. What can be concluded?",
+    "prompt": "A database has 40 records. A filter shows 18 red items. Adding a second filter, heavier than 2 kg, leaves 7 records. How many of the red items are not heavier than 2 kg?",
     "options": [
       {
         "id": "a",
-        "text": "All 7 are red and heavier than 2 kg"
+        "text": "7"
       },
       {
         "id": "b",
-        "text": "Exactly 11 red items weigh 2 kg"
+        "text": "11"
       },
       {
         "id": "c",
-        "text": "All 18 red items are heavier than 2 kg"
+        "text": "22"
       },
       {
         "id": "d",
-        "text": "The other 22 items are all blue"
+        "text": "33"
       }
     ],
     "visuals": [],
     "answerKey": {
       "kind": "single_option",
-      "optionId": "a"
+      "optionId": "b"
     },
-    "explanation": "The combined filter requires both conditions, so every remaining record is red and heavier than 2 kg. The counts do not reveal exact weights or colours of excluded records.",
+    "explanation": "The second filter took the red items from 18 down to 7. The ones it removed are the red items that are not heavier than 2 kg: 18 − 7 = 11.",
     "metadata": {
       "subject": "digital_technologies",
       "strand": "Spreadsheets & Databases",

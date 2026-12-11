@@ -5,6 +5,7 @@ vi.mock("server-only", () => ({}));
 import { allFactoryPublishedQuestions as factoryPublishedQuestions } from "@/content/questions/factory-pools";
 import { publishedExamBank } from "@/content/questions/practice-bank";
 import { questionBank } from "@/content/questions/question-bank";
+import { getPublicationEligibility } from "@/server/publication-evidence";
 import {
   ANSWER_BEARING_FIELDS,
   buildProjectionPlan,
@@ -47,6 +48,7 @@ async function plan(): Promise<ProjectionPlan> {
     manifests,
     factoryQuestionIds: new Set(factoryPublishedQuestions.map((question) => question.id)),
     curatedPublishedAt: CURATED_PUBLISHED_AT,
+    automatedIds: new Set(getPublicationEligibility().automated.keys()),
   });
   return cached;
 }
@@ -58,8 +60,8 @@ describe("projection plan — the exit-gate counts", () => {
        least useful failure this suite can produce. */
     expect(result.problems).toEqual([]);
     expect(result.counts.total).toBe(publishedExamBank.length);
-    expect(result.counts.total).toBe(1873);
-    expect(result.counts.curated).toBe(1277);
+    expect(result.counts.total).toBe(1880);
+    expect(result.counts.curated).toBe(1284);
     expect(result.counts.factory).toBe(596);
   }, 30_000);
 

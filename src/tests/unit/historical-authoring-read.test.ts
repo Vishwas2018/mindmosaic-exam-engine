@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { publishedExamBank } from "@/content/questions/practice-bank";
 
 const evidence = vi.hoisted(() => ({
-  verify: vi.fn(() => ({ problems: [] as string[], approvals: new Map() })),
+  verify: vi.fn(() => ({ problems: [] as string[], automated: new Map(), approvals: new Map() })),
 }));
 vi.mock("@/server/publication-evidence", () => ({
   getPublicationEligibility: evidence.verify,
@@ -30,7 +30,7 @@ describe("historical authoring reads", () => {
 
   it("does not consult stale or invalid approval evidence to read a historical rubric", () => {
     const essay = publishedExamBank.find(question => question.type === "essay")!;
-    evidence.verify.mockReturnValue({ problems: ["stale_or_invalid_approval"], approvals: new Map() });
+    evidence.verify.mockReturnValue({ problems: ["stale_or_invalid_approval"], automated: new Map(), approvals: new Map() });
     evidence.verify.mockClear();
     expect(getQuestionById(essay.id)).toBe(essay);
     expect(evidence.verify).not.toHaveBeenCalled();

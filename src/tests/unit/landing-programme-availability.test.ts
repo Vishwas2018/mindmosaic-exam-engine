@@ -91,7 +91,6 @@ describe("landing programme availability matches real coverage", () => {
   it("keeps the programmes with no content behind them marked in development", () => {
     const expectedInDevelopment = [
       "singapore-maths",
-      "icas-style",
       "selective-entry-style",
       "learning-hub",
     ];
@@ -162,7 +161,7 @@ describe("landing programme availability matches real coverage", () => {
     const status = Object.fromEntries(programmes.items.map((item) => [item.id, item.status]));
     expect(status).toMatchObject({
       "naplan-style": "limited",
-      "icas-style": "in_development",
+      "icas-style": "limited",
       "australian-curriculum": "limited",
       "amc-style": "limited",
       "singapore-maths": "in_development",

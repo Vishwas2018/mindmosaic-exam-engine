@@ -23,7 +23,7 @@ vi.mock("@/server/exam-bank", () => ({
 vi.mock("@/server/publication-evidence", () => ({
   getPublicationEligibility: () => {
     if (state.throwFrom === "evidence") throw new Error("evidence missing");
-    return { problems: state.problems, approvals: new Map() };
+    return { problems: state.problems, automated: new Map(), approvals: new Map() };
   },
 }));
 
