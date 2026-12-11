@@ -1,0 +1,76 @@
+{
+ "batchId": "2026-12-11-amc-final-seven",
+ "authorisationId": "OA-2026-12-11",
+ "executedBy": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5"
+ },
+ "executedAt": "2026-12-11T04:00:00.000Z",
+ "generatorProvider": null,
+ "passes": [
+  {
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "method": "blind_solve",
+   "date": "2026-12-11"
+  },
+  {
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "method": "blind_solve",
+   "date": "2026-12-11"
+  }
+ ],
+ "notes": "The last seven AMC-style questions. Both providers agree with the key and with the first-party solver attestation. Age review: y3-014 is equal sharing, multiplication and subtraction within 32, with no use of averages; y5-028 is systematic listing with seven cases to try, with no algebra; y5-006's multiplication sign is repaired.",
+ "items": [
+  {
+   "questionId": "roadmap-amc-y3-005",
+   "contentHash": "6cbd0a115e0eec16a093f17ae92ebda6b06dcd1ae5531d46b4a8331ff1fcd96a",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "roadmap-amc-y3-014",
+   "contentHash": "c7aeef967cf07d5081d165880a821721fafb6468640b0183d7796794823c5b9b",
+   "answer": "d",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "roadmap-amc-y3-016",
+   "contentHash": "3e81ab90d3eddce680e2f1291e28fdb8da478ab570cffc7eb81fb2d33dce48f9",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "roadmap-amc-y3-026",
+   "contentHash": "d478defef7e69c2fd02661241cb410ea80eea0f3a9aafa6b69f96530229c9b7b",
+   "answer": "21",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "roadmap-amc-y5-006",
+   "contentHash": "5e813e503db1533f1058b8f0db776fccc7979eba852dc167619acffe1238b02e",
+   "answer": "a",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "roadmap-amc-y5-019",
+   "contentHash": "05c7a7cb465286ec4684accb6c2b1427ada5e6ed6ac04be5488db189ef87f494",
+   "answer": "b",
+   "blockers": [],
+   "note": ""
+  },
+  {
+   "questionId": "roadmap-amc-y5-028",
+   "contentHash": "4ca0370da7e1bc2e6949ed4df1f4c1156175e7125028727e683da01f56747728",
+   "answer": "3",
+   "blockers": [],
+   "note": ""
+  }
+ ]
+}

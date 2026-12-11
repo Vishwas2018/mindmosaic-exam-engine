@@ -100,6 +100,8 @@ export interface ProjectionPlan {
 export interface BuildPlanInput {
   /** Production projection supplies only verified, revision-bound approvals. */
   readonly approvals?: ReadonlyMap<string, HumanPublicationApproval>;
+  /** Verified owner-authorised automated approvals (ADR-018). Projected without an approval row, which is for human evidence only. */
+  readonly automatedIds?: ReadonlySet<string>;
   /** `publishedExamBank` — curated plus factory-published, in bank order. */
   readonly questions: readonly Question[];
   /** Loaded from `content/question-factory/published-manifests/`. */
@@ -174,7 +176,7 @@ export function buildProjectionPlan(input: BuildPlanInput): ProjectionPlan {
       Boolean(itemPublishedAt && itemPublishedAt >= "2026-10-01T00:00:00.000Z") ||
       question.metadata.subject === "amc_mathematics" ||
       publicationGateMode(programmeIdForQuestion(question)) === "enforce";
-    if (!humanApproval && requiresApproval) {
+    if (!humanApproval && requiresApproval && !input.automatedIds?.has(question.id)) {
       problems.push(`question '${question.id}' has no verified human approval`);
       continue;
     }

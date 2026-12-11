@@ -52,6 +52,7 @@ export async function buildPlanFromRepository(): Promise<ProjectionPlan> {
     questions: getExamBank("published"),
     manifests,
     factoryQuestionIds: new Set(factoryPublishedQuestions.map((question) => question.id)),
+    automatedIds: new Set(eligibility.automated.keys()),
     curatedPublishedAt: curatedPublishedAt(),
     ...(eligibility.approvals.size > 0 ? { approvals: eligibility.approvals } : {}),
   });

@@ -1,0 +1,4096 @@
+{
+ "kind": "owner_authorised_automated_approval",
+ "schemaVersion": 1,
+ "batchId": "2026-12-11-curated-codex",
+ "authorisationId": "OA-2026-12-11",
+ "humanReviewed": false,
+ "executedBy": {
+  "provider": "anthropic",
+  "model": "claude-opus-5-5"
+ },
+ "executedAt": "2026-12-11T04:00:00.000Z",
+ "records": [
+  {
+   "questionId": "icas-y5-language-b01-001",
+   "revision": 1,
+   "contentHash": "96123363005842a522ac9c6f29fd2280428ed240a169bb94ad314418a45e9347",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-002",
+   "revision": 1,
+   "contentHash": "37d2bc991056965f10fc12833ee80ad146b5ae40ac1799601f6f4f4c23a6e90e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-003",
+   "revision": 1,
+   "contentHash": "c19b64c2d6b0be8d56e31797c8dba6bacce22f8ad204f7e545ba17cea40cb05e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-004",
+   "revision": 1,
+   "contentHash": "17650b53ed0106dfc907475f9976b0173cf8d091f03e0137e5484c3596cee37a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-005",
+   "revision": 1,
+   "contentHash": "d1921c4d8341991df76f160ca56480c3c7084dde37d9b59ac10cdfa06d0b03d7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-006",
+   "revision": 1,
+   "contentHash": "4e0e501475e3a47dffdfa94c021585ac3e39ddb24df73c49b67de05b977bb8b5",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-007",
+   "revision": 1,
+   "contentHash": "baff4edf5b732cbe2b811c8395062651ad6e2b744d84c6e2d16fe66459c0ad57",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-008",
+   "revision": 1,
+   "contentHash": "e00f9f6b03ca6749e76e844cee6629faf86f7b902724a98f882403f5bf580e9b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-009",
+   "revision": 1,
+   "contentHash": "766d5056bda24e377d82cc0c0a166a59317a5073fb150f5ad7e8e11341415d18",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-010",
+   "revision": 1,
+   "contentHash": "c72ff672c40cdd1bedaba3761e9275576f151ede13df6bcd937da57981050a30",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-011",
+   "revision": 1,
+   "contentHash": "5695ec88073f7c7af1845d2ac5bcd1d0fd23391c18b98825fc6430f11aa7d399",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-012",
+   "revision": 1,
+   "contentHash": "96d3e92eaf196adca85e0db251d6ed9a9680b18f6ba5bd3e649a321b3b51165f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-013",
+   "revision": 1,
+   "contentHash": "09d6980941af17b7fa08f61b27653f80960acde35e4161a145ae604d9e26d699",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-014",
+   "revision": 1,
+   "contentHash": "7f1c4178b268845809fb75c4d6f778429b2134c08b76598e87be33451a7e3015",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-015",
+   "revision": 1,
+   "contentHash": "ebaf3cb996cd9d25e802283413f8f8cbff584b898fad27ada5d217b5f6615efb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-016",
+   "revision": 1,
+   "contentHash": "f44c0fe9d17d5ab60ff3c73817d0e7c41bbdc3e3aaf7a83294ef653a6e493a07",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-017",
+   "revision": 1,
+   "contentHash": "09c8440a15e796957de069cb6bb663e7f0ae7a8e5af8f5e34df0090d33262c55",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-018",
+   "revision": 1,
+   "contentHash": "464061c4259bbf49d773716e4016a30bd53c745b3e62071cc9bfccadfa73dd01",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-019",
+   "revision": 1,
+   "contentHash": "9d4d5e91a3413382c16329e9704a961ffb1d31b6eccc974712f118eb5dbed34d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-language-b01-020",
+   "revision": 1,
+   "contentHash": "86ca6ab2d9e9bbc08b196dcff7ab2899868ba93359a05d4a91e61cf4b8dd8292",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-001",
+   "revision": 1,
+   "contentHash": "4b71e69d9cce4d2293e6f3ad504d41055e3f14f86adc07533fe493ce7cd2b1f5",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-002",
+   "revision": 1,
+   "contentHash": "69134fd6bf8757c657c59be26dbb977f9bd77e67addcbde68e2997af84bf3c59",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-003",
+   "revision": 1,
+   "contentHash": "2d58d53dfa060e46577be09a925c5b82ce4a90354774a4e0dc1a06c60d966da2",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-004",
+   "revision": 1,
+   "contentHash": "a8342f35e2a5797e3fee9ea6d1b34e848ebd99ffc8946bbe983d057fbbf5e770",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-005",
+   "revision": 1,
+   "contentHash": "823f28532557d9481671ffc361878e2bc627473f1b63e5b71c3198fddf527818",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-006",
+   "revision": 1,
+   "contentHash": "4bea778e79a2070b03f8e253f7a398e4d0155bfe7f7c17bcad991a9870fa59e8",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-007",
+   "revision": 1,
+   "contentHash": "193cf3a293825492043ae7da8c13713bae64b38ce774a74b8e831294e2c4bd9c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-008",
+   "revision": 1,
+   "contentHash": "cf3b0c9ff258e9d286eac4850e3ab61cbb476a1644e36d344bd105fb2842b89a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-009",
+   "revision": 1,
+   "contentHash": "b011aad9359b5c3d1f9cae33e14e55467cf36f85b948bfd9bbc20e290e9d5138",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-010",
+   "revision": 1,
+   "contentHash": "78f31c5979824fa65a9bb47a2257255912b34f8cefd4747731ecacff61394c3a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-011",
+   "revision": 1,
+   "contentHash": "b75727abb13431647906f8d2ef46e78bfc1d998c282466a34904f0dcb4a2ecca",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-012",
+   "revision": 1,
+   "contentHash": "277a0d433d31938f2bfd0b1abfb320d7b5933d0f2c2bb9366e073d21c310813e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-013",
+   "revision": 1,
+   "contentHash": "0ea8c55fa197d0d909621d9fac3363851965792af18af8f15b03cebb57b40a27",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-014",
+   "revision": 1,
+   "contentHash": "38f79c6c41242fe29a309cc649c760f052c90b429dae706c6af4c99bbf577b66",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-015",
+   "revision": 1,
+   "contentHash": "42e5e0e044ef3c3ff468ae366fff9609993026162d9fef5bd5649d8a8b6456c0",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-016",
+   "revision": 1,
+   "contentHash": "197c41c6c738dae05d9e7f387c6856e8bd10433803c64a6748c37df87ad9e06d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-017",
+   "revision": 1,
+   "contentHash": "c30b67dc291ee481694cb868d933cf36d133935a52fc98476e2f43d030261284",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-018",
+   "revision": 1,
+   "contentHash": "e05259e96348cad5ab2406e48f2b583204074b8a958a896b8c56bb5030a55995",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-019",
+   "revision": 1,
+   "contentHash": "5981cf4b8aba46ce114e2a522f8ec79d00ae109fd58ddf44d0ebff3de365fcd7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-020",
+   "revision": 1,
+   "contentHash": "bb142b326aeffac2a5ca9b3f949b89b141f4b27425861d0663d0fcb7edc2a6fb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-021",
+   "revision": 1,
+   "contentHash": "e5dcdbb170f60fcd516f98de4be25a5263b0206b19b1deaf802195cb5cbcd5a0",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-022",
+   "revision": 1,
+   "contentHash": "f1651dbc738ce31fa7fc759cc54a6213eb33b8e62735901a2bfca0ded3fe2189",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-023",
+   "revision": 1,
+   "contentHash": "5d453262c34416cfd73bdfc26aa377e35011ce8d737600c36cfcd6bb05b594b7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-024",
+   "revision": 1,
+   "contentHash": "3c9aecf0ac77cd3f563478b3109d5f5db8fd6f7c8993935b98c874d88f8f391c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-025",
+   "revision": 1,
+   "contentHash": "4d020b5de5e33ee70bad3efe4fd04f8c4ee801bd5c4e0b6cc13b27cc0994241c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-026",
+   "revision": 1,
+   "contentHash": "73838cf36f1a6c14a539871d6654711a63d5c1bc228c10444badd28ba94416fe",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-027",
+   "revision": 1,
+   "contentHash": "b0ffaaf191d467b4c51e1087e61c611d50b5bd0ce4ba0f4b1871584550069e25",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-028",
+   "revision": 1,
+   "contentHash": "28c06ce05f0a4ecf83489179e8ae8b53c05a6ae14d9f8c8b9a67c0e9512fd826",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-029",
+   "revision": 1,
+   "contentHash": "e365cc88a0bc026295f80deeef81d0ec57531feb361de88c54fc3bd17ba8618a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-reading-b01-030",
+   "revision": 1,
+   "contentHash": "109969c92b6d605eb50ee1e7837350d700a67e1aeb24dfc8b5b61585b6b61bb4",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-001",
+   "revision": 1,
+   "contentHash": "651fc70cb2a57d8464d2895af7f0afa877afb3d3e87e8f5108a794b3030e185f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-002",
+   "revision": 1,
+   "contentHash": "7e79b50d66c27795897de0bb3c50cf86ae8155460faac66b4ff8faa764a47ff9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-003",
+   "revision": 1,
+   "contentHash": "eb5638272e4f8889c018fd2aa0cf3a286db9202f05a75c79ec806f045806c935",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-004",
+   "revision": 1,
+   "contentHash": "33685c3bba2b7d0d9e57f6c71aa9316b13bc78bb52a61c5a547e33477e9c591e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-005",
+   "revision": 1,
+   "contentHash": "a55fa41cd713ee8e524e51481b8c3f7dde3351ee82211088ec63570ed3c35679",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-006",
+   "revision": 1,
+   "contentHash": "250c5b5efbe8a2080a17853a93c041add0a579e4ab232a939b79c045bfabef76",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-007",
+   "revision": 1,
+   "contentHash": "f6e97b620928dd2a054f2fc54f0d909d900d252fd6a1f5e9d121216b6a0f8e64",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-008",
+   "revision": 1,
+   "contentHash": "5469821127432feb91aed6ef0b640cc15fdd6dd3ca866ac8f9c6c27977d8606c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-009",
+   "revision": 1,
+   "contentHash": "51b7416de269608cf2576ce38fef687ca88777d0cacfbceabf9017d06995d210",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-010",
+   "revision": 1,
+   "contentHash": "e0865c4b4be9e8e3b0a38bc9c6e17fc83009c434db189812b6a319c02349eca0",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-011",
+   "revision": 1,
+   "contentHash": "39dd14ab73de9081d9ec5556f67e6bd48358819a7821e35982f5a849ba57a0d7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-012",
+   "revision": 1,
+   "contentHash": "640616a2c9e872fc3b6ae9fcafbb952f1ecd43e4cb5ebbf709e26340464dcfe2",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-013",
+   "revision": 1,
+   "contentHash": "c0af3d29c1a11f948f12d54e7dfd67a1a6856d22b7310cce1fb6b62fceb7609d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-014",
+   "revision": 1,
+   "contentHash": "be8c61540bade0dd1a5361b674f731fbc7b77c820853bcafd89bc15b733fc972",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-015",
+   "revision": 1,
+   "contentHash": "d5eb6810880c734410ddc804a853d83c98d0ddf162b9dabf629f9569961f300f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-016",
+   "revision": 1,
+   "contentHash": "f720a30a781b964ed5a72c81a8fd18d72fac0f43894e5c47666c2f780fb5e11e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-017",
+   "revision": 1,
+   "contentHash": "31d3eb505140bcb811fbf90a3dd91a304ca8520e7ea3860d340b4c8bbda5dc08",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-018",
+   "revision": 1,
+   "contentHash": "183cd0d75e2ffd7957968e4c135d98ba7a8a2822724e90591b6911a9954a517e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-019",
+   "revision": 1,
+   "contentHash": "b9dee1f6c1c0a96df2784b32b96f65d39d084751985e3b68c21cb9a703a44d18",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-020",
+   "revision": 1,
+   "contentHash": "08bffb9a83db9c7f1edab95e5b14194f8b4d3459f74896db3b6570cc1cab4db0",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-021",
+   "revision": 1,
+   "contentHash": "cbe7d4d4a8147144a7b25b8360e0761c3884c17dcaebabd8244bb2989e39a86d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-022",
+   "revision": 1,
+   "contentHash": "5c56292614c515316a0da40cb70073f3bda9f3621399ab2b403635463e7f8ac2",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-023",
+   "revision": 1,
+   "contentHash": "0923a5ecf2e0aa581154be39ad850082d78fdbd0cff96700125bb527f9c6aa7f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-024",
+   "revision": 1,
+   "contentHash": "dccaaa7392c15fad6e9a658aca65b47b8f5e50e6e8fdf6a9f5a65b1546af5de0",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-025",
+   "revision": 1,
+   "contentHash": "ddb7dc28ff660b178722e722431d545abda94ef463076c8294366cf5d63010ec",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-026",
+   "revision": 1,
+   "contentHash": "9cb8bc6cfe39965649feccde79413649bc509713593f235bfcf1c2f77cf64ec5",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-027",
+   "revision": 1,
+   "contentHash": "74e585b4027b7bcf7c2b08c67483df17ce59c566f10f42f190fa268710b2d659",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-028",
+   "revision": 1,
+   "contentHash": "c9bbba465e85b53b983fa483d671a8c87d04c44f61ed7eb0780c5cb57528b511",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-029",
+   "revision": 1,
+   "contentHash": "6775cc18a10570e2f96c31912343ccefbd3f5e87eae2ab8ea5f3365330d88b64",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-030",
+   "revision": 1,
+   "contentHash": "db67766bdc660d8f9173d7f7572d788042f23c149bf05cff7ddd132eccc3a39a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-031",
+   "revision": 1,
+   "contentHash": "fd766e0171e6cf43d1d204c462fd36aa1b306ab0ae5eddacd2a9cc794b910007",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-032",
+   "revision": 1,
+   "contentHash": "541cdb67b5ee5c270f9b0bfabdaf02905f754b088567a0076cc5c8d812b852ad",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-033",
+   "revision": 1,
+   "contentHash": "a4dc6651acb55502bc6420bf19aae99661533baeda1ae07dbf5abb0cba53836e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-034",
+   "revision": 1,
+   "contentHash": "9125ca82242e893e6ed1bed3d08c95b1806af1968c78e5f9790dda25907eea88",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-035",
+   "revision": 1,
+   "contentHash": "d7d71177e047d7aead6875056a7d64b24ae466649c310e4c2aaddc48f8a5301c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-036",
+   "revision": 1,
+   "contentHash": "69c5e42fddd1f34d99b7b7882fd6e4524d396b6e5e81b48e35e6874eed7252c5",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-037",
+   "revision": 1,
+   "contentHash": "2909f99e75dc6cc4156161f1bdbe67813e7d8d5f6fe0b6878272cdab84c8acad",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-038",
+   "revision": 1,
+   "contentHash": "f4205d10736a109fd7a8f7db7e566cdebf5bd54120d5d0da9b55ac5aeb9d77fc",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-039",
+   "revision": 1,
+   "contentHash": "584a5d2d0c5b4ad8e1dd200603e2f51f5a8e2864dc77bd3f9311014b6ca2c058",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "icas-y5-science-b06-040",
+   "revision": 1,
+   "contentHash": "14a6430568cd12ba32c77be6c20c5663f5bb1fbdc40672322a89f469960f6d65",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-001",
+   "revision": 1,
+   "contentHash": "629ffa5ccb0d8f234611ad82cd2138682819a3dbcafd85c854d9bc41c0aad944",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-002",
+   "revision": 1,
+   "contentHash": "eec1d723c21d6e2f6654400a20d602e711ce9277029801bb51a1541e7a85d073",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-003",
+   "revision": 1,
+   "contentHash": "4726c21377fbef28c101094e64c6f159bfdc4375f811ed79c39d9145f66d4b87",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-004",
+   "revision": 1,
+   "contentHash": "e8a2f6787867e5665a5ae71942cfed2c5e0df7a5aea71a74e86b80b45c3e7a51",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-005",
+   "revision": 1,
+   "contentHash": "5d7e937f5af64105df51c8523ff8bd117d85d9ddd5580313262344d0c218c9a9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-006",
+   "revision": 1,
+   "contentHash": "adde495096e1ae7c678ac5517e1c2e3c65e6f2392a6dfeb87ba9522dd891abec",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-007",
+   "revision": 1,
+   "contentHash": "28e289e8f0c05ea71cf815fbc0ee94c03b4e594e802caa98b74d43c111fd6aa9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-008",
+   "revision": 1,
+   "contentHash": "0104682bfb76be739c351c7221bebd3cd03c6d924646635bbeb8e74a075e840f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-009",
+   "revision": 1,
+   "contentHash": "3f4cb21d244015459a222a912de766f74252d243b12c82f2405f710ee531450c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-010",
+   "revision": 1,
+   "contentHash": "4b0287b53a51e9730b96c603cc1fe96894366f9fd5438de3dce147f29048761d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-011",
+   "revision": 1,
+   "contentHash": "e274e287fda892026d8483ec8997eb4f3486c2e4ab956c8cdbc2d025a7b74868",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-012",
+   "revision": 1,
+   "contentHash": "c6aadf53d5d057da283996cdb8fdf6fdbf1a46d34ea28903760ad7948ab1aa7f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-013",
+   "revision": 1,
+   "contentHash": "e074e7ed67fef1cc3ae4791312c3671ab2f78d717549c3c0d152dd0239642e8f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-014",
+   "revision": 1,
+   "contentHash": "a9077dc7aadc9243e797ec4895d3a7f0979f6489de32c6f3ff1d23863e22dcc9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-015",
+   "revision": 1,
+   "contentHash": "95a8728266dfa84ed8d781a01833d8390cc6b225d2a6e325935b7e9b3807bddf",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-016",
+   "revision": 1,
+   "contentHash": "d707a18468b374d5b14bae26bf842fc0758e26b63b18b7c334a9a058343b46ce",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-017",
+   "revision": 1,
+   "contentHash": "944ab51435e80ae06e165c7d6e3a438e76b3182bc38e21e326cf39a72cf0610a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-018",
+   "revision": 1,
+   "contentHash": "0ccda7c7dcb2fd96d503936b8a327fed61e0aac46dbcd61f262104abaf6e7860",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-019",
+   "revision": 1,
+   "contentHash": "35dfed589bd5113ebd3a86aa3caf6da0a7876b5b017c753093d0676a7263fa81",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-020",
+   "revision": 1,
+   "contentHash": "cf61e72304ce875f8cc17c211414d4e7b2f75300acfc4fe676f9f9e20bf70df3",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-021",
+   "revision": 1,
+   "contentHash": "31b501df30d308e3ecc52eb0501c7fd2bc3098e6efeecf2dcef5ffd1aa3a92d3",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-022",
+   "revision": 1,
+   "contentHash": "fc174e7d0196620f8429992e5746b275375006f28e5c1e47e1a792021b37d087",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-023",
+   "revision": 1,
+   "contentHash": "42ef012855f9c775157fc21596101db1d0e816722d7efe3b1fefcd5b94533985",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-024",
+   "revision": 1,
+   "contentHash": "4ec9939c5dd1a1641e6b7066ba59aad306b1f20d8ba15ed507f599db3b03a64c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-025",
+   "revision": 1,
+   "contentHash": "7c34fc3e793ab5b4bc15b317bc0b722f4ffd6e7f01e4f7290e70cf940c665141",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-026",
+   "revision": 1,
+   "contentHash": "3979bed48209857fdc9f9011a234d716a87d22d4546bd9104dc2e28777f5ecbc",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-027",
+   "revision": 1,
+   "contentHash": "2697ae031e23e289bdabb325586ba1fa89442f3c5815c9405092a08310bac3d1",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-028",
+   "revision": 1,
+   "contentHash": "9b714ae1096cc08d8d5a865134bb2893d003f6375cce1b3d0af3bcee5c65ec36",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-029",
+   "revision": 1,
+   "contentHash": "fd9bc3f607c1c49d88b0cf99c2b5de85d03615d056dd65122c202429c49f3326",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-030",
+   "revision": 1,
+   "contentHash": "b4f43c4b60ac6f6810adbb9be912e53e806fadf0bac71f3ef2d4398750937e5d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-031",
+   "revision": 1,
+   "contentHash": "60a5435dcff5c11fbe520a61876e3dbe68658319aef5dd93f6ae3c883bf9c75b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-032",
+   "revision": 1,
+   "contentHash": "b569263fca1428907f7997663ed11321271a9936bc9bf5e6aebe3e697cef6d4d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-033",
+   "revision": 1,
+   "contentHash": "896494944b7fbb56e9bbc2673a4f3c1930d1cc59fd918f07a8041817c7d2860e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-034",
+   "revision": 1,
+   "contentHash": "63b3b67598cc78cf32fa379d9a22fb4e8e32b197eb11ce8b98beb01ebb39c3cb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-035",
+   "revision": 1,
+   "contentHash": "53300ec49675c01ea420ad2e7194613a7ea262390df55fd987b6fa1ed885aef9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-036",
+   "revision": 1,
+   "contentHash": "d3d7dbddb3de6b321d75cfc0ad15375cd86852f039af59efb84f0c2c28abda2d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-037",
+   "revision": 1,
+   "contentHash": "8a714ae9292d897629362bbfa56b64bbffe4b213a32446273baf5993282d84dc",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-038",
+   "revision": 1,
+   "contentHash": "e10fae1795a136be4b2981a3e7f05d70f2cbc45ef88e4e94723872ece4fb3d49",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-039",
+   "revision": 1,
+   "contentHash": "bcffb7e17e8f20008ebe3c1f2481e33f6b02c41f9bcd2f0e1289cf08812444fe",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-040",
+   "revision": 1,
+   "contentHash": "12a292bb3cce14486496b2802d3840825ff1f0efbf52b20bcb032619ac10b13d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-041",
+   "revision": 1,
+   "contentHash": "e52b5a846cad9388a02c317bce86e128988629ecba060a375f23982ede181637",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-042",
+   "revision": 1,
+   "contentHash": "b114c3d984f7892ad4f922bc1caaf4379516a7977295f94710e9941e6268348b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-043",
+   "revision": 1,
+   "contentHash": "f59976d9d30194d6a40e37f3a24ada532bc560937880118295c953f86b4acd33",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-044",
+   "revision": 1,
+   "contentHash": "3c00daee37f8c3bb002d0820657cee91cb9d584c9d630f5acdae24fe70273dcd",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-045",
+   "revision": 1,
+   "contentHash": "1cf92fdb013dfc098f3da7a9e2430c57293bc1e6fa33e3fc2f3683a69edc3c62",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-046",
+   "revision": 1,
+   "contentHash": "39d2aa7c3f3e67088d2f528f98a42460bc07388ee4b0dcd3494b3cd5ac272812",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-047",
+   "revision": 1,
+   "contentHash": "cb26ba97efe3ae6dcbfe6f4a8a5394a992bb924c2adff0687919dd5d38f456f4",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-048",
+   "revision": 1,
+   "contentHash": "7b0618f3409b06731238b6331044c042763c5a4a6b540d9ae41a0af68cad27db",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-049",
+   "revision": 1,
+   "contentHash": "d51bf98ebd379525098399501d4b7532921c6c0ee087d648b8a4e75e8e7d20fe",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-050",
+   "revision": 1,
+   "contentHash": "fcb0697e41031c02799c26a0797d566335e4394dfd0678e053b5e6c4d8881d0e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-051",
+   "revision": 1,
+   "contentHash": "1562f70d09967aa2932247dc0fd5196ba1d627ff431f824d799138e071a8822b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-language-b01-052",
+   "revision": 1,
+   "contentHash": "e42b5d32e5c5e45409de7cfde43d0f0aa6e9ca1ffc4182e39611859381e8040a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-001",
+   "revision": 1,
+   "contentHash": "13391523e2efa84623983ad4c00f4d97cf956ece0b99dfdf2927f7fe72abc840",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-002",
+   "revision": 1,
+   "contentHash": "53911c3eaef9f20e47744bc1b5bef8b04d216019f443653d625bb65a1307272b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-003",
+   "revision": 1,
+   "contentHash": "2dfb015d0bc8ae791de7285c489c659b162a2cdce30f0b407f0e46dc7231883e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-004",
+   "revision": 1,
+   "contentHash": "53ea60fe1c74e03e1f09e80b36fd63a2c1daab569c6bbf67ffbd2f17e7f63abf",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-005",
+   "revision": 1,
+   "contentHash": "f9c4f7a4eca87cb8388202e28687a7a0d71abbcfb3083f9f50f6da36bc564615",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-006",
+   "revision": 1,
+   "contentHash": "e9b3b28cbf3da077c775aaad71fbb4830c01cc82539673d06866e65e583a059b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-007",
+   "revision": 1,
+   "contentHash": "5fb54ddb6acf0f42797dbc00a4bec131c151379a4c559f79b574dd36c067df04",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-008",
+   "revision": 1,
+   "contentHash": "0bc0b341ad1bbbc4b57f0a1804751a1fb554301855fc3670103a2bd33ca64cb7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-009",
+   "revision": 1,
+   "contentHash": "f8a83d1257933f013e2d9bfe6422eabb506c1ac417a2bb127b441401d544bfb4",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-010",
+   "revision": 1,
+   "contentHash": "6c11efba81affe51d3b9284193d56604c3cb105f8eebe49f1ff7f3014968a717",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-011",
+   "revision": 1,
+   "contentHash": "d4e319e241d7a6f450f6b0206f77b8d7f656b953c12b68f31abdc99cd970b782",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-012",
+   "revision": 1,
+   "contentHash": "7aae44e9f433d5c22718a26844a1cc102031845674b5e8debcfec254e9a9df5d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-013",
+   "revision": 1,
+   "contentHash": "3cf584722c64f84f7896d8a39c37cdd5a6afc5842ce4ead48dc76d30df938d51",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-014",
+   "revision": 1,
+   "contentHash": "6a3ce98fbe4fb46ed36d452638b78d084ef317da82c966ccf920785d266563ba",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-015",
+   "revision": 1,
+   "contentHash": "a9e4934e30f5e179a2f1976a178144ae29994f6401be58eb6720cef9f3397dda",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-016",
+   "revision": 1,
+   "contentHash": "91360dafbc3db9b4f3c0f19693a976b4587381fe1602eb7532d20c9a157aee06",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-017",
+   "revision": 1,
+   "contentHash": "89e0e142ce48541ce0915aa639f3067fda6d8dd7b319bc48b8f645ea62bef7d7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-018",
+   "revision": 1,
+   "contentHash": "593c1af5828ef98123f1e42a16d01c994e33a25aa84b116d749aed77db0f18ea",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-019",
+   "revision": 1,
+   "contentHash": "70af1201cb7c79b43d8ec18ad1dcb636675005354c8db0f27d3b29b910556ef6",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-020",
+   "revision": 1,
+   "contentHash": "8e8ce3213408e233f4ea56f2b61b7152c175f2ac7e8cc12a0d8e87fbef3764f7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-021",
+   "revision": 1,
+   "contentHash": "d1408a23b2b60bdbaa1473c17065a8acf6522684494944a2a64aa5d671ab016b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-022",
+   "revision": 1,
+   "contentHash": "99a35dd02ea80e793b015a9d2bd624d2f5422e34cf7f57070fc38fdf7a4255d4",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-023",
+   "revision": 1,
+   "contentHash": "cd64da84aa852f341dc92107d0d300324f81653727c5315bf0dfc6dbd8db5de9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-024",
+   "revision": 1,
+   "contentHash": "f928096ed3033eb5c4b8ad7a64fd2ad956c1fd337270c89203ba28c3f3974948",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-025",
+   "revision": 1,
+   "contentHash": "a3907ba833f8cffcdec4b118eba17ed1159392b21944c1e115257a6205d250cb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-026",
+   "revision": 1,
+   "contentHash": "4cb66f099935b2971fbf4a9ba78d96fc1ed33570d5d7c60a57fff407e59744da",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-027",
+   "revision": 1,
+   "contentHash": "8a6e27599faf1b61cf509993120156d179b69d4d592d0b18ce648dd7e485192a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-028",
+   "revision": 1,
+   "contentHash": "8e01b5c5e9f87826029cd0483404f2833049c9449a34637b0ab1796118f64c63",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-029",
+   "revision": 1,
+   "contentHash": "b45689a4fe7258c2bb3c559a7943dcd6d2b35b6c59bcc51d60d9b705837742fb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-030",
+   "revision": 1,
+   "contentHash": "ba8c225f7ec3105aaafc2708923309c9df23d4ec1dac7d0e93570abbe64de4dd",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-031",
+   "revision": 1,
+   "contentHash": "5b74a95efcb9c4f80b7453f4997dddbf6e6ca8172aa35375e75757ab7c5c8567",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-032",
+   "revision": 1,
+   "contentHash": "3145bf6b85acab3c561c8b6eb254671e7b9d55a6175220f8b33691e7127b5c51",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-033",
+   "revision": 1,
+   "contentHash": "d6db6ac6f5bc3bfbeebb9f74430f9b8abf1859d68fe2ae3c636c0712cc6c94f3",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-034",
+   "revision": 1,
+   "contentHash": "53cedda14ec3344d05ae31428a54b93a4be3a9516ef7a6118bd227a34fb4bb82",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-035",
+   "revision": 1,
+   "contentHash": "5e4214cf906e40d0873a8d087d3d5f1739165145c614431bf0a48967561be61e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-036",
+   "revision": 1,
+   "contentHash": "4bc67a677c04f077517b1b2a74d97d2eb6b98140b3fbe086bc40ac51fc5fbf9e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-037",
+   "revision": 1,
+   "contentHash": "b54bddb2de7614dac1118c51061f081129546421af78f054e3472a43cf99281a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-038",
+   "revision": 1,
+   "contentHash": "0de424d27f3bd02e33b405bdc11123a031eb2c42bd0dd92cb90327f7a90862bd",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y3-reading-b01-039",
+   "revision": 1,
+   "contentHash": "a397022b4303e4786539f48d779dcaa6f46ad56b3d11b7d6f850a1735e5a23dc",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-001",
+   "revision": 1,
+   "contentHash": "57a6f0456326cda7ca8a5075cd51da30c3116f5c8a4c99d7d495f1397f0bf4b6",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-002",
+   "revision": 1,
+   "contentHash": "61b0eeb5770aaab50c0517fa77c3907e84a0e265ec036c6a6769f08803afa1df",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-003",
+   "revision": 1,
+   "contentHash": "90f06dd1387c5da12600bf03a09ffa701f2ffa471473151a01161be76931c352",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-004",
+   "revision": 1,
+   "contentHash": "e4007d7fded22172dd8353eec45a083fdc9e3487895b5e033064d03c0fc02c42",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-005",
+   "revision": 1,
+   "contentHash": "15258080e4d5d1bde60e4862acfafbfc1beeab9e766d5f5db1c88623c5df572d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-006",
+   "revision": 1,
+   "contentHash": "3bdbdf861f5c4d03b151675ea398f8021b6f2692c31798735e71a342451f129f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-007",
+   "revision": 1,
+   "contentHash": "709100fd9a895f1a5ff76d8f505419657c89dbf3fe01f92484441c3686cef8d2",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-008",
+   "revision": 1,
+   "contentHash": "1ec1a51784c294a5b232e45b4c019e3fb743696428f3474e3b97fd5361cb4941",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-009",
+   "revision": 1,
+   "contentHash": "7a095f35ad99b5dc2550a015c8310d1372f0591edebbb4578a3a9a6ca0b06fde",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-010",
+   "revision": 1,
+   "contentHash": "51c9d3eab7b6c1098f471ca59c058acb7007b6cfd147620ca98b709f349f6fdf",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-011",
+   "revision": 1,
+   "contentHash": "c8b620220a5c8d2ba2a0a1996faaff61186ceab9a623cae678dcffb9242b8ca8",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-012",
+   "revision": 1,
+   "contentHash": "e7d4144dde3b03cb1a1fa54fb497b6adf968513782b6aaf94102ae18405dae45",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-013",
+   "revision": 1,
+   "contentHash": "3de542d2ec4103aa3f30a61fa96752ab68637fdd5391f318ea9a8b172dd63330",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-014",
+   "revision": 1,
+   "contentHash": "5bd35c984dad75be9daf144848347bd452609ef16c6a7fadc88004915b4ec5ad",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-015",
+   "revision": 1,
+   "contentHash": "a7cd2b5a43debf826f9a90bbe2d185697f28c8d3a354fa314ffcee15e784323f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-016",
+   "revision": 1,
+   "contentHash": "ccb65087d69c8e3bf54d558018a92a14196be73cb5acce01fd889821b3346eba",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-017",
+   "revision": 1,
+   "contentHash": "e62646036db6587750aed94102d1e606e97d624c4a6da1c5163432a9d83bfedb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-018",
+   "revision": 1,
+   "contentHash": "7cd10dea4c3274f5f27b0687fd08a6d0e598ddb0132d7ceeed8ebe7091c0734e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-019",
+   "revision": 1,
+   "contentHash": "2b35c248dd956bad3a0dc7f5c954baa17584fcbe67d75cd16fbdf1cc8f086b07",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-020",
+   "revision": 1,
+   "contentHash": "ac6db01ff8fedc3f95630007e0bca4bf143b66b25dca4c06262f04c5f17da27d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-021",
+   "revision": 1,
+   "contentHash": "296c56a6b1a5b2809e3013b5be38167c0974b00cd34a60c4520f1153857260e7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-022",
+   "revision": 1,
+   "contentHash": "288663597625340123e4ba32eafe0635ce08ee5e4df32b89415321aa0aef444f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-023",
+   "revision": 1,
+   "contentHash": "5cb76c42fe89526848291231bfadd691bae336257a0214d2632a02b9c19ee48c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-024",
+   "revision": 1,
+   "contentHash": "0e0cbdd371bdea67e50fe4a328d45de4653be0e19a057d8e11f3fc349056064f",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-025",
+   "revision": 1,
+   "contentHash": "782e90278e0916934eca27e404bac0c30ef332df4fc0bd9339a58fc9bd4438e6",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-026",
+   "revision": 1,
+   "contentHash": "201b0bbc735ede5d9e6b0f8559328fdbd89f95dd83c10a321684a6c992314361",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-027",
+   "revision": 1,
+   "contentHash": "928ddb4ed404506f896ec4872e1a3bacd81778e6bb61486bc00ccf46662416b2",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-028",
+   "revision": 1,
+   "contentHash": "af8754426b2aad49b9c12cefdd8fdba1c1895e03c9bd14ebb494b69cca848b9c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-029",
+   "revision": 1,
+   "contentHash": "172cf2cdc1567768442d4e218717441b6f76da1bc4a28907e6834d10d7a729ca",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-030",
+   "revision": 1,
+   "contentHash": "cddb3e0e530f6608588aa598183bd47567b7e606ec623fb8a3675f0d8944e282",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-031",
+   "revision": 1,
+   "contentHash": "78d3a85cce749d8696885c098e4e646357b714867abde80d0caa65d77724ce11",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-032",
+   "revision": 1,
+   "contentHash": "15e3264cc6d983925e2a4841248caced0ded7eca9d024ce0b8166c4bdafaa75d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-033",
+   "revision": 1,
+   "contentHash": "c364f3316e023b1b7f0110e0dd351776470308faf73a6b7676a499b836b76791",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-034",
+   "revision": 1,
+   "contentHash": "420224ed4ef43b2937bdba4c79d65081d7df5b6d3bc2a9b9ac2e844ea52b535c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-035",
+   "revision": 1,
+   "contentHash": "903ac93dc11c67a04fa8b64bfd14a81bf840e4e1ad65a9aceb8579be9b5689f5",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-036",
+   "revision": 1,
+   "contentHash": "39e113f7d6bb7d55888e344764ac1d6a2ce274c1817b6a36cd1d6997275f3945",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-037",
+   "revision": 1,
+   "contentHash": "079667613d0bed307542c093a5cdd455da67a8b816642cfd2fbdb8e4b88fd12e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-038",
+   "revision": 1,
+   "contentHash": "509642bcb19236acdf4115320e1b106966badb3db137364436f3c25ac329f4bf",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-039",
+   "revision": 1,
+   "contentHash": "f111a0ad0cdcec661354beb0cc13de64661b2608cb4ee569ec1e07e383a532fc",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-040",
+   "revision": 1,
+   "contentHash": "ff097a2e975f7a23bbc4bfd4118f97060c13e3480997658342602044a05caa49",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-041",
+   "revision": 1,
+   "contentHash": "0e8857e45bef76dc80605ff239b2e3d46246e954e593091b184b4063a5bc690d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-042",
+   "revision": 1,
+   "contentHash": "52f86e3827e77c336ea3fe13390d90e58e67685b24394375f9d670304b451653",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-043",
+   "revision": 1,
+   "contentHash": "c0b4b4d956e980f22b33a6c7c01ac4e8f0350498c67319fbfd71e49d3df7e865",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-044",
+   "revision": 1,
+   "contentHash": "72e155835e2ab2facf38b11824d349704de8add4ba249c08aa48f85b3099b454",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-045",
+   "revision": 1,
+   "contentHash": "aabd5afc644d37f557075b8bbf4ca6f2841c8bae8e0624ad90c82c183026e876",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-046",
+   "revision": 1,
+   "contentHash": "2ef4e83d6a0f898310215b42cd51ab99466900614e3a0cd64ba7a664bec6b119",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-047",
+   "revision": 1,
+   "contentHash": "d3881e3bcd4515586530f8802a18a8331613b02945e09c61f88dcfacf7836bda",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-048",
+   "revision": 1,
+   "contentHash": "b84cc9183fb4fb8ef6910fa0a90764748e31dab91a6fdb6054ba035474f77f2b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-049",
+   "revision": 1,
+   "contentHash": "cfd1aacfd70aa307d672f3f1091a975060a3d52db2acd3d658a69af243e72abe",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-050",
+   "revision": 1,
+   "contentHash": "5085a0e67216c18582c83c8fa8b2b8fff91f64f152eb6f6cb6b43fc0ec59734b",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-051",
+   "revision": 1,
+   "contentHash": "607a70033dc369ec8b0fbc2c012f87c58c40a06eeab163504212d7057c1d2d0c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-language-b01-052",
+   "revision": 1,
+   "contentHash": "e4d73ec092fdd8fb7455265af8ce26ba0a01525ff4b11f1605c15782be65c6f1",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-001",
+   "revision": 1,
+   "contentHash": "6a4c67720b10601dc409f4f3b7a85831f130dbb5c91ea19bdc4a2eba833989b5",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-002",
+   "revision": 1,
+   "contentHash": "bbee60c19d48c55bc49b6f4bae7b913ea9c7e860e2627ccfca9e834c91f59473",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-003",
+   "revision": 1,
+   "contentHash": "af7e92df8348591fbddc95572d950e734571da54ad68c4fb106d6d7340e73519",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-004",
+   "revision": 1,
+   "contentHash": "1752268de24aa4c8d2ec118237a8f0940917d99e799d2a9e16e9de414f6663b7",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-005",
+   "revision": 1,
+   "contentHash": "25be15594d1f20ad21ccd85025008c22464f8ba0ba58c0b5d5b66d75bc8209ad",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-006",
+   "revision": 1,
+   "contentHash": "ee8ba3d1f4e31c2ae1894ffecab42d92c1e678263a18944943e58f241ec58402",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-007",
+   "revision": 1,
+   "contentHash": "7f5941ccf14da43b4d01e8ebb486ce6aa4a8ad756351232fe061f3e3c4dd7fe9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-008",
+   "revision": 1,
+   "contentHash": "f45624cfc859ff8db364d6144945249a53e84da015591c079c4594a5fb15bd27",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-009",
+   "revision": 1,
+   "contentHash": "78b7dc556b54f788e804f66470b6dc31bdddc4be9239431b7d959504c0493b6d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-010",
+   "revision": 1,
+   "contentHash": "b0b05e7a857eb9931b216fdcf7be925942b3449ac5f65695161514a08005932d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-011",
+   "revision": 1,
+   "contentHash": "36f0e9e722f1b7bcfe484e97f22b87e78929b04225ec5c9467032dd5aa2c0417",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-012",
+   "revision": 1,
+   "contentHash": "c65b8eaa6fd9d72ba4285ea1f2e4e8c815856843da0edc74fa1789a863c941c3",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-013",
+   "revision": 1,
+   "contentHash": "a16cb389c6a59a40f4dfd64a1a263be4a3f5aaf686683e5d65f987b19188f502",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-014",
+   "revision": 1,
+   "contentHash": "37cde13f475a5443105235982f6973b6d121a3b16389e686d5f44d63405bfb89",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-015",
+   "revision": 1,
+   "contentHash": "083a8b762dbb04c54ee61a429cc09d6f4b94fd2650a06c1ad8104be0c37cfc50",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-016",
+   "revision": 1,
+   "contentHash": "87e8a34a31991f292f8491bf2989d5824c74c0ff3dd8822a5a1abbba17c868ca",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-017",
+   "revision": 1,
+   "contentHash": "aaf19083e3f044880de0cbbe8c15fcfc696c32e854b03653f0b8936c5f9d2f73",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-018",
+   "revision": 1,
+   "contentHash": "66b5ace6622d3100319a0ebd443d1439a6d52f2cc8f0f8ab567c66b89ae9cb76",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-019",
+   "revision": 1,
+   "contentHash": "77ad13426874a4dcccec76361355f3860cb4ed3b67533b6ed43e3c81f95f3e4a",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-020",
+   "revision": 1,
+   "contentHash": "23291a9fb4e75d18c5a22c0e070a1e507af09523554924b9f25ef27e6be1ed1c",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-021",
+   "revision": 1,
+   "contentHash": "2e78c64146d099ab044645b63ff28417b25d6962d53454534f62d19a2def10eb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-022",
+   "revision": 1,
+   "contentHash": "c62df925e017b1349d842d4f21469840960f015d031b1ee9bab8ead73a103408",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-023",
+   "revision": 1,
+   "contentHash": "02c466c060040692dc48aa28d31ce4142792329460251e1811d1666c6c059041",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-024",
+   "revision": 1,
+   "contentHash": "e3375bd20a0a892ea12d6cedde6d51d0b3683455117a65e9a82789372f14bbc0",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-025",
+   "revision": 1,
+   "contentHash": "d2a7f3e5a4b9e5a7f827be7853fea2ca7d182725d2dfcd351000e93ea8b7666d",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-026",
+   "revision": 1,
+   "contentHash": "1e597a477b955578a6373bd665dd1d37667314429028e48393278399e206981e",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-027",
+   "revision": 1,
+   "contentHash": "7acf4689060461929e077c84e30991250daa05f7a52d43a21eba3b32ca7eeb37",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-028",
+   "revision": 1,
+   "contentHash": "dc57d8a396a4d98ef138f9d6f0963646916eaf2ed90daad12328b5307f926286",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-029",
+   "revision": 1,
+   "contentHash": "d981388e4d8f728a05320e14de489574d51459518c3edab371c5648ec844fbab",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-030",
+   "revision": 1,
+   "contentHash": "520b62b6232efdc4df93e7420aa49ae5cf13e8dd06f57cda23f8f810010fd2cb",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-031",
+   "revision": 1,
+   "contentHash": "4aa3003b400e57e8ffa10f0d93296241c460dea7048f83e99da968a260838642",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-032",
+   "revision": 1,
+   "contentHash": "a89f760daefb20e2f4ea35f7bee02a4326a4dc4bf3348f804af3ea0221b028da",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-033",
+   "revision": 1,
+   "contentHash": "1ac65c030d4e7f4cea2c46ec87c3ee11759bacea7517e29df2ae07bfb6457862",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-034",
+   "revision": 1,
+   "contentHash": "ca417383040270ce6e9a7b17787783640dd4d6b2771c76d8e67e496d6f3af7bd",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-035",
+   "revision": 1,
+   "contentHash": "48d944092e0691615e2854cb3bf3fde068af7b1196e04eeee8922121c26f5dfe",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-036",
+   "revision": 1,
+   "contentHash": "4d1da652b6f02da23e3ce39c1908f1d668f74573ba6b8259d1822a51e5b2b8d9",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-037",
+   "revision": 1,
+   "contentHash": "a4369e5a7c480706e0275ece9126e1dcb959096219e9d4eccfeabc2e569b5e65",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-038",
+   "revision": 1,
+   "contentHash": "5d4689ed80f39641e2b8b8e924a8b3cbf4e6347bed3048eaf48f2ce4a051f964",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "questionId": "naplan-y5-reading-b01-039",
+   "revision": 1,
+   "contentHash": "9ab735850f31731739fd10d7ba8a372101624a28366da6fd1cf389b1809e2edf",
+   "sourceManifestHash": null,
+   "generatorProvider": "openai",
+   "passes": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-5-5",
+     "method": "blind_solve",
+     "date": "2026-12-11"
+    }
+   ]
+  }
+ ],
+ "prompts": [],
+ "fingerprint": "23d85df12641763f4e7daaf6da0b4f628eae36ca8a2a97266d8bb1b205125596"
+}
