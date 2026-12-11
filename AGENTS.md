@@ -30,7 +30,7 @@ MindMosaic is a premium educational practice portal for Grade 3 and Grade 5 NAPL
 5. **Full CI Green Before Merge:** All pull requests must pass the complete CI verification suite before merging.
 6. **Fix Components, Not Tests:** Never weaken, disable, or delete assertion logic in tests to force a pass. Fix the underlying component or logic.
 7. **Published-Only + Fail-Closed:** Only items with valid, published, tamper-evident manifest entries may be served to students. Any integrity mismatch must fail closed.
-8. **Human Gate (`approvedBy`):** Content publication requires human sign-off (`approvedBy`). AI models may draft or audit, but human approval is mandatory.
+8. **Human Gate (`approvedBy`):** Content publication requires human sign-off (`approvedBy`), **or** an owner-authorised automated approval under [ADR-018](docs/adr/018-owner-authorised-automated-approval.md) (authorised by Vishwas Joshi, platform owner, 2026-12-11). An automated approval is never recorded, shown or counted as a human review, never sets `approvedBy`, and is not honoured in production. AI models may not sign as a person.
 9. **Zero Fabrication:** Never fabricate progress, fake test results, or claim features work without verified evidence.
 10. **Design Specification is Mandatory:** `docs/design.md` (v2.2) is the single canonical source of truth for all visual styling, tokens, typography, and component specs.
 

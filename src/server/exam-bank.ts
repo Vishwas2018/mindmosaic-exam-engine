@@ -42,7 +42,7 @@ let curatedBankCache: readonly AuthoringQuestion[] | undefined;
  * The publication gate's mode for programmes with no explicit switch.
  *
  * A deployed build (Vercel preview — the DEV family beta — or production) serves only content with a verified
- * human approval record: real children never see unreviewed items. Local runs and CI keep "report" so the
+ * approval record, human or owner-authorised automated (ADR-018): real children never see unchecked items. Local runs and CI keep "report" so the
  * authored bank stays exercisable by the test suites. MM_PUBLICATION_GATE=enforce|report overrides either way.
  */
 export function deployedGateFallback(env: NodeJS.ProcessEnv = process.env): PublicationGateMode {
@@ -80,7 +80,7 @@ function servedBank(): readonly AuthoringQuestion[] {
   // Integrity failures must never be treated as successful publication.
   if (report.problems.length) return Object.freeze([]);
   const served = selectServedQuestions(
-    publishedExamBank, new Set(report.approvals.keys()), PROGRAMME_PUBLICATION_MODES, deployedGateFallback(),
+    publishedExamBank, new Set([...report.approvals.keys(), ...report.automated.keys()]), PROGRAMME_PUBLICATION_MODES, deployedGateFallback(),
   );
   servedBankCache = served === publishedExamBank ? publishedExamBank : Object.freeze(served);
   return servedBankCache;

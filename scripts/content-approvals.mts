@@ -158,6 +158,7 @@ if (command === "queue") {
         authored: publishedExamBank.length,
         pendingPublication: report.pendingPublication,
         eligible: report.questions.length,
+        eligibleByAutomatedApproval: report.automated.size,
         awaitingApproval: report.excluded.filter((q) => q.reason === "awaiting_human_approval").length,
         problems: report.problems,
         writingPrompts: {

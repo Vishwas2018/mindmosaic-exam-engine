@@ -279,8 +279,8 @@ export function AdminPublicationView({ data }: { data: AdminPublicationData }) {
                         label="Human approved"
                         detail={
                           check.approved
-                            ? `${check.approvedBy} signed revision ${check.revision}`
-                            : "no verified human approval record"
+                            ? `${check.approvedBy}, revision ${check.revision}`
+                            : "no verified approval record"
                         }
                       />
                       <CheckRow
@@ -362,6 +362,7 @@ export function AdminPublicationView({ data }: { data: AdminPublicationData }) {
             <dl className="mt-2 grid gap-1.5 text-xs">
               <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Manifest records</dt><dd className="font-semibold">{data.totals.manifests.toLocaleString("en-AU")}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Human approvals</dt><dd className="font-semibold">{data.totals.approvals.toLocaleString("en-AU")}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Automated approvals</dt><dd className="font-semibold">{data.totals.automatedApprovals.toLocaleString("en-AU")}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-[#6e6779]">Served today</dt><dd className="font-semibold">{data.totals.served.toLocaleString("en-AU")}</dd></div>
             </dl>
             {data.evidenceProblems.length > 0 ? (

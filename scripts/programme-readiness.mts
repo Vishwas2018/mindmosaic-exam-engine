@@ -28,12 +28,13 @@ const eligible = getPatternReadiness();
 const report = getPublicationEligibility();
 const approvedReadiness = buildAllPatternReadiness(report.questions);
 
-const programmeCounts = new Map<string, { authored: number; approved: number; problems: number }>();
+const programmeCounts = new Map<string, { authored: number; approved: number; automated: number; problems: number }>();
 for (const question of publishedExamBank) {
   const id = programmeIdForQuestion(question);
-  const counts = programmeCounts.get(id) ?? { authored: 0, approved: 0, problems: 0 };
+  const counts = programmeCounts.get(id) ?? { authored: 0, approved: 0, automated: 0, problems: 0 };
   counts.authored++;
   if (report.approvals.has(question.id)) counts.approved++;
+  if (report.automated.has(question.id)) { counts.approved++; counts.automated++; }
   programmeCounts.set(id, counts);
 }
 
@@ -59,6 +60,7 @@ const programmeRows = [...programmeCounts.entries()]
       gateMode: publicationGateMode(id),
       eligibleAuthoredCount: counts.authored,
       approvedCount: counts.approved,
+      automatedApprovalCount: counts.automated,
       awaitingApprovalCount: awaitingApproval,
       integrityProblemCount: counts.problems,
       approvalPercentage: approvalPercentStr,
@@ -88,7 +90,7 @@ const level3 = getAllLessons()
     classroomOnly: CLASSROOM_ONLY_CURRICULUM_CODES.has(lesson.curriculumCode),
     learnerAvailableQuestions: resolveQuestionsForCurriculumNode(lesson.curriculumCode).length,
     approvedQuestions: resolveQuestionsForCurriculumNode(lesson.curriculumCode)
-      .filter((question) => report.approvals.has(question.id)).length,
+      .filter((question) => report.approvals.has(question.id) || report.automated.has(question.id)).length,
   }));
 
 const patterns = Object.values(eligible).map((pattern) => ({
@@ -137,6 +139,7 @@ if (!jsonOnly) {
       "Gate Mode": r.gateMode,
       Authored: r.eligibleAuthoredCount,
       Approved: r.approvedCount,
+      "Of which automated": r.automatedApprovalCount,
       Awaiting: r.awaitingApprovalCount,
       Problems: r.integrityProblemCount,
       Readiness: r.approvalPercentage,

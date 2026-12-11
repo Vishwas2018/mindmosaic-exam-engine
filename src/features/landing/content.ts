@@ -1430,7 +1430,7 @@ export const about = {
     paragraphs: [
       "Most preparation material asks a student to answer questions and then tells them a score. That produces practice without understanding, and a report a parent cannot use.",
       "MindMosaic starts from the opposite end. Each session teaches the concept, practises it with the explanation available immediately, and only then puts it under exam conditions. Progress is reported by named skill, linked back to the lesson that explains it.",
-      "What is live today is Years 3 and 5: NAPLAN-style Numeracy practice and AMC-style practice modules, with limited curriculum lessons. Only questions that have passed human review are served, so NAPLAN-style Reading and Language Conventions and ICAS-style practice open as their reviewed questions are added. The wider programme — Years 1 to 12, the Australian Curriculum pathways, Singapore Maths and selective school entry-style preparation — is being built, and every programme page states which year levels it currently covers rather than implying the rest.",
+      "What is live today is Years 3 and 5: NAPLAN-style Numeracy practice and AMC-style practice modules, with limited curriculum lessons. Only questions that have passed our checks are served, so more NAPLAN-style and ICAS-style practice opens as its questions are checked. The wider programme — Years 1 to 12, the Australian Curriculum pathways, Singapore Maths and selective school entry-style preparation — is being built, and every programme page states which year levels it currently covers rather than implying the rest.",
     ],
   },
   /** Every third tile is inverted to solid brand purple, per the design. */

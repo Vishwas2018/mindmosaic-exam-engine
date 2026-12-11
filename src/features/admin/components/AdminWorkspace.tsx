@@ -693,7 +693,7 @@ export function AdminWorkspace({ data, initialView = "overview", libraryContent,
                   Human Approval Gate (Rule #8)
                 </h1>
                 <p className="mt-1 text-xs text-[#6e6779]">
-                  Standing Rule #8: Content publication requires human sign-off (approvedBy). AI models may draft or audit, but human approval is mandatory.
+                  Standing Rule #8: Content publication requires human sign-off (approvedBy), or an automated approval under the owner's authorisation (ADR-018). Automated approvals are never counted as human reviews.
                 </p>
               </div>
 
@@ -1113,7 +1113,7 @@ export function AdminWorkspace({ data, initialView = "overview", libraryContent,
                   {[
                     { step: "1", title: "Authoring & Drafting", desc: "Original questions created. Never copied from official tests." },
                     { step: "2", title: "Automated Linter", desc: "Checks schema, secrecy, math assertions, and visual JSON." },
-                    { step: "3", title: "Human Gate (#8)", desc: "Mandatory human review and sign-off (approvedBy)." },
+                    { step: "3", title: "Human Gate (#8)", desc: "Human sign-off (approvedBy), or owner-authorised automated approval." },
                     { step: "4", title: "Tamper-Evident Manifest", desc: "Cryptographic hash ledger published. Fail-closed delivery." },
                   ].map((s) => (
                     <div key={s.step} className="p-4 rounded-xl border border-royal/10 bg-[#fcfbf8] space-y-2">

@@ -45,7 +45,7 @@ export function getAdminLibraryRows(): LibraryRow[] {
   const eligibility = getPublicationEligibility();
   const servedIds = new Set(getExamBank("practice").map((q) => q.id));
   return publishedExamBank.map((question) => {
-    const approval = eligibility.approvals.get(question.id);
+    const approval = eligibility.approvals.get(question.id) ?? eligibility.automated.get(question.id);
     return {
       id: question.id,
       prompt: promptSnippet(question),
@@ -73,7 +73,9 @@ export function getAdminQuestionDetail(id: string): AdminQuestionDetail | null {
   if (!question) return null;
   const row = getAdminLibraryRows().find((r) => r.id === id);
   if (!row) return null;
-  const record = getPublicationEligibility().approvals.get(id);
+  const eligibility = getPublicationEligibility();
+  const auto = eligibility.automated.get(id);
+  const record = eligibility.approvals.get(id) ?? (auto && { ...auto, approvedBy: `Automated checks (authorised by ${auto.authorisedBy})` });
   const approval =
     record && "approvedBy" in record && "contentHash" in record
       ? {
