@@ -1,0 +1,133 @@
+{
+  "batch": "icas-y5-reading-b01",
+  "auditorModel": "claude",
+  "audited": 30,
+  "perQuestionResolve": [
+    {
+      "id": "icas-y5-reading-b01-001",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-002",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-003",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-004",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-005",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-006",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-007",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-008",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-009",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-010",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-011",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-012",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-013",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-014",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-015",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-016",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-017",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-018",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-019",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-020",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-021",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-022",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-023",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-024",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-025",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "icas-y5-reading-b01-026",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "icas-y5-reading-b01-027",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "icas-y5-reading-b01-028",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-029",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "icas-y5-reading-b01-030",
+      "auditorAnswer": "b"
+    }
+  ],
+  "disagreements": [],
+  "ambiguous": [],
+  "equalOptions": [],
+  "keyExplanationMismatch": [],
+  "leakyVisuals": [],
+  "verdict": "pass"
+}

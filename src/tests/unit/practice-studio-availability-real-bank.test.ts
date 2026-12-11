@@ -27,9 +27,9 @@ describe("getStudioAvailability (real bank)", () => {
     }
   });
 
-  it("keeps ICAS Year 5 Science unavailable", () => {
+  it("offers ICAS Year 5 Science now that its curated batch exists", () => {
     const cell = result.subjects.find((s) => s.yearLevel === 5 && s.examStyle === "icas_style" && s.subject === "science");
-    expect(cell?.state).toBe("none");
+    expect(cell?.state).toBe("ready");
   });
 
   it("only ever reports a strand as eligible at or above the floor, with no repeated strand key", () => {

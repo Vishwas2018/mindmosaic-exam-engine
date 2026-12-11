@@ -1,0 +1,169 @@
+{
+  "batch": "naplan-y3-reading-b01",
+  "auditorModel": "claude",
+  "audited": 39,
+  "perQuestionResolve": [
+    {
+      "id": "naplan-y3-reading-b01-001",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-002",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-003",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-004",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-005",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-006",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-007",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-008",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-009",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-010",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-011",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-012",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-013",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-014",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-015",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-016",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-017",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-018",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-019",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-020",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-021",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-022",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-023",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-024",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-025",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-026",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-027",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-028",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-029",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-030",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-031",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-032",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-033",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-034",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-035",
+      "auditorAnswer": "b"
+    },
+    {
+      "id": "naplan-y3-reading-b01-036",
+      "auditorAnswer": "d"
+    },
+    {
+      "id": "naplan-y3-reading-b01-037",
+      "auditorAnswer": "a"
+    },
+    {
+      "id": "naplan-y3-reading-b01-038",
+      "auditorAnswer": "c"
+    },
+    {
+      "id": "naplan-y3-reading-b01-039",
+      "auditorAnswer": "a"
+    }
+  ],
+  "disagreements": [],
+  "ambiguous": [],
+  "equalOptions": [],
+  "keyExplanationMismatch": [],
+  "leakyVisuals": [],
+  "verdict": "pass"
+}

@@ -58,8 +58,8 @@ describe("projection plan — the exit-gate counts", () => {
        least useful failure this suite can produce. */
     expect(result.problems).toEqual([]);
     expect(result.counts.total).toBe(publishedExamBank.length);
-    expect(result.counts.total).toBe(1601);
-    expect(result.counts.curated).toBe(1005);
+    expect(result.counts.total).toBe(1873);
+    expect(result.counts.curated).toBe(1277);
     expect(result.counts.factory).toBe(596);
   }, 30_000);
 
@@ -196,9 +196,9 @@ describe("candidate/answer separation (§9.3)", () => {
 describe("stimulus deduplication (§9.4)", () => {
   it("collapses shared passages to one version each", async () => {
     const result = await plan();
-    expect(result.counts.withStimulus).toBe(237);
-    expect(result.counts.distinctStimuli).toBe(85);
-    /* The saving is the point: 237 embedded copies become 85 rows. */
+    expect(result.counts.withStimulus).toBe(345);
+    expect(result.counts.distinctStimuli).toBe(103);
+    /* The saving is the point: 345 embedded copies become 103 rows. */
     expect(result.counts.distinctStimuli).toBeLessThan(result.counts.withStimulus);
   }, 30_000);
 
@@ -225,7 +225,7 @@ describe("stimulus deduplication (§9.4)", () => {
   it("records who shares each passage, and shares at least one widely", async () => {
     const result = await plan();
     const shared = result.stimuli.filter((s) => s.usedBy.length > 1);
-    expect(shared.length).toBe(54);
+    expect(shared.length).toBe(72);
     expect(Math.max(...result.stimuli.map((s) => s.usedBy.length))).toBe(15);
     const totalUses = result.stimuli.reduce((sum, s) => sum + s.usedBy.length, 0);
     expect(totalUses).toBe(result.counts.withStimulus);

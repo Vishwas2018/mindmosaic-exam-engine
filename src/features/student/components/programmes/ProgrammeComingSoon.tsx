@@ -86,16 +86,32 @@ export function ProgrammeComingSoon({
             <div className="mt-6 flex items-start gap-3 rounded-2xl bg-surface-container-low p-4">
               <Hourglass className={`mt-0.5 h-5 w-5 shrink-0 ${accent.text}`} aria-hidden="true" />
               <div>
-                <p className="font-jakarta text-sm font-semibold text-plum-dark">In development</p>
+                <p className="font-jakarta text-sm font-semibold text-plum-dark">
+                  {programme.practiceHref ? "Practice modules open" : "In development"}
+                </p>
                 <p className="mt-0.5 font-vietnam text-sm text-plum-muted">
-                  This track has no live practice questions yet. Nothing here can be started today &mdash;
-                  when it launches, it will arrive with full worked solutions, the same as every other
-                  MindMosaic practice set.
+                  {programme.practiceHref ? (
+                    <>You can sit a shorter practice module today. The full-length paper is still being reviewed.</>
+                  ) : (
+                    <>
+                      This track has no live practice questions yet. Nothing here can be started today &mdash;
+                      when it launches, it will arrive with full worked solutions, the same as every other
+                      MindMosaic practice set.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
+              {programme.practiceHref ? (
+                <Link
+                  href={programme.practiceHref}
+                  className={`inline-flex h-12 items-center gap-2 rounded-xl px-6 font-jakarta text-sm font-semibold text-white shadow-sm transition-all ${accent.button} ${accent.buttonHover}`}
+                >
+                  See the practice modules
+                </Link>
+              ) : (
               <button
                 type="button"
                 onClick={() => setNotified(true)}
@@ -116,6 +132,7 @@ export function ProgrammeComingSoon({
                   </>
                 )}
               </button>
+              )}
               <Link
                 href="/practice"
                 className="inline-flex h-12 items-center gap-2 rounded-xl border border-parchment-border bg-white px-5 font-jakarta text-sm font-semibold text-plum-dark transition-colors hover:border-primary/40 hover:text-primary"

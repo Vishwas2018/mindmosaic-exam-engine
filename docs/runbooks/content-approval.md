@@ -2,6 +2,20 @@
 
 All programmes start in **report** mode: missing approvals are reported while existing practice stays available. Approval is your decision; a machine check or a generated review sheet does not approve anything.
 
+## The quick way: one sign-off page
+
+Run this from the checkout that serves the app you want to update, then open <http://127.0.0.1:3410>:
+
+```sh
+npm run content:review-dashboard
+```
+
+The page lists only the unsigned questions needed to open each full paper, paper by paper. Each shows the question as a child sees it, the answer and the explanation. Press **OK** or **Send back** on each one, or look through a whole group and press **Mark everything else OK**. Type your full name and sign the group. Nothing is pre-approved, and the page only runs on your own computer.
+
+Signing writes the records to `content/publication-approvals/`. Restart the app to serve them, then commit the new files. Questions sent back are listed in `content/question-factory/reports/human-approval/sent-back.jsonl`.
+
+The sheet-based steps below remain for anything the page does not cover.
+
 ## 1. Generate a batch
 
 From the repository, choose a programme ID shown by `npm run programmes:readiness`, then run:
