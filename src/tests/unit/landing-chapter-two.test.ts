@@ -45,7 +45,7 @@ describe("Chapter 2 scene data", () => {
       selective: "In development",
     });
     expect(chapter2Scenes[0]!.statusLine).toBe("Limited · Years 3 & 5");
-    expect(chapter2Scenes[1]!.statusLine).toBe("In development");
+    expect(chapter2Scenes[1]!.statusLine).toBe("Limited · Years 3 & 5");
     expect(chapter2Scenes[2]!.statusLine).toBe("Limited · Years 3 & 5");
     expect(chapter2Scenes[3]!.statusLine).toBe("Limited · Years 3 & 5");
     for (const scene of chapter2Scenes.slice(4)) expect(scene.statusLine).toBe("In development");
