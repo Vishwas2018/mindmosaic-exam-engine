@@ -6,12 +6,9 @@ import path from "node:path";
 import { readAutomatedApprovals, type AutomatedApprovalReport } from "@/features/content-governance/owner-authorised-approval";
 import { deployEnv } from "@/lib/security/deploy-env";
 
-let cached: AutomatedApprovalReport | undefined;
-
-/** Owner-authorised automated approvals (ADR-018). None in production, and none if the folder is absent. */
-export function getAutomatedApprovals(): AutomatedApprovalReport {
-  if (cached) return cached;
-  const directory = path.join(process.cwd(), "content/automated-approvals");
+/** Reads every batch in one folder. Nothing in production, and nothing if the folder is absent. */
+export function loadAutomatedApprovals(folder: string): AutomatedApprovalReport {
+  const directory = path.join(process.cwd(), folder);
   const records: unknown[] = [];
   const unreadable: string[] = [];
   if (deployEnv() !== "production" && existsSync(directory)) {
@@ -21,6 +18,12 @@ export function getAutomatedApprovals(): AutomatedApprovalReport {
     }
   }
   const report = readAutomatedApprovals(records);
-  cached = { ...report, problems: [...unreadable, ...report.problems] };
-  return cached;
+  return { ...report, problems: [...unreadable, ...report.problems] };
+}
+
+let cached: AutomatedApprovalReport | undefined;
+
+/** Owner-authorised automated approvals of bank questions and writing prompts (ADR-018). */
+export function getAutomatedApprovals(): AutomatedApprovalReport {
+  return (cached ??= loadAutomatedApprovals("content/automated-approvals"));
 }

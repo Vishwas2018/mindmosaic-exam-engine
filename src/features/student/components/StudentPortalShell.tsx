@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { isSingaporeMathsSampleAllowedFor } from "@/features/flags/singapore-maths-sample";
 import { isVihaanScholarshipPrepEnabledFor } from "@/features/scholarship-prep/lib/vihaan-scholarship-prep";
 import type { StudentContext } from "@/features/student/require-student";
+import { openLessons } from "@/server/singapore-maths";
 
 import { StudentBottomNav } from "./StudentBottomNav";
 import { StudentSidebar, type StudentSidebarKey } from "./StudentSidebar";
@@ -32,7 +32,7 @@ export function StudentPortalShell({
   children: ReactNode;
 }) {
   const showVihaan = isVihaanScholarshipPrepEnabledFor(student.userId);
-  const showSingapore = isSingaporeMathsSampleAllowedFor(student.userId);
+  const showSingapore = openLessons().length > 0;
   return (
     <div className="mm-root min-h-screen bg-mm-tint-soft text-mm-ink">
       <div className="lg:flex">

@@ -3041,6 +3041,11 @@ export const MIGRATIONS: readonly MigrationEntry[] = [
       },
     ],
   },
+  {
+    version: "20261211090000",
+    name: "singapore_maths_answers",
+    checks: [tableExists("singapore_maths_answers")],
+  },
 ];
 
 /** Reconstructs the migration's filename, so the registry can be checked against disk. */

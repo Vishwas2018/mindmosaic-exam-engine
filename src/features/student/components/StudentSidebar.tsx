@@ -24,7 +24,7 @@ export type StudentSidebarKey =
   | "practice"
   | "examCentre"
   | "results"
-  | "singaporeMathsSample"
+  | "singaporeMaths"
   | "vihaan";
 
 interface SidebarNavItem {
@@ -61,9 +61,9 @@ const vihaanNavItem: SidebarNavItem = {
 };
 
 const singaporeNavItem: SidebarNavItem = {
-  key: "singaporeMathsSample" as const,
-  label: "Singapore Maths Sample",
-  href: "/practice/singapore-maths/sample",
+  key: "singaporeMaths" as const,
+  label: "Singapore Maths",
+  href: "/student/singapore-maths",
   icon: BarChart3,
   shortLabel: "Singapore",
 };
@@ -71,9 +71,9 @@ const singaporeNavItem: SidebarNavItem = {
 export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = baseSidebarItems;
 
 /**
- * The nav for one student. The Vihaan pilot and the Singapore Maths sample
- * (content not yet approved) appear only when the server decided this
- * account may see them; general beta users never get either item.
+ * The nav for one student. The Vihaan pilot appears only for its account;
+ * Singapore Maths appears once its lessons are approved. The server
+ * decides both.
  */
 export function studentNavItems(showVihaan = false, showSingapore = false): readonly SidebarNavItem[] {
   return [
@@ -101,7 +101,7 @@ export function StudentSidebar({
   weeklyTarget?: number;
   /** Server-decided: whether this student is in the Vihaan pilot. */
   showVihaan?: boolean;
-  /** Server-decided: whether this account is on the Singapore Maths sample preview list. */
+  /** Server-decided: whether any Singapore Maths lesson is open. */
   showSingapore?: boolean;
 }) {
   const name = displayName?.trim() || "Your account";

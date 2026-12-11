@@ -21,6 +21,7 @@ import { isParentPreviewEnabled } from "@/features/parent-dashboard/preview-mode
 import { isSupabaseConfigured, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { fetchSittingRowsWithIdentity } from "@/server/assessment/read-dispatch";
+import { loadAnswers, openLessons, progressOf } from "@/server/singapore-maths";
 import type { ExamResult } from "@/features/exam-engine/scoring/exam-report";
 
 export const metadata: Metadata = {
@@ -279,6 +280,11 @@ export default async function ChildProgressPage({ params }: ChildProgressPagePro
     belowFloor: stat.papersCount < 2 || stat.marksAvailable < 8,
   }));
 
+  const mathsAnswers = (await loadAnswers(supabase, childId)) ?? [];
+  const mathsLessons = openLessons()
+    .map((lesson) => ({ lesson, progress: progressOf(lesson, mathsAnswers) }))
+    .filter(({ progress }) => progress.guidedFinished + progress.checkFinished > 0);
+
   return (
     <ParentShell active="/parent/children">
       <ChildProgressDashboard
@@ -293,6 +299,23 @@ export default async function ChildProgressPage({ params }: ChildProgressPagePro
         strands={strandsList}
         isLocalPreview={false}
       />
+      {mathsLessons.length > 0 ? (
+        <section aria-labelledby="singapore-maths" className="mt-6 rounded-2xl border border-royal/15 bg-white p-5 sm:p-6">
+          <h2 id="singapore-maths" className="text-lg font-bold text-mm-ink">Singapore Maths lessons</h2>
+          <ul className="mt-3 divide-y divide-royal/10">
+            {mathsLessons.map(({ lesson, progress }) => (
+              <li key={lesson.id} className="flex flex-wrap justify-between gap-2 py-2 text-mm-ink">
+                <span>{lesson.title} (Year {lesson.year})</span>
+                <span>
+                  {progress.checkFinished === progress.checkTotal
+                    ? `Check: ${progress.checkCorrect} of ${progress.checkTotal} correct`
+                    : `In progress: ${progress.guidedFinished} of ${progress.guidedTotal} practice questions`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </ParentShell>
   );
 }
